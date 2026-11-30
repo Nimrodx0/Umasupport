@@ -365,7 +365,7 @@ tbody tr[data-skill]:hover, tbody tr.skill-group-child:hover { background: var(-
 .card-compact-table .card-compact-heading th { background: var(--panel2); color: var(--text); font-size: .8125rem; font-weight: 650; padding-block: 7px; }
 .card-compact-heading span, .card-compact-empty, .card-compact-status, .card-compact-route { color: var(--muted); font-weight: 400; font-size: .6875rem; }
 .card-compact-table .catalog-skill-link { display: inline; white-space: nowrap; font-size: inherit; line-height: inherit; padding: 0; }
-.card-compact-table .card-compact-gold { color: var(--gold); }
+.card-compact-table .card-compact-gold { color: var(--amber); }
 .card-compact-route { margin-left: 5px; }
 .card-compact-route.fit-positive { color: var(--teal); }
 .card-compact-status { margin-left: 3px; }

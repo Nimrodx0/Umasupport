@@ -99,7 +99,7 @@ async function main(){
    assert.equal(await detailRow.evaluate(r=>[...r.cells].every(c=>getComputedStyle(c).whiteSpace==='nowrap')),true);
    assert.equal(await page.locator('.card-compact-scroll').evaluate(e=>e.clientWidth<=e.parentElement.clientWidth),true);
    await disclosure(page,'card-fit');
-   await page.locator('[data-picker-fit-axis="running_style"]').selectOption('2');
+   await page.locator('.modal [data-picker-fit-axis="running_style"]').selectOption('2');
    assert.match(await detailRow.locator('td').nth(1).innerText(),/範囲外/);
    assert.equal(await detailRow.locator('td').nth(2).innerText(),'—');
    await page.locator('[data-disclosure="card-fit"] > summary').click();
