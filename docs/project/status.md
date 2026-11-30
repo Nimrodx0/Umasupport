@@ -32,7 +32,7 @@
 
 ### 公開アプリ
 
-D-084：UIレビューの指定6項目（入替差分、適用条件チップ、複数選択、検索状態分離、テーブル型一覧、編成枠の直接操作）の実装変更と回帰試験を追加。候補は `20261130-ui-r6`。本記録時点ではCI・main統合・Pages受入は未確認。
+D-084：UIレビューの指定6項目（入替差分、適用条件チップ、複数選択、検索状態分離、テーブル型一覧、編成枠の直接操作）の実装変更と回帰試験を追加。候補は `20261130-ui-r6`。[#614](https://github.com/Nimrodx0/Umasupport/pull/614) をmain `d0065ca4` に統合。PRの6CI、[Core回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46384670725)、[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316285)、[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316814) 成功。公開D060はr6の29資産一致後、旧一時検索条件の期待値で停止したためD-084セッション独立保持へ試験を更新。公開適性再受入は未確認。
 
 D-079（[#597](https://github.com/Nimrodx0/Umasupport/pull/597)）はmain統合・Pages配信・公開受入済み。3×2編成、PC左編成／右分析、モバイルナビ、独立一覧・イベントページ、12枠提供マトリクス、詳細パネル、段階的フィルター、ライトテーマを提供する。育成条件はデッキ別に保存し、検索内の一時変更は保存しない。既存の集計・保存形式・公開データの承認範囲を維持する。[要件](../reference/requirements.md)・[公開受入](../evidence/quality/ui-workspace-20261128.md)。
 
