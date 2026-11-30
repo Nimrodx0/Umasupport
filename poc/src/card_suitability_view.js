@@ -77,6 +77,11 @@ function candidateList(card,config,data,labels,context={}){
   return {...row,scopeSummary:catalog.scopeSummary(row.explicitNecessaryMasks),...catalog.assessment(row,context),hint:hints.has(id),event:events.has(id),current:current.filter(r=>r.skillId===id)};
  });
 }
+// Presentation only: a shared ID appears in both source sections, but
+// candidateList and all aggregation continue to use unique IDs.
+function candidateSections(rows){
+ return ['hint','event'].map(source=>({source,rows:rows.filter(r=>r[source]).map(r=>({...r,shared:r.hint&&r.event,sourceCurrent:r.current.filter(q=>q.source===source)}))}));
+}
 function browseCard(card,config,data,labels,context){
  const stage=config?.stage??4;
  if(![0,1,2,3,4].includes(stage))throw Error('Invalid limit break');
@@ -85,7 +90,7 @@ function browseCard(card,config,data,labels,context){
  const current=core.directRoutes(card,{...config,stage}).filter(r=>r.source==='hint'?hints.includes(r.skillId):events.has(r.skillId));
  return {cardId:card.id,stage,potential:browseSummary([...hints,...events],data,labels,context),current:browseSummary(current.map(r=>r.skillId),data,labels,context),eventCatalog:search.eventCatalogState(card,data),cardScore:null};
 }
-const api={index,trustedRow,summarize,cardView,deckView,matchesCard,browseSummary,browseCard,candidateList};
+const api={index,trustedRow,summarize,cardView,deckView,matchesCard,browseSummary,browseCard,candidateList,candidateSections};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 g.UmaCardSuitabilityView=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

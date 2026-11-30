@@ -20,7 +20,7 @@ async function main(){
  const output=process.env.UI_SCREENSHOT_DIR||path.resolve('scratch/ui');await fs.mkdir(output,{recursive:true});
  try{
   for(const width of (process.env.UI_WIDTHS||'1440,390,320').split(',').map(Number)){
-   const context=await browser.newContext({viewport:{width,height:960},reducedMotion:'reduce'});
+   const context=await browser.newContext({viewport:{width,height:960},hasTouch:width<=680,reducedMotion:'reduce'});
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await mockSources(page,{supportHints:{1:'架空の下位白',2:'無関係な架空スキル0'}});await boot(page,base);
    assert.equal(await page.locator('.slot-grid').count(),2);
@@ -56,6 +56,39 @@ async function main(){
    assert.equal(await counts.getAttribute('data-cross-reduction'),'1');
    await close(page);
    await addCard(page,'main',1,'30001');
+   const opener=page.locator('[data-action="edit-card"][data-deck="main"][data-index="0"]');
+   const snapshot=()=>page.evaluate(key=>localStorage.getItem(key),KEY);
+   const saved=await snapshot();
+   await opener.click();
+   const bottom=page.locator('[data-action="close-bottom"]');
+   assert.equal(await bottom.isVisible(),width<=680);
+   if(width<=680){
+    const geometry=await page.locator('.modal').evaluate(e=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom,height:innerHeight}));
+    assert.ok(geometry.top>=47&&geometry.bottom<=geometry.height+1);
+    await page.locator('.modal-body').evaluate(e=>{e.scrollTop=e.scrollHeight;});
+    const bounds=await bottom.boundingBox();
+    assert.ok(bounds.height>=44&&bounds.y+bounds.height<=961&&bounds.y>=960-100,'close stays in thumb reach after scrolling');
+    await bottom.tap();
+    assert.equal(await page.locator('.modal').count(),0);
+    assert.equal(await snapshot(),saved);
+    await opener.click();
+    await page.touchscreen.tap(width/2,20);
+    assert.equal(await page.locator('.modal').count(),0,'tap exposed backdrop');
+    assert.equal(await snapshot(),saved);
+   }else{
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.modal').count(),0);
+    assert.equal(await opener.evaluate(e=>document.activeElement===e),true);
+   }
+   await opener.click();
+   await page.locator('.modal-body').click({position:{x:5,y:5}});
+   assert.equal(await page.locator('.modal').count(),1,'inside click is not dismissal');
+   await page.locator('.modal [data-action="pick"]').click();
+   await page.locator('#picker-search').fill('30002');
+   await page.keyboard.press('Escape');
+   assert.equal(await page.locator('.modal').count(),0,'Escape from search input');
+   assert.equal(await snapshot(),saved);
+   assert.equal(await page.locator('#app-shell').getAttribute('inert'),null);
    await page.screenshot({path:path.join(output,'workspace-'+width+'.png'),fullPage:true});
    if(width<=980)await navigate(page,'compare');
    assert.equal(await page.locator('#table-region tbody tr').count(),1);
@@ -90,6 +123,20 @@ async function main(){
    await page.locator('#picker-search').fill('30001');
    await page.locator('[data-action="card-detail"][data-id="30001"]').click();
    assert.equal(await page.locator('.side-panel').count(),1);
+   assert.equal(await page.locator('[data-disclosure="card-fit"]').evaluate(e=>e.open),false);
+   assert.equal(await page.locator('[data-card-skill-section="hint"] [data-card-skill-id]').count(),1);
+   assert.equal(await page.locator('[data-card-skill-section="event"] [data-card-skill-id]').count(),0);
+   assert.match(await page.locator('[data-card-skill-section="event"]').innerText(),/イベント情報未収録/);
+   const detailRow=page.locator('[data-card-skill-id]').first();
+   assert.equal(await detailRow.locator('td').count(),3);
+   assert.equal(await detailRow.evaluate(r=>[...r.cells].every(c=>getComputedStyle(c).whiteSpace==='nowrap')),true);
+   assert.equal(await page.locator('.card-compact-scroll').evaluate(e=>e.clientWidth<=e.parentElement.clientWidth),true);
+   await disclosure(page,'card-fit');
+   await page.locator('.modal [data-picker-fit-axis="running_style"]').selectOption('2');
+   assert.match(await detailRow.locator('td').nth(1).innerText(),/範囲外/);
+   assert.equal(await detailRow.locator('td').nth(2).innerText(),'—');
+   await page.locator('[data-disclosure="card-fit"] > summary').click();
+   await page.screenshot({path:path.join(output,'card-detail-'+width+'.png'),fullPage:true});
    await close(page);assert.equal(await page.locator('#picker-search').inputValue(),'30001');
    await navigate(page,'owned');await page.goBack();
    assert.equal(await page.locator('#picker-search').inputValue(),'30001','back preserves library search');

@@ -115,7 +115,7 @@ async function main(){
    a.equal(cardId,await page.evaluate(()=>UmaDemoData.cards.map(c=>c.id).sort((a,b)=>Number(b)-Number(a))[0]));await card.click();await page.locator('#card-skill-list').waitFor();
    await (await control(page,'#library-stage')).selectOption('0');
    const expectedIds=await page.evaluate(id=>{const c=UmaDemoData.cardById[id];return [...new Set([...(c.sourceStatus?.startsWith('verified_hints')?(c.hintsByStage?.['0']??c.hints??[]):[]),...UmaCardSearch.approvedEventSkillIds(c,UmaDemoData)])].filter(id=>UmaDemoData.skillById[id]).sort();},cardId);
-   a.deepEqual(await page.locator('[data-card-skill-id]').evaluateAll(rs=>rs.map(r=>r.dataset.cardSkillId).sort()),expectedIds);await page.getByRole('button',{name:'戻る',exact:true}).click();await closeModal();a.equal(await snapshot(),saved);a.equal(await (await control(page,'#table-region')).innerText(),comparison);
+   a.deepEqual(await page.locator('[data-card-skill-id]').evaluateAll(rs=>[...new Set(rs.map(r=>r.dataset.cardSkillId))].sort()),expectedIds);await page.getByRole('button',{name:'戻る',exact:true}).click();await closeModal();a.equal(await snapshot(),saved);a.equal(await (await control(page,'#table-region')).innerText(),comparison);
    await (await control(page,'[data-action="pick"][data-deck="main"][data-index="0"]')).click();for(const mode of ['source','owned-first','type'])a.equal(await page.locator(`#picker-sort option[value="${mode}"]`).count(),0,mode);await (await control(page,'#picker-sort')).selectOption('new-skills-desc');
    const expectedCounts=await page.evaluate(()=>Object.fromEntries(UmaDemoData.cards.map(c=>[c.id,UmaCardSearch.maximumSkillSet(UmaCardSearch.feasibleSkillGroups(c,UmaDemoData,4)).size])));
    const sortedCounts=await page.locator('.picker-card').evaluateAll(rs=>rs.map(r=>({id:r.dataset.id,n:Number(r.querySelector('[data-new-skills]').dataset.newSkills)})));
@@ -133,6 +133,8 @@ async function main(){
    await slot.click();
    await (await control(page,'[data-picker-fit-axis="running_style"]')).selectOption('2');
    const verifyDetail=async stage=>{
+     const detailSummary=page.locator('.modal [data-disclosure="card-fit"] > summary');
+     if(!await detailSummary.evaluate(e=>e.parentElement.open))await detailSummary.click();
     const v=await page.evaluate(async({id,stage})=>{const d=UmaDemoData,l=(await UmaSkillCatalog.loadPublicLabels(d)).labels;return UmaCardSuitabilityView.browseCard(d.cardById[id],{stage,choices:{},outcomes:{}},d,l,{running_style:2});},{id,stage});
     const tier=x=>'金 '+x.gold+'・白 '+x.white+'・その他 '+x.other;
     for(const [k,cur,pot] of [['inside',v.current.counts.total-v.current.counts.outside-v.current.counts.scopeUnknown-v.current.counts.scopePending,v.potential.counts.total-v.potential.counts.outside-v.potential.counts.scopeUnknown-v.potential.counts.scopePending],['matching',v.current.matching,v.potential.matching]]){const cells=page.locator('[data-fit-group="'+k+'"] td');a.equal(await cells.nth(1).innerText(),String(cur));a.equal(await cells.nth(2).innerText(),String(pot));}

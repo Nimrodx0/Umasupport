@@ -304,6 +304,14 @@ async function main(){
   await (await control(page,'button[data-action="set-card"][data-id="'+actual.eventPick.id+'"]')).click();
   await (await control(page,'button[data-action="edit-card"][data-deck="main"][data-index="1"]')).click();
   assert.ok((await page.locator('.modal-body').innerText()).includes(actual.eventPick.eventName));
+  const detail=await page.evaluate(id=>{const d=UmaDemoData,c=d.cardById[id];return {hint:[...new Set(c.sourceStatus?.startsWith('verified_hints')?(c.hintsByStage?.['4']??c.hints??[]):[])].filter(id=>d.skillById[id]).sort(),event:[...UmaCardSearch.approvedEventSkillIds(c,d)].filter(id=>d.skillById[id]).sort()};},actual.eventPick.id);
+  for(const [source,ids] of Object.entries(detail)){
+   const rows=page.locator('[data-card-skill-section="'+source+'"] [data-card-skill-id]');
+   assert.deepEqual(await rows.evaluateAll(rs=>rs.map(r=>r.dataset.cardSkillId).sort()),ids);
+   assert.ok(await rows.evaluateAll(rs=>rs.every(r=>r.cells.length===3&&[...r.cells].every(c=>getComputedStyle(c).whiteSpace==='nowrap'))));
+  }
+  assert.equal(await page.locator('[data-disclosure="card-fit"]').evaluate(e=>e.open),false);
+  console.log('D086_PAGES_CARD_DETAIL='+JSON.stringify({hint:detail.hint.length,event:detail.event.length,columns:3}));
   const eventChoice=page.locator('input[data-event-choice][data-event="'+actual.eventPick.eventId+
     '"][value="'+actual.eventPick.choiceId+'"]');
   await eventChoice.check();
@@ -344,6 +352,18 @@ async function main(){
   await page.unroute('**/refs/heads/data/events/manifest.json');
   // Desktop Chromium resized to a narrow viewport is NOT an actual Android device.
   await page.setViewportSize({width:390,height:844});
+  const opener=page.locator('[data-action="edit-card"][data-deck="main"][data-index="0"]');
+  await (await control(page,'[data-action="edit-card"][data-deck="main"][data-index="0"]')).click();
+  const closeBottom=page.locator('[data-action="close-bottom"]');
+  assert.ok(await closeBottom.isVisible());
+  await page.locator('.modal-body').evaluate(e=>{e.scrollTop=e.scrollHeight;});
+  const b=await closeBottom.boundingBox();
+  assert.ok(b.height>=44&&b.y+b.height<=845&&b.y>=744);
+  assert.ok(await page.locator('.modal').evaluate(e=>e.getBoundingClientRect().top>=47));
+  await closeBottom.click();assert.equal(await page.locator('.modal').count(),0);
+  await opener.click();await page.mouse.click(195,20);assert.equal(await page.locator('.modal').count(),0);
+  await opener.click();await page.keyboard.press('Escape');assert.equal(await page.locator('.modal').count(),0);
+  console.log('D085_PAGES_DISMISS=PASS');
   const geometry=await page.evaluate(()=>({width:window.innerWidth,
    documentWidth:document.documentElement.scrollWidth}));
   assert.ok(geometry.documentWidth<=geometry.width+3,
