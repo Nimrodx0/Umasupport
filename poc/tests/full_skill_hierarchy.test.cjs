@@ -97,3 +97,19 @@ test('full-registry updates are atomic when the catalog is invalid',()=>{
  assert.equal(m.skillById['skill:200014'],undefined);
  assert.equal(m.skillById['hint:右回り○'].tier,'unknown');
 });
+
+test('new three-tier family without reviewed rank suffixes stays unlinked while other families load',()=>{
+ const xs=records();
+ xs.push({id:'299991',name:'架空・急',rarity:'rare',group:29999},
+  {id:'299992',name:'架空・破',rarity:'normal',group:29999},
+  {id:'299993',name:'架空・序',rarity:'normal',group:29999});
+ const m=model();publicEvents.attach(m,empty,{skillText:text(xs),fullRegistry:true});
+ assert.equal(m.meta.skillHierarchy.totalRare,7);
+ assert.equal(m.meta.skillHierarchy.linked,5);
+ assert.equal(m.meta.skillHierarchy.withoutLower,1);
+ assert.equal(m.meta.skillHierarchy.unresolved,1);
+ for(const id of ['299991','299992','299993'])assert.equal(m.skillById['skill:'+id].lowerId,null);
+ assert.equal(m.skillById['skill:200014'].lowerId,'skill:200011');
+ const audit=hierarchy.derive(bridge.parseSource(text(xs)));
+ assert.deepEqual(audit.unresolved,[{group:29999,rareIds:['299991'],normalIds:['299992','299993']}]);
+});

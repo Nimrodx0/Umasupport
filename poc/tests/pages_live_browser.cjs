@@ -3,6 +3,8 @@ const {control}=require('./workspace_controls.cjs');
 const CURRENT_PUBLIC=require('./current_public_event_fixture.cjs'); // fixed recovery only
 const {verifySnapshot,CATALOG,APPROVALS}=require('../src/d074_event_data_branch.cjs');
 const {digest}=require('../src/event_release_gate.cjs');
+const skillBridge=require('../src/skill_bridge.js');
+const hierarchy=require('../src/skill_hierarchy.js');
 // Production GitHub Pages verification, after main deployment or manual dispatch. Runtime game data is never checked in or printed.
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
@@ -217,8 +219,30 @@ async function main(){
   assert.ok(status.includes(`${manifest.eventCount}件`),'Current event count missing from status');
   assert.ok(actual.eventPick,'No selectable and rewarded real public event found');
   assert.ok(actual.rare>=325,'Current master lost historical rare skill inventory');
-  assert.equal(actual.linked,actual.rare-actual.withoutLower);
-  assert.equal(actual.withoutLower,3);assert.equal(actual.unresolved,0);
+  // Moving source can introduce a new ambiguous family. Verify the exact
+  // input used by this browser and every accepted or quarantined relation.
+  // The fixed baseline tests continue to assert historical exact counts.
+  const skillRecord=(await readSourceRecords(page))[SKILL_KEY];
+  const source=skillBridge.parseSource(skillRecord.text),audit=hierarchy.derive(source);
+  const unresolvedIds=audit.unresolved.flatMap(g=>g.rareIds);
+  const partition=[...audit.chains.map(c=>c.gold.id),...audit.withoutLower,...unresolvedIds].sort();
+  assert.deepEqual(partition,[...source.byId.values()].filter(s=>s.rarity==='rare').map(s=>s.id).sort());
+  assert.deepEqual({rare:actual.rare,linked:actual.linked,withoutLower:actual.withoutLower,unresolved:actual.unresolved},
+   {rare:audit.totalRare,linked:audit.chains.length,withoutLower:audit.withoutLower.length,unresolved:audit.unresolved.length});
+  const refFor=id=>{
+   const s=source.byId.get(id);
+   return {id:'skill:'+id,hint:source.byName.get(s.name)?.length===1?'hint:'+s.name:null};
+  };
+  const expectedLinks=audit.chains.flatMap(c=>[[refFor(c.gold.id),refFor(c.white.id)],...(c.base?[[refFor(c.white.id),refFor(c.base.id)]]:[])]);
+  const quarantined=[...new Set([...audit.withoutLower,...audit.unresolved.flatMap(g=>[...g.rareIds,...g.normalIds])])].map(refFor);
+  const verified=await page.evaluate(({expectedLinks,quarantined})=>{
+   const m=window.UmaDemoData;
+   const resolve=r=>r.hint&&m.skillById[r.hint]?r.hint:r.id;
+   return {badLinks:expectedLinks.filter(([a,b])=>m.skillById[resolve(a)]?.lowerId!==resolve(b)).length,
+    unsafeLinks:quarantined.filter(r=>!m.skillById[resolve(r)]||m.skillById[resolve(r)].lowerId!=null).length};
+  },{expectedLinks,quarantined});
+  assert.deepEqual(verified,{badLinks:0,unsafeLinks:0});
+  console.log('LIVE_HIERARCHY_PARTITION='+JSON.stringify({sha256:sha(skillRecord.text),rare:actual.rare,linked:actual.linked,withoutLower:actual.withoutLower,unresolvedGroups:actual.unresolved,unresolvedRare:unresolvedIds.length,unresolvedGroupIds:audit.unresolved.map(g=>g.group)}));
   assert.deepEqual([actual.circle,actual.intermediate,actual.base],
    ['右回りの鬼','右回り◎','右回り○']);
   assert.deepEqual(actual.indirect,{kind:'indirect',conditional:false,count:0});
