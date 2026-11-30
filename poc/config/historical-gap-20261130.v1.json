@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": 1,
+  "ownerApproved": true,
+  "expectedHead": "8b2cf19b4f597a576d1fcc1408d566d4931c8c08",
+  "observationRun": 46336644625,
+  "items": [
+    {
+      "packet": {
+        "dataKind": "d069-json-review-packet",
+        "schemaVersion": 1,
+        "cardId": "30318",
+        "sourceUrl": "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+        "buildId": "YPLOSdvvNw27c516AQvYw",
+        "bodySha256": "e72c1b7e595e9fb6969fa5dacaa82622b02c899892e0f2b981597230f79f740c",
+        "sourcePin": {
+          "commit": "0e87f7fce5e769056dded789cdb08d921380624b",
+          "cardBlob": "a6fec178de309785ce049966122d11dc29506b8a",
+          "skillBlob": "0bc7075be624880f6a6f3e65967db0b00d37c4a8"
+        },
+        "existingCatalogSha256": "8399cbf87b7a651d413ef59439fd71fa9e97fbf0e2326dc44dd5e2bd411d2866",
+        "events": [
+          {
+            "sourceEventId": 29,
+            "category": "random",
+            "categoryOrdinal": 1,
+            "titleSha256": "08ff420534a9c00b877ae2a9a995f25e92d59b4b4fc0959105c42382732b20c6",
+            "exactTitleSha256": "08ff420534a9c00b877ae2a9a995f25e92d59b4b4fc0959105c42382732b20c6",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 30,
+            "category": "random",
+            "categoryOrdinal": 2,
+            "titleSha256": "8d238e7297ff9fa60732a8b2dad2828e6d9092fc1f32a78467ece351eff4b8de",
+            "exactTitleSha256": "8d238e7297ff9fa60732a8b2dad2828e6d9092fc1f32a78467ece351eff4b8de",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:200152",
+                        "level": 1,
+                        "sourceOrdinal": 1
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 1,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1343,
+            "category": "arrows",
+            "categoryOrdinal": 1,
+            "titleSha256": "2b47313dd87ffcd8cb8d08acba7f35ea05fc19366bb1a7c1e33249e72170aad5",
+            "exactTitleSha256": "2b47313dd87ffcd8cb8d08acba7f35ea05fc19366bb1a7c1e33249e72170aad5",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1344,
+            "category": "arrows",
+            "categoryOrdinal": 2,
+            "titleSha256": "ce2767cc2727fe38033278888810c706f1bbcb3902c39b12cd25e3051e4496c5",
+            "exactTitleSha256": "ce2767cc2727fe38033278888810c706f1bbcb3902c39b12cd25e3051e4496c5",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1345,
+            "category": "arrows",
+            "categoryOrdinal": 3,
+            "titleSha256": "dff41c2159c4600ff65f1595417d87a4e1db4864a98db83b56807c9190675b82",
+            "exactTitleSha256": "af564592829086ffca08b6a5421cf38f7201616f3f32e18e4eee567dc0dc66e9",
+            "selection": "auto",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": false,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:201323",
+                        "level": 1,
+                        "sourceOrdinal": 2
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "awaiting-independent-fact-review",
+        "reasonCodes": [],
+        "sourceContext": {
+          "levelDependent": false,
+          "levelDependentFieldInvalid": false,
+          "historyEventIds": []
+        },
+        "identifyingTitles": [
+          {
+            "sourceEventId": 29,
+            "title": "お花屋さんでの1ページ"
+          },
+          {
+            "sourceEventId": 30,
+            "title": "曇りの日の1ページ"
+          },
+          {
+            "sourceEventId": 1343,
+            "title": "見上げた空は眩しくて"
+          },
+          {
+            "sourceEventId": 1344,
+            "title": "手にした花は煌めいて"
+          },
+          {
+            "sourceEventId": 1345,
+            "title": "届けた幸せは、甘く花開いて"
+          }
+        ],
+        "sourceSiteTextCopied": false,
+        "publicationApproved": false
+      },
+      "input": {
+        "dataKind": "d073-source-title-input",
+        "schemaVersion": 1,
+        "cardId": "30318",
+        "packetSha256": "96713cad99bbd2293fd11716f535beec0ef4664f43a1b5f53c93f796899c72bb",
+        "titles": null,
+        "chainEvidence": {
+          "dataKind": "d073-ordinary-chain-policy",
+          "schemaVersion": 1,
+          "policy": "D035-D038",
+          "packetSha256": "96713cad99bbd2293fd11716f535beec0ef4664f43a1b5f53c93f796899c72bb",
+          "evidenceUrls": [
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+          ],
+          "events": [
+            {
+              "sourceEventId": 1343,
+              "previousSourceEventId": null
+            },
+            {
+              "sourceEventId": 1344,
+              "previousSourceEventId": 1343
+            },
+            {
+              "sourceEventId": 1345,
+              "previousSourceEventId": 1344
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "dataKind": "d073-source-fact-receipt",
+        "schemaVersion": 1,
+        "cardId": "30318",
+        "packetSha256": "96713cad99bbd2293fd11716f535beec0ef4664f43a1b5f53c93f796899c72bb",
+        "sourceFactsSha256": "01d777d111fe368973879e488b0d99c5b2aa266e71f3c40b68cdc8f62cfe752a",
+        "titleInputSha256": "6dc2d345dbd022ce0d631d3b659be46dc4f325a01b98f183d7a3bb69cef9ae19",
+        "chainEvidenceSha256": "7e7d1a02e653195993dbbf8ba59c80e7e0f4eee2062ff4d2f3a8f321310372fb",
+        "chainEvidenceUrls": [
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "independentGameVerification": false,
+        "publicationApproved": false
+      },
+      "eventDigests": [
+        {
+          "eventId": "gt-json:30318:29",
+          "sha256": "8e259a4aa65437509874663b0b371884aabda1911cd61248a016d72d1a849036"
+        },
+        {
+          "eventId": "gt-json:30318:30",
+          "sha256": "ad1ffd8bf19a06083dc5716a34838a19f4e830a28632a5e18e9d87c1eb0625c5"
+        },
+        {
+          "eventId": "gt-json:30318:1343",
+          "sha256": "bd862eaec515a5c87e917495f8b9cefeb1dc6cd583e7a1dadd029461a9d903aa"
+        },
+        {
+          "eventId": "gt-json:30318:1344",
+          "sha256": "a6d445d0454e797ee89c16bae1a446da5ab2505497ddfaeb88b046669b13f610"
+        },
+        {
+          "eventId": "gt-json:30318:1345",
+          "sha256": "7c772b149c1cd09dd295991c5c7492d884f5c8c6330286bb712952cc5468cc58"
+        }
+      ]
+    },
+    {
+      "packet": {
+        "dataKind": "d069-json-review-packet",
+        "schemaVersion": 1,
+        "cardId": "30319",
+        "sourceUrl": "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+        "buildId": "YPLOSdvvNw27c516AQvYw",
+        "bodySha256": "00c556b8795aa18633b2ed7a4d4bbaa88d428c6428abfc9a4291957a1ee58d63",
+        "sourcePin": {
+          "commit": "0e87f7fce5e769056dded789cdb08d921380624b",
+          "cardBlob": "a6fec178de309785ce049966122d11dc29506b8a",
+          "skillBlob": "0bc7075be624880f6a6f3e65967db0b00d37c4a8"
+        },
+        "existingCatalogSha256": "8399cbf87b7a651d413ef59439fd71fa9e97fbf0e2326dc44dd5e2bd411d2866",
+        "events": [
+          {
+            "sourceEventId": 137,
+            "category": "random",
+            "categoryOrdinal": 1,
+            "titleSha256": "31d00adbb82f2761b11c2f812c55fd0097d158928fc269938b0f967c83ae9ae9",
+            "exactTitleSha256": "3029aa5156d0d127f2a4d8997e4795d29db34ccdfe6f38af5e368bffa8ca7849",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 138,
+            "category": "random",
+            "categoryOrdinal": 2,
+            "titleSha256": "c7b1b3265646e6022a794f66cd200ca52bbd67780e86eba46e75ed3a47ac7aa4",
+            "exactTitleSha256": "c7b1b3265646e6022a794f66cd200ca52bbd67780e86eba46e75ed3a47ac7aa4",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 4,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:201641",
+                        "level": 1,
+                        "sourceOrdinal": 1
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 1,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1346,
+            "category": "arrows",
+            "categoryOrdinal": 1,
+            "titleSha256": "a834e552f993334f7badf5b7bf5ec3bde67394c45aa4f92b39c65e35cf983e19",
+            "exactTitleSha256": "a834e552f993334f7badf5b7bf5ec3bde67394c45aa4f92b39c65e35cf983e19",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 5,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1347,
+            "category": "arrows",
+            "categoryOrdinal": 2,
+            "titleSha256": "0f8c0cc700e9467d62a4a34812753c73ea2e6270cbc29aa8e8382e9c95ff7fed",
+            "exactTitleSha256": "0f8c0cc700e9467d62a4a34812753c73ea2e6270cbc29aa8e8382e9c95ff7fed",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:204412",
+                        "level": 1,
+                        "sourceOrdinal": 4
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 4,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1348,
+            "category": "arrows",
+            "categoryOrdinal": 3,
+            "titleSha256": "e632a574fc7284cf01f74ad572a9385c4857f44ac5fd9e8c9f71d48aa84fa63b",
+            "exactTitleSha256": "84a3ad40ab21fc1704e697141215f5842f541858d83f313ad7020eaf4b984a9b",
+            "selection": "auto",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": false,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:202371",
+                        "level": 1,
+                        "sourceOrdinal": 3
+                      },
+                      {
+                        "skillId": "skill:204151",
+                        "level": 2,
+                        "sourceOrdinal": 4
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "awaiting-independent-fact-review",
+        "reasonCodes": [],
+        "sourceContext": {
+          "levelDependent": false,
+          "levelDependentFieldInvalid": false,
+          "historyEventIds": []
+        },
+        "identifyingTitles": [
+          {
+            "sourceEventId": 137,
+            "title": "生徒会役員！"
+          },
+          {
+            "sourceEventId": 138,
+            "title": "孤狼"
+          },
+          {
+            "sourceEventId": 1346,
+            "title": "生徒会副会長の報告書"
+          },
+          {
+            "sourceEventId": 1347,
+            "title": "生徒会副会長の根源"
+          },
+          {
+            "sourceEventId": 1348,
+            "title": "生徒会副会長の“未来”"
+          }
+        ],
+        "sourceSiteTextCopied": false,
+        "publicationApproved": false
+      },
+      "input": {
+        "dataKind": "d073-source-title-input",
+        "schemaVersion": 1,
+        "cardId": "30319",
+        "packetSha256": "a01b16cf5e02dadc35d42ddc3f3b8cad784dc626c8668630e1ec3a601e0422b7",
+        "titles": null,
+        "chainEvidence": {
+          "dataKind": "d073-ordinary-chain-policy",
+          "schemaVersion": 1,
+          "policy": "D035-D038",
+          "packetSha256": "a01b16cf5e02dadc35d42ddc3f3b8cad784dc626c8668630e1ec3a601e0422b7",
+          "evidenceUrls": [
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+          ],
+          "events": [
+            {
+              "sourceEventId": 1346,
+              "previousSourceEventId": null
+            },
+            {
+              "sourceEventId": 1347,
+              "previousSourceEventId": 1346
+            },
+            {
+              "sourceEventId": 1348,
+              "previousSourceEventId": 1347
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "dataKind": "d073-source-fact-receipt",
+        "schemaVersion": 1,
+        "cardId": "30319",
+        "packetSha256": "a01b16cf5e02dadc35d42ddc3f3b8cad784dc626c8668630e1ec3a601e0422b7",
+        "sourceFactsSha256": "27afc0361b30004963abcc378cdc7270bc762a3101f94c72de8b00454c63d37c",
+        "titleInputSha256": "9b25f5a94768521793f890357198bcc8afc0e0c04def08a605f16e8d0f0935b0",
+        "chainEvidenceSha256": "19bb72e3c6d23566d7dc4b8125b0af34b4f9e7659711b15636e0add3d7c6b1a2",
+        "chainEvidenceUrls": [
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "independentGameVerification": false,
+        "publicationApproved": false
+      },
+      "eventDigests": [
+        {
+          "eventId": "gt-json:30319:137",
+          "sha256": "46a1758449d758b0a4925cc32c340442b58bcbbe4ddbbf7531c766719a17a35e"
+        },
+        {
+          "eventId": "gt-json:30319:138",
+          "sha256": "95afacf35a015609956fd1c5896a22ccca810d5770f3ec3f3f41c8bc9a091a33"
+        },
+        {
+          "eventId": "gt-json:30319:1346",
+          "sha256": "36d8478c3d5fee76832bb0f0d914306f48420cf80eb8342adee7dd098409cf5f"
+        },
+        {
+          "eventId": "gt-json:30319:1347",
+          "sha256": "d97d3245802215b73b7e4d2854bdbfc3a19c9f4c9252e99eb6e125ab196fb509"
+        },
+        {
+          "eventId": "gt-json:30319:1348",
+          "sha256": "b5381c2d6390e028eb2fe2a54aa7c0b70899d4a646f3139184e6901aab7f4740"
+        }
+      ]
+    },
+    {
+      "packet": {
+        "dataKind": "d069-json-review-packet",
+        "schemaVersion": 1,
+        "cardId": "30320",
+        "sourceUrl": "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+        "buildId": "YPLOSdvvNw27c516AQvYw",
+        "bodySha256": "c22731922d13036bab53d81728bffb1e2f46dfd1c28ee38545fc5b79d3b34426",
+        "sourcePin": {
+          "commit": "0e87f7fce5e769056dded789cdb08d921380624b",
+          "cardBlob": "a6fec178de309785ce049966122d11dc29506b8a",
+          "skillBlob": "0bc7075be624880f6a6f3e65967db0b00d37c4a8"
+        },
+        "existingCatalogSha256": "8399cbf87b7a651d413ef59439fd71fa9e97fbf0e2326dc44dd5e2bd411d2866",
+        "events": [
+          {
+            "sourceEventId": 243,
+            "category": "random",
+            "categoryOrdinal": 1,
+            "titleSha256": "f21dca6c604b21ce8a3f48479bf293c7137137be2de14406d9dcd1c21611e8b5",
+            "exactTitleSha256": "f21dca6c604b21ce8a3f48479bf293c7137137be2de14406d9dcd1c21611e8b5",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 244,
+            "category": "random",
+            "categoryOrdinal": 2,
+            "titleSha256": "0acac3ae928b208d7f45ab663f0cc7f3fe8edba5c4e38cb5f0052caeab06a5f7",
+            "exactTitleSha256": "0acac3ae928b208d7f45ab663f0cc7f3fe8edba5c4e38cb5f0052caeab06a5f7",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:202082",
+                        "level": 1,
+                        "sourceOrdinal": 1
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 1,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1349,
+            "category": "arrows",
+            "categoryOrdinal": 1,
+            "titleSha256": "437b79e4fa64c5c9e71644cf8536734ca6527ba19265d823936884837cf80f8f",
+            "exactTitleSha256": "437b79e4fa64c5c9e71644cf8536734ca6527ba19265d823936884837cf80f8f",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 4,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1350,
+            "category": "arrows",
+            "categoryOrdinal": 2,
+            "titleSha256": "378db6800979e6d9e8f8da00fbd7c6d3b1781ef8458b60c432dc828971ac9ef0",
+            "exactTitleSha256": "378db6800979e6d9e8f8da00fbd7c6d3b1781ef8458b60c432dc828971ac9ef0",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:201651",
+                        "level": 1,
+                        "sourceOrdinal": 2
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1351,
+            "category": "arrows",
+            "categoryOrdinal": 3,
+            "titleSha256": "e714b71e1e50159eeb53b7f09bd78cd33fc86431ea77318fa54cd8cdbab40e8f",
+            "exactTitleSha256": "e714b71e1e50159eeb53b7f09bd78cd33fc86431ea77318fa54cd8cdbab40e8f",
+            "selection": "auto",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": false,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:203801",
+                        "level": 2,
+                        "sourceOrdinal": 3
+                      },
+                      {
+                        "skillId": "skill:204721",
+                        "level": 1,
+                        "sourceOrdinal": 4
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "awaiting-independent-fact-review",
+        "reasonCodes": [],
+        "sourceContext": {
+          "levelDependent": false,
+          "levelDependentFieldInvalid": false,
+          "historyEventIds": []
+        },
+        "identifyingTitles": [
+          {
+            "sourceEventId": 243,
+            "title": "窓側が好きなお客さん"
+          },
+          {
+            "sourceEventId": 244,
+            "title": "ひとりが好きなクラスメイトさん"
+          },
+          {
+            "sourceEventId": 1349,
+            "title": "戸惑いのレクチャー"
+          },
+          {
+            "sourceEventId": 1350,
+            "title": "不器用コミュニケーション"
+          },
+          {
+            "sourceEventId": 1351,
+            "title": "ひそやかな温もり"
+          }
+        ],
+        "sourceSiteTextCopied": false,
+        "publicationApproved": false
+      },
+      "input": {
+        "dataKind": "d073-source-title-input",
+        "schemaVersion": 1,
+        "cardId": "30320",
+        "packetSha256": "acc8f767019c945c7dd2db16f6ca1688730f3ec0527f0e6831e2e6f35fc5bc97",
+        "titles": null,
+        "chainEvidence": {
+          "dataKind": "d073-ordinary-chain-policy",
+          "schemaVersion": 1,
+          "policy": "D035-D038",
+          "packetSha256": "acc8f767019c945c7dd2db16f6ca1688730f3ec0527f0e6831e2e6f35fc5bc97",
+          "evidenceUrls": [
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+          ],
+          "events": [
+            {
+              "sourceEventId": 1349,
+              "previousSourceEventId": null
+            },
+            {
+              "sourceEventId": 1350,
+              "previousSourceEventId": 1349
+            },
+            {
+              "sourceEventId": 1351,
+              "previousSourceEventId": 1350
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "dataKind": "d073-source-fact-receipt",
+        "schemaVersion": 1,
+        "cardId": "30320",
+        "packetSha256": "acc8f767019c945c7dd2db16f6ca1688730f3ec0527f0e6831e2e6f35fc5bc97",
+        "sourceFactsSha256": "eac1cc0925dc1457f8aeba75ff9b7dec13af5bbdb79889835e7ec3ad7b37b7c7",
+        "titleInputSha256": "4cfbbd4239aec8cec00318c96f2f86dbaf20269b9f4e52bfdcee18a158e07e9c",
+        "chainEvidenceSha256": "cd846753e4e6b349c0472623b1bce54c5ae438a2082702caf509d4fbb855f355",
+        "chainEvidenceUrls": [
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "independentGameVerification": false,
+        "publicationApproved": false
+      },
+      "eventDigests": [
+        {
+          "eventId": "gt-json:30320:243",
+          "sha256": "7c2c61345edc1887603d440fee1374a75ca8b7aae7aaad6db7d5ac0d175f1309"
+        },
+        {
+          "eventId": "gt-json:30320:244",
+          "sha256": "c8872595324ca69d25c7caa12ecb050aa6cf73b6f23efe54214fd29fcb0b288d"
+        },
+        {
+          "eventId": "gt-json:30320:1349",
+          "sha256": "47cfbc7297ff45e81fa86de8548d6071bd4e56b936bafa3132810723c29e704a"
+        },
+        {
+          "eventId": "gt-json:30320:1350",
+          "sha256": "1337fcbc28331b65185796c1540869f4d9b14bfe7b6af7073471ff8f38401244"
+        },
+        {
+          "eventId": "gt-json:30320:1351",
+          "sha256": "9c99a63ce2df9147fb2eac1d26829049b5b34c8722d33771a5f682239f849c5f"
+        }
+      ]
+    },
+    {
+      "packet": {
+        "dataKind": "d069-json-review-packet",
+        "schemaVersion": 1,
+        "cardId": "30321",
+        "sourceUrl": "https://gametora.com/ja/umamusume/supports/30321-duramente",
+        "buildId": "YPLOSdvvNw27c516AQvYw",
+        "bodySha256": "e242a475023cf15e163e57ed8e0e5e28dd3aba312e7d9949877198842178a199",
+        "sourcePin": {
+          "commit": "0e87f7fce5e769056dded789cdb08d921380624b",
+          "cardBlob": "a6fec178de309785ce049966122d11dc29506b8a",
+          "skillBlob": "0bc7075be624880f6a6f3e65967db0b00d37c4a8"
+        },
+        "existingCatalogSha256": "8399cbf87b7a651d413ef59439fd71fa9e97fbf0e2326dc44dd5e2bd411d2866",
+        "events": [
+          {
+            "sourceEventId": 185,
+            "category": "random",
+            "categoryOrdinal": 1,
+            "titleSha256": "5e183a7150af7980fd5f24fd3a130c08f4226459c23b478ca9fdc7b8fd949871",
+            "exactTitleSha256": "5e183a7150af7980fd5f24fd3a130c08f4226459c23b478ca9fdc7b8fd949871",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 186,
+            "category": "random",
+            "categoryOrdinal": 2,
+            "titleSha256": "6435c76e4fdc53bfb7be375522d3b443c8ca2c268cd1aa254b43ed59fcdafc78",
+            "exactTitleSha256": "6435c76e4fdc53bfb7be375522d3b443c8ca2c268cd1aa254b43ed59fcdafc78",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:202602",
+                        "level": 1,
+                        "sourceOrdinal": 1
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 1,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1352,
+            "category": "arrows",
+            "categoryOrdinal": 1,
+            "titleSha256": "35c5064db97709c51ca63e1dcfee4fb59b8547f751a96b82211ab87c066e542f",
+            "exactTitleSha256": "4bca11594d7edb8f6fda07dd1b44b67ed474aba8fcaa2243e39bad21e7cfe715",
+            "selection": "choice",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "labelPresent": true,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1353,
+            "category": "arrows",
+            "categoryOrdinal": 2,
+            "titleSha256": "e21ec9c7fb868193e3e04c39630232027f04d870129d55852eecb6153a819dd0",
+            "exactTitleSha256": "6822b1529aef76ee32386d1f526d2fbfcc496a1c9791b294ff4752b4ca69d0e9",
+            "selection": "auto",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": false,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [],
+                    "terminal": false,
+                    "nonSkillCount": 3,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sourceEventId": 1354,
+            "category": "arrows",
+            "categoryOrdinal": 3,
+            "titleSha256": "359111de347cac5b9c2f0c36fc1eb3119f6ef6af811e96baf626faac75b3c4cb",
+            "exactTitleSha256": "da035c715b734439936af9d5c997efc80d454cf8f31499d3c70eb07af422375f",
+            "selection": "auto",
+            "groups": [
+              {
+                "ordinal": 1,
+                "labelPresent": false,
+                "routes": [
+                  {
+                    "ordinal": 1,
+                    "hints": [
+                      {
+                        "skillId": "skill:201463",
+                        "level": 1,
+                        "sourceOrdinal": 2
+                      }
+                    ],
+                    "terminal": false,
+                    "nonSkillCount": 2,
+                    "unresolved": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "awaiting-independent-fact-review",
+        "reasonCodes": [],
+        "sourceContext": {
+          "levelDependent": false,
+          "levelDependentFieldInvalid": false,
+          "historyEventIds": []
+        },
+        "identifyingTitles": [
+          {
+            "sourceEventId": 185,
+            "title": "流すべきこの汗"
+          },
+          {
+            "sourceEventId": 186,
+            "title": "追うべき背中"
+          },
+          {
+            "sourceEventId": 1352,
+            "title": "『かの者、魔界より現れる』"
+          },
+          {
+            "sourceEventId": 1353,
+            "title": "『夜の王を討伐せよ！』"
+          },
+          {
+            "sourceEventId": 1354,
+            "title": "『満月に光りしは、赤い石』"
+          }
+        ],
+        "sourceSiteTextCopied": false,
+        "publicationApproved": false
+      },
+      "input": {
+        "dataKind": "d073-source-title-input",
+        "schemaVersion": 1,
+        "cardId": "30321",
+        "packetSha256": "0f83fa1fa99af46b92ba6befa20c16de462ca1e16dd81488de05a2819d71a95e",
+        "titles": null,
+        "chainEvidence": {
+          "dataKind": "d073-ordinary-chain-policy",
+          "schemaVersion": 1,
+          "policy": "D035-D038",
+          "packetSha256": "0f83fa1fa99af46b92ba6befa20c16de462ca1e16dd81488de05a2819d71a95e",
+          "evidenceUrls": [
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+            "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+          ],
+          "events": [
+            {
+              "sourceEventId": 1352,
+              "previousSourceEventId": null
+            },
+            {
+              "sourceEventId": 1353,
+              "previousSourceEventId": 1352
+            },
+            {
+              "sourceEventId": 1354,
+              "previousSourceEventId": 1353
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "dataKind": "d073-source-fact-receipt",
+        "schemaVersion": 1,
+        "cardId": "30321",
+        "packetSha256": "0f83fa1fa99af46b92ba6befa20c16de462ca1e16dd81488de05a2819d71a95e",
+        "sourceFactsSha256": "d89facf803cdf894dab6d90f877e6444a7dadd7c35d9cf38d8e23e085d0478cf",
+        "titleInputSha256": "10b66857c358d0ce0dbcd7788be3bda9a92d48ad4ae031cbae540ffb8c928edc",
+        "chainEvidenceSha256": "be35a8d220f87742a478658012df12729eb527b9e34152d1cd0f66e825d4818a",
+        "chainEvidenceUrls": [
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "independentGameVerification": false,
+        "publicationApproved": false
+      },
+      "eventDigests": [
+        {
+          "eventId": "gt-json:30321:185",
+          "sha256": "473b931cfbc742cc608f3d9322f821fa593dafd6beb82cb1e45d8c46a7fa7ce1"
+        },
+        {
+          "eventId": "gt-json:30321:186",
+          "sha256": "d6ea12ca0fe6c35fa54cb563e789d6b25f16d5d78ee158e27059457336db26aa"
+        },
+        {
+          "eventId": "gt-json:30321:1352",
+          "sha256": "0842bf6bd038c040d3015939c657c44ff0576c51c8133f91572be96386917e7f"
+        },
+        {
+          "eventId": "gt-json:30321:1353",
+          "sha256": "36e6dc3b49f48d5da8c23077f5914d8c1c41e77123ccc172d000419f9321a21b"
+        },
+        {
+          "eventId": "gt-json:30321:1354",
+          "sha256": "2cf8c0245f817c77dc4b987678c86d2650cc7526263155af7243e730d19ea857"
+        }
+      ]
+    }
+  ]
+}

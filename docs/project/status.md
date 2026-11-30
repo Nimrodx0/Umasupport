@@ -48,6 +48,8 @@ D-079（[#597](https://github.com/Nimrodx0/Umasupport/pull/597)）はmain統合�
 
 ## 公開イベントの検証対象（本番JSON）
 
+2026-11-30：利用者はGameTora直接取得由来の旧保留20件の正式収録を承認。残る旧保留5件もGameWithとの一致を必須とせずGameTora取得事実に基づく。4カード20件のD-073事実変換・固定証跡を[限定取得run](https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625)で確認。専用DB増分のplan・配信受入はこの承認とは別に確認する。[Issue #302](https://github.com/Nimrodx0/Umasupport/issues/302)。
+
 - 公開イベント（公開JSON実測）：**2,521件**／**564カード**。この機械検査対象はmainの[承認済みJSON](../../poc/data/reviewed_events.v1.json)（固定復旧版）。現在の専用配信DB revision 1も同じ件数。今後の専用DB増分時には配信版と固定復旧版を区別し、固定版用の検査値を配信版の件数で上書きしない。現行ゲーム全体の網羅率ではない。
 - 固定技術変換2,512件中、旧公開保留25件（GameWith補正1、別出典編集追加24）は公開から分離。[公開承認監査](../evidence/events/phase2-no-inquiry-publication-assessment-20261102.md)・[出典例外分類](../evidence/events/phase2-source-lineage-exception-map-20261102.md)。
 - 吾妻R/SSR（10149/30323）の22イベントをD-070で正式追加（[#561](https://github.com/Nimrodx0/Umasupport/pull/561)）。スキル経路の部分収録で、非スキル数値・状態／シナリオ効果は未収録。以後の新規自動増分は未検証。
