@@ -2398,6 +2398,466 @@
         "kind": "original-factual-description",
         "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
       }
+    },
+    {
+      "cardId": "30320",
+      "eventId": "gt-json:30320:243",
+      "eventSha256": "7c2c61345edc1887603d440fee1374a75ca8b7aae7aaad6db7d5ac0d175f1309",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30320",
+      "eventId": "gt-json:30320:244",
+      "eventSha256": "c8872595324ca69d25c7caa12ecb050aa6cf73b6f23efe54214fd29fcb0b288d",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30320",
+      "eventId": "gt-json:30320:1349",
+      "eventSha256": "47cfbc7297ff45e81fa86de8548d6071bd4e56b936bafa3132810723c29e704a",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30320",
+      "eventId": "gt-json:30320:1350",
+      "eventSha256": "1337fcbc28331b65185796c1540869f4d9b14bfe7b6af7073471ff8f38401244",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30320",
+      "eventId": "gt-json:30320:1351",
+      "eventSha256": "9c99a63ce2df9147fb2eac1d26829049b5b34c8722d33771a5f682239f849c5f",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30320-admire-groove",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30321",
+      "eventId": "gt-json:30321:185",
+      "eventSha256": "473b931cfbc742cc608f3d9322f821fa593dafd6beb82cb1e45d8c46a7fa7ce1",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30321",
+      "eventId": "gt-json:30321:186",
+      "eventSha256": "d6ea12ca0fe6c35fa54cb563e789d6b25f16d5d78ee158e27059457336db26aa",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30321",
+      "eventId": "gt-json:30321:1352",
+      "eventSha256": "0842bf6bd038c040d3015939c657c44ff0576c51c8133f91572be96386917e7f",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30321",
+      "eventId": "gt-json:30321:1353",
+      "eventSha256": "36e6dc3b49f48d5da8c23077f5914d8c1c41e77123ccc172d000419f9321a21b",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30321",
+      "eventId": "gt-json:30321:1354",
+      "eventSha256": "2cf8c0245f817c77dc4b987678c86d2650cc7526263155af7243e730d19ea857",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30321-duramente",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
     }
   ]
 }

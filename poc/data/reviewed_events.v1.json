@@ -116672,6 +116672,224 @@
           ]
         }
       ]
+    },
+    {
+      "cardId": "30320",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30320:243",
+          "name": "窓側が好きなお客さん",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30320:244",
+          "name": "ひとりが好きなクラスメイトさん",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:202082",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "ワンチャンス"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30320:1349",
+          "name": "戸惑いのレクチャー",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30320:1350",
+          "name": "不器用コミュニケーション",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30320:1349"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:201651",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "スリップストリーム"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30320:1351",
+          "name": "ひそやかな温もり",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30320:1350"
+              }
+            ]
+          },
+          "rewards": [
+            {
+              "skillId": "skill:203801",
+              "kind": "hint",
+              "level": 2,
+              "verifiedSkillName": "解き放つ情念"
+            },
+            {
+              "skillId": "skill:204721",
+              "kind": "hint",
+              "level": 1,
+              "verifiedSkillName": "一往直前"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "30321",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30321:185",
+          "name": "流すべきこの汗",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30321:186",
+          "name": "追うべき背中",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:202602",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "イグニッション"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30321:1352",
+          "name": "『かの者、魔界より現れる』",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30321:1353",
+          "name": "『夜の王を討伐せよ！』",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30321:1352"
+              }
+            ]
+          },
+          "rewards": []
+        },
+        {
+          "id": "gt-json:30321:1354",
+          "name": "『満月に光りしは、赤い石』",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30321:1353"
+              }
+            ]
+          },
+          "rewards": [
+            {
+              "skillId": "skill:201463",
+              "kind": "hint",
+              "level": 1,
+              "verifiedSkillName": "月影円刃"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
