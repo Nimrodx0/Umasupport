@@ -6,6 +6,10 @@
 
 現行の情報は [文書の入口](../index.md) → [要件](../reference/requirements.md)・[開発状況](../project/status.md)・[ロードマップ](../project/roadmap.md) を優先してください。調査結果の引用には版・日時・母集団・実行環境・未検証の範囲を併記します。
 
+## イベント取得・公開
+
+- [2026-11-30：旧公開保留25件のGameTora限定取得・収録](events/historical-gap-gametora-20261130.md)：D-080の直接事実採用、20件の増分と特殊1件、未掲載4件の根拠。
+
 ## 文書体系・開発体制の監査
 
 - [全体文書設計と引き継ぎの監査（2026-11-06）](quality/documentation-architecture-review-20261106.md)：理想と評価、今回の処置、残す課題。
