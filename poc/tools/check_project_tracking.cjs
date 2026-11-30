@@ -6,8 +6,16 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
+const MAX_STATUS_CHARS = 12000;
+
+function validateStatusSize(status) {
+  if (status.length > MAX_STATUS_CHARS)
+    throw new Error('status.md exceeds ' + MAX_STATUS_CHARS + ' characters; replace superseded progress and move detailed history to evidence/archive');
+}
+
 function validateDocs() {
   const status = read('docs/project/status.md');
+  validateStatusSize(status);
   const roadmap = read('docs/project/roadmap.md');
   const catalog = JSON.parse(read('poc/data/reviewed_events.v1.json'));
   if (!Array.isArray(catalog.cards)) throw new Error('Unexpected approved catalog shape: cards array missing');
@@ -105,4 +113,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = {validateDocs, scanIssues};
+module.exports = {validateDocs, scanIssues, validateStatusSize};
