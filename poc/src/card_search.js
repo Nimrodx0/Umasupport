@@ -227,6 +227,9 @@ function maximumSkillSet(groups,accept=()=>true){
  function walk(i,chosen){
   if(chosen.size>best.size)best=chosen;
   if(i===variable.length||union(chosen,suffix[i]).size<=best.size)return;
+  let upper=chosen.size;
+  for(let j=i;j<variable.length;j++)upper+=Math.max(...variable[j].map(s=>[...s].filter(id=>!chosen.has(id)).length));
+  if(upper<=best.size)return;
   const next=variable[i].map(s=>union(chosen,s)).sort((a,b)=>b.size-a.size);
   for(const s of next)walk(i+1,s);
  }

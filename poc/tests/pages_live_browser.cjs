@@ -226,6 +226,28 @@ async function main(){
   const stored=await cacheInventory(page);
   assert.ok(Object.values(stored).every(r=>r.present&&r.textLength>10000&&r.fetchedAt));
   const cardId=actual.candidate.id,skillId=actual.candidate.hint;
+  // Every live card must complete the exact solver, and at least one card
+  // must demonstrate that a union of mutually exclusive rewards overstates it.
+  const maxAudit=await page.evaluate(()=>{
+   const m=window.UmaDemoData,s=window.UmaCardSearch;
+   let changed=0,example=null;
+   for(const c of m.cards){
+    const union=s.potentialSkillIds(c,m,4).size,max=s.maximumSkillSet(s.feasibleSkillGroups(c,m,4)).size;
+    if(max>union)throw Error('Feasible maximum exceeds union');
+    if(max<union){changed++;if(!example)example={id:c.id,name:c.name,union,max};}
+   }
+   return {cards:m.cards.length,changed,example};
+  });
+  assert.ok(maxAudit.changed>0,'Expected a real exclusive event reward combination');
+  await (await control(page,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
+  await (await control(page,'#picker-search')).fill(maxAudit.example.id);
+  const feasibleCount=page.locator('.picker-card[data-id="'+maxAudit.example.id+'"] .picker-acquisition-count');
+  assert.equal(Number(await feasibleCount.getAttribute('data-total-skills')),maxAudit.example.max);
+  assert.equal(Number(await feasibleCount.getAttribute('data-new-skills')),maxAudit.example.max);
+  assert.equal(Number(await feasibleCount.getAttribute('data-both-new-skills')),maxAudit.example.max);
+  await (await control(page,'button[data-action="close"]')).click();
+  console.log('D082_LIVE_FEASIBLE='+JSON.stringify({cards:maxAudit.cards,changed:maxAudit.changed,union:maxAudit.example.union,max:maxAudit.example.max}));
+
   // Real deck and goal UI, with a card/hint chosen from the live game-data source.
   await (await control(page,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
   await (await control(page,'#picker-search')).fill(actual.candidate.name);

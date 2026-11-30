@@ -228,3 +228,18 @@ test('separate maxima may select different routes, and negative effects never in
  assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金','skill:夢'])),{total:2,newCount:2,bothNewCount:1,crossReduction:1});
  assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(['skill:金','skill:夢'])),{total:2,newCount:1,bothNewCount:1,crossReduction:0});
 });
+
+test('maximum distinct-ID solver agrees with exhaustive enumeration on small overlapping groups',()=>{
+ const {maximumSkillSet}=require('../src/card_search.js');
+ let seed=17;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+ for(let n=0;n<100;n++){
+  const groups=Array.from({length:5},()=>Array.from({length:3},()=>new Set(Array.from({length:8},(_,i)=>String(i)).filter(()=>rand()<0.3))));
+  const accept=id=>Number(id)%2===0||n%2===0;
+  let best=0;
+  function walk(i,set){if(i===groups.length){best=Math.max(best,set.size);return;}for(const opt of groups[i])walk(i+1,new Set([...set,...[...opt].filter(accept)]));}
+  walk(0,new Set());assert.equal(maximumSkillSet(groups,accept).size,best);
+ }
+ // Disjoint alternatives should not require traversing 2^36 paths.
+ const groups=Array.from({length:36},(_,i)=>[new Set(['a'+i]),new Set(['b'+i])]);
+ assert.equal(maximumSkillSet(groups).size,36);
+});
