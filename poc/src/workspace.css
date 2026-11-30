@@ -374,3 +374,26 @@ tbody tr[data-skill]:hover, tbody tr.skill-group-child:hover { background: var(-
  .card-compact-table { font-size: .75rem; }
  .card-compact-table th, .card-compact-table td { padding: 5px 4px; }
 }
+
+/* D085: thumb-reachable dismiss for every real modal. */
+.modal-mobile-dismiss { display: none; }
+@media (max-width:680px), (max-width:980px) and (pointer:coarse) {
+ .overlay, .overlay:not(.side-overlay), .side-overlay {
+  align-items: flex-end; justify-content: center;
+  padding: max(48px, calc(env(safe-area-inset-top, 0px) + 16px)) 0 0;
+ }
+ .modal, .side-panel {
+  width: 100%; max-width: none; height: auto; max-height: 100%; min-height: 0;
+  border-radius: 14px 14px 0 0; border-width: 1px 0 0;
+  display: flex; flex-direction: column;
+ }
+ .side-panel { height: 100%; }
+ .modal-head, .modal-foot, .modal-mobile-dismiss { flex: 0 0 auto; }
+ .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+ .modal-foot { padding-block: 8px; }
+ .modal-mobile-dismiss {
+  display: flex; padding: 8px 16px max(8px, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); background: var(--panel);
+ }
+ .modal-mobile-dismiss .btn { width: 100%; min-height: 44px; font-weight: 650; }
+}

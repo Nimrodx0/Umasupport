@@ -352,6 +352,18 @@ async function main(){
   await page.unroute('**/refs/heads/data/events/manifest.json');
   // Desktop Chromium resized to a narrow viewport is NOT an actual Android device.
   await page.setViewportSize({width:390,height:844});
+  const opener=page.locator('[data-action="edit-card"][data-deck="main"][data-index="0"]');
+  await (await control(page,'[data-action="edit-card"][data-deck="main"][data-index="0"]')).click();
+  const closeBottom=page.locator('[data-action="close-bottom"]');
+  assert.ok(await closeBottom.isVisible());
+  await page.locator('.modal-body').evaluate(e=>{e.scrollTop=e.scrollHeight;});
+  const b=await closeBottom.boundingBox();
+  assert.ok(b.height>=44&&b.y+b.height<=845&&b.y>=744);
+  assert.ok(await page.locator('.modal').evaluate(e=>e.getBoundingClientRect().top>=47));
+  await closeBottom.click();assert.equal(await page.locator('.modal').count(),0);
+  await opener.click();await page.mouse.click(195,20);assert.equal(await page.locator('.modal').count(),0);
+  await opener.click();await page.keyboard.press('Escape');assert.equal(await page.locator('.modal').count(),0);
+  console.log('D085_PAGES_DISMISS=PASS');
   const geometry=await page.evaluate(()=>({width:window.innerWidth,
    documentWidth:document.documentElement.scrollWidth}));
   assert.ok(geometry.documentWidth<=geometry.width+3,

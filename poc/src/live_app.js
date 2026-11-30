@@ -238,11 +238,13 @@ function titleModal(title,subtitle,body,foot=''){
   document.getElementById('page-region').innerHTML=`<header class="page-heading"><div><h2 id="page-title" tabindex="-1">${esc(title)}</h2><p class="muted">${esc(subtitle)}</p></div>${ui.page.kind==='deck-events'?'<button class="btn" data-action="navigate" data-page="workspace">編成へ戻る</button>':''}</header><div class="page-body">${body}</div>${foot?'<div class="page-foot">'+foot+'</div>':''}`;
   return;
  }
+ // Preserve native disclosure state before rebuilding the modal.
+ for(const d of document.querySelectorAll('.modal details[data-disclosure]'))ui.disclosures[d.dataset.disclosure]=d.open;
  const lastField=document.activeElement?.id||'';
  const side=['pick','edit','card-detail','skill','assign','goals','source-health'].includes(ui.modal?.kind);
  document.getElementById('app-shell')?.setAttribute?.('inert','');
  document.body?.classList?.add('dialog-open');
- document.getElementById('modal-layer').innerHTML=`<div class="overlay ${side?'side-overlay':''}" data-action="close-overlay"><section class="modal ${side?'side-panel':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-head"><div><h2>${esc(title)}</h2><div class="modal-sub">${esc(subtitle)}</div></div><button class="btn tiny" data-action="close">閉じる ×</button></div><div class="modal-body">${body}</div>${foot?`<div class="modal-foot">${foot}</div>`:''}</section></div>`;
+ document.getElementById('modal-layer').innerHTML=`<div class="overlay ${side?'side-overlay':''}" data-action="close-overlay"><section class="modal ${side?'side-panel':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-head"><div><h2>${esc(title)}</h2><div class="modal-sub">${esc(subtitle)}</div></div><button class="btn tiny" data-action="close">閉じる ×</button></div><div class="modal-body">${body}</div>${foot?`<div class="modal-foot">${foot}</div>`:''}<div class="modal-mobile-dismiss"><button type="button" class="btn" data-action="close-bottom" aria-label="閉じる（画面下部）">閉じる ×</button></div></section></div>`;
  const prior=lastField?document.getElementById(lastField):null;
  const target=prior?.closest?.('.modal')?prior:
   ['pick','card-library'].includes(surface()?.kind)?document.getElementById('picker-search'):
@@ -708,8 +710,9 @@ case 'owned-manage':navigate('owned');break;
  case 'picker-next':ui.pickerPage++;pickerRefresh();break;
  case 'owned-prev':ui.ownedPage=Math.max(0,ui.ownedPage-1);refreshOwnedGrid();break;
  case 'owned-next':ui.ownedPage++;refreshOwnedGrid();break;
- case 'close-overlay':ui.modal=null;renderModal();break;
-case 'close':ui.modal=null;renderModal();break;
+ case 'close-overlay':
+case 'close-bottom':
+case 'close':dismissModal();break;
 case 'card-library':ui.pickerFitContext={};ui.pickerFitOnly=false;if(['goals-desc','new-skills-desc','both-new-skills-desc','total-skills-desc','fit-count-desc'].includes(ui.pickerSort))ui.pickerSort='id-desc';navigate('cards');break;
 case 'card-detail':{const id=el.dataset.id;if(!data.cardById[id])break;ui.modal={kind:'card-detail',cardId:id,stage:4,returnTo:ui.modal};renderModal();break;}
 case 'modal-back':ui.modal=ui.modal?.returnTo||null;renderModal();if(!ui.modal)restoreModalFocus();{const body=document.querySelector('.modal-body');if(body)body.scrollTop=ui.modal?.scrollTop||0;}break;
@@ -756,6 +759,11 @@ case 'import-replace':if(ui.importCandidate&&confirm('現在の編成・所持�
 case 'import-merge':if(ui.importCandidate){try{const result=window.UmaSettings.merge(state,ui.importCandidate,data);state=result.settings;settingsLoadError=null;ui.importCandidate=null;ui.importPreview=null;ui.modal=null;saveRender();}catch(e){ui.importPreview={error:e.message};renderModal();}}break;
 case 'reset':if(confirm('すべての設定を初期状態に戻しますか？')){state=DEFAULT();settingsLoadError=null;ui.modal=null;saveRender();}break;
 }}
+function dismissModal(){
+ if(!ui.modal)return;
+ if(ui.modal.kind==='import-preview'){ui.importCandidate=null;ui.importPreview=null;}
+ ui.modal=null;renderModal();
+}
 function restoreModalFocus(){
  const opener=ui.modalOpener;
  const target=opener?.isConnected?opener:Array.from(document.querySelectorAll?.('[data-action]')||[]).find(el=>el.dataset.action===opener?.dataset?.action&&el.dataset.deck===opener?.dataset?.deck&&el.dataset.index===opener?.dataset?.index&&el.dataset.id===opener?.dataset?.id);
@@ -781,7 +789,10 @@ document.addEventListener('change',e=>{const el=e.target;if(el.id==='catalog-lab
  }});
 document.addEventListener('keydown',e=>{
  if(!ui.modal)return;
- if(e.key==='Escape'){e.preventDefault();ui.modal=null;renderModal();restoreModalFocus();return;}
+ if(e.key==='Escape'){
+  if(e.isComposing||e.keyCode===229)return;
+  e.preventDefault();e.stopPropagation();dismissModal();restoreModalFocus();return;
+ }
  if(e.key!=='Tab')return;
  const modal=document.querySelector('.modal');if(!modal)return;
  const focusable=Array.from(modal.querySelectorAll(
@@ -794,7 +805,7 @@ document.addEventListener('keydown',e=>{
  }else if(!e.shiftKey&&(active===last||!modal.contains(active))){
   e.preventDefault();first.focus({preventScroll:true});
  }
-});
+},true);
 render();
 void autoCatalogLabels();
 })();

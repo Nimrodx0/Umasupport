@@ -184,6 +184,8 @@ async function main(){
    await (await control(page,'[data-picker-fit-axis="ground_condition"]')).selectOption('1');
    const detail=page.locator('#card-fit-detail');await detail.waitFor();
    const verifyDetail=async stage=>{
+    const summary=detail.locator('[data-disclosure="card-fit"] > summary');
+    if(!await summary.evaluate(e=>e.parentElement.open))await summary.click();
     const v=await page.evaluate(({id,stage,rows})=>UmaCardSuitabilityView.browseCard(UmaDemoData.cardById[id],{stage},UmaDemoData,new Map(rows.map(r=>[r.appSkillId,r])),{running_style:2,ground_condition:1}),{id,stage,rows:bundle.rows});
     for(const [k,cur,pot] of [['total',v.current.counts.total,v.potential.counts.total],['inside',v.current.counts.total-v.current.counts.outside-v.current.counts.scopeUnknown-v.current.counts.scopePending,v.potential.counts.total-v.potential.counts.outside-v.potential.counts.scopeUnknown-v.potential.counts.scopePending],['matching',v.current.matching,v.potential.matching]]){const cells=detail.locator('[data-fit-group="'+k+'"] td');assert.equal(await cells.nth(1).innerText(),String(cur));assert.equal(await cells.nth(2).innerText(),String(pot));}
     for(const k of Object.keys(v.current.counts).filter(x=>x!=='total')){
@@ -192,7 +194,13 @@ async function main(){
     }
    };
    await verifyDetail(4);await (await control(page,'#stage-select')).selectOption('0');await verifyDetail(0);
-   const prior=await snapshot();await (await control(detail,'summary')).click();assert(await detail.locator('.fit-name-tree').isVisible());assert(await page.locator('#card-skill-list').isVisible());assert.equal(await snapshot(),prior);
+   const prior=await snapshot();
+   const summary=detail.locator('[data-disclosure="card-fit"] > summary');
+   if(await summary.evaluate(e=>e.parentElement.open))await summary.click();
+   assert.equal(await detail.locator('.card-fit-table').isVisible(),false);
+   assert(await page.locator('#card-skill-list').isVisible());
+   await summary.click();assert(await detail.locator('.card-fit-table').isVisible());
+   assert.equal(await detail.locator('.fit-name-tree').count(),0);assert.equal(await snapshot(),prior);
    assert.deepEqual(errors,[]);
    await page.close();
   }
