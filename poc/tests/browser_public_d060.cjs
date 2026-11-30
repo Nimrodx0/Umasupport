@@ -74,7 +74,7 @@ async function main(){
  await deployedAssets();
  const html=await fs.readFile(path.join(ROOT,'poc/live.html'),'utf8'),root=await fs.readFile(path.join(ROOT,'index.html'),'utf8');
  const version=/data-release="([^"]+)"/.exec(html)?.[1];a(version&&/^[a-zA-Z0-9-]+$/.test(version));
- a(root.includes('url=./poc/live.html?v='+version));
+ a(root.includes('url=./poc/live.html"'));
  const runtimeAssets=[...html.matchAll(/(?:src|href)="\.\/(src\/[^"?]+)\?v=([^"]+)"/g)].map(m=>{a.equal(m[2],version);return 'poc/'+m[1];});
  const dynamic=/script\.src='\.\/(src\/[^'?]+)\?v=([^']+)'/.exec(html);a(dynamic);a.equal(dynamic[2],version);runtimeAssets.push('poc/'+dynamic[1]);
  a.equal(new Set(runtimeAssets).size,runtimeAssets.length);
@@ -88,7 +88,7 @@ async function main(){
    // Enter through exactly the ordinary public link, no verify query.
    const actualAssets=new Map();
    page.on('response',r=>{if(expectedAssets.has(r.url()))actualAssets.set(r.url(),r.body().then(b=>sha(b)));});
-   await page.goto(BASE,{waitUntil:'load',timeout:60000});await page.waitForURL(BASE+'poc/live.html?v='+version,{timeout:60000});
+   await page.goto(BASE,{waitUntil:'load',timeout:60000});await page.waitForURL(BASE+'poc/live.html',{timeout:60000});
    await page.locator('#app main.app').waitFor({timeout:60000});
    a.equal(await page.locator('#app-release').getAttribute('data-release'),version);
    a.equal(actualAssets.size,expectedAssets.size,'ordinary entry loaded every versioned asset');
