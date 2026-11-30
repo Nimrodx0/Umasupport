@@ -8,7 +8,7 @@
 
 | 対象 | 確認日・版・範囲 |
 | --- | --- |
-| 公開アプリ | 2026-11-30、D-083、main `e92be60b`、版 `20261130-ui-r5`。Pages配信・29資産のSHA一致・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46343958653)成功。提供枠順は[#612修正後の公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46354395045)成功。D-081/082は[前版で公開受入済み](https://github.com/Nimrodx0/Umasupport/actions/runs/46342736272)。 |
+| 公開アプリ | 2026-11-30、D-084/085/086、main `6da940b6`、版 `20261130-ui-r7`。[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607238)・29資産SHA一致・[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607916)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607860)成功。D-085閉鎖・D-086通常/イベント別3列・D-083提供枠順を実公開Chromiumで確認。 |
 | 公開イベント | 2026-11-30、D-080で専用DB revision 4（568カード・2,542件）、[公開Raw・Chromium受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46337644823)成功。 |
 | 実行時辞書・名簿 | 2026-11-30の[公開適性受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46343958653)で572カード・894スキル、404比較研究ラベル採用・照合保留0。金白は新系列1件を保留。イベントDBの568カードとは別。 |
 | 固定スキル研究 | 2026-11-25、D-052～D-059。固定881スキル・566カード、GlobalSim v77等の限定モデル。 [P2](../plans/skill-conditions/p2.md)・[P3](../plans/skill-conditions/p3.md) |
@@ -18,7 +18,7 @@
 
 | 工程・領域 | 確認済みの到達点 | 残る課題・保留 |
 | --- | --- | --- |
-| W1：公開アプリ・操作性 | 本育成／継承育成、通常ヒント・公開イベント候補、選択・分岐・重複・目標カバー、所持・検索・保存／JSON復元。D-079新UI公開受入済み。D-081/082でデッキ内・両デッキ通算の最多獲得候補数を区別し、排他・打ち切り・到達条件を考慮した最大数別ソートを公開（#610、公開Chromiumで568枚中141枚が全分岐和集合より少ない最大値）。D060公開回帰の旧全分岐期待値不整合を修正し公開再検証成功。D-083で比較表の提供サポカ枠順を公開受入済み。D-084の入替差分・独立フィルター・枠操作はmain統合済み（#614/615、r6の公開適性回帰成功）。D-085のモーダル閉鎖、D-086のサポカ詳細3列は実装・検証中。 | Windows／Android物理端末は利用者指示により保留。実際の利用で判明する操作上の問題を改善。 |
+| W1：公開アプリ・操作性 | 本育成／継承育成、通常ヒント・公開イベント候補、選択・分岐・重複・目標カバー、所持・検索・保存／JSON復元。D-079新UI公開受入済み。D-081/082でデッキ内・両デッキ通算の最多獲得候補数を区別し、排他・打ち切り・到達条件を考慮した最大数別ソートを公開（#610、公開Chromiumで568枚中141枚が全分岐和集合より少ない最大値）。D060公開回帰の旧全分岐期待値不整合を修正し公開再検証成功。D-083で比較表の提供サポカ枠順を公開受入済み。D-084の入替差分・独立フィルター・枠操作はmain統合済み（#614/615）。D-085のモーダル閉鎖、D-086のサポカ詳細3列は#613でmain統合・r7公開・受入済み。 | Windows／Android物理端末は利用者指示により保留。実際の利用で判明する操作上の問題を改善。 |
 | W2：データの公開条件 | 承認済みのイベントを通常入口で提供し、試用・未承認候補を分離。 | 旧固定25件中21件を公開・受入済み、4件はGameTora未掲載。公開条件の継続管理。 |
 | W3／W3.5：新カード更新 | 新ID検知、限定取得、事実変換、審査、専用DB増分公開を接続し自動公開を有効化。D-077/078の有限再試行・訂正機構を実装。D-080で承認済みの実データ増分・個別訂正の公開受入成功。 | 実新カードの自動取得から増分配信・公開受入まで、本番の再試行・公開後の失敗復帰は未検証。 |
 | W4：個別データ差異 | 旧固定コホートと直接取得の審査経路を分離。 | SSR30240等、Checkerの残差、金白322組の独立マスター照合および新系列20494（閃脚気鋭・序／破／急）の上下関係保留（[#28](https://github.com/Nimrodx0/Umasupport/issues/28#issuecomment-7267518174)）。具体的根拠のある例外を扱う。 |
@@ -32,7 +32,9 @@
 
 ### 公開アプリ
 
-D-084：UIレビューの指定6項目（入替差分、適用条件チップ、複数選択、検索状態分離、テーブル型一覧、編成枠の直接操作）の実装変更と回帰試験を追加。候補は `20261130-ui-r6`。[#614](https://github.com/Nimrodx0/Umasupport/pull/614) をmain `d0065ca4` に統合。PRの6CI、[Core回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46384670725)、[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316285)、[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316814) 成功。公開D060はr6の29資産一致後、旧一時検索条件の期待値で停止したためD-084セッション独立保持へ試験を更新。公開適性再受入は未確認。
+D-084：UIレビューの指定6項目（入替差分、適用条件チップ、複数選択、検索状態分離、テーブル型一覧、編成枠の直接操作）の実装変更と回帰試験を追加。候補は `20261130-ui-r6`。[#614](https://github.com/Nimrodx0/Umasupport/pull/614) をmain `d0065ca4` に統合。PRの6CI、[Core回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46384670725)、[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316285)、[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316814) 成功。公開D060はr6の29資産一致後、旧一時検索条件の期待値で停止したためD-084セッション独立保持へ試験を更新。後続のr7公開適性再受入は成功。
+
+D-085/086（[#613](https://github.com/Nimrodx0/Umasupport/pull/613)）はmain `6da940b6`、r7。PRの全6CI、mainの[Core回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607787)、[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607916)、[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607860)が成功。通常入口の29資産一致、通常ヒント7件・イベント1件の3列、モーダル閉鎖、提供枠順、復旧を実公開Chromiumで確認。適性回帰は1280/390px、572カード・894スキル、404研究ラベル採用。物理端末は未検証。
 
 D-079（[#597](https://github.com/Nimrodx0/Umasupport/pull/597)）はmain統合・Pages配信・公開受入済み。3×2編成、PC左編成／右分析、モバイルナビ、独立一覧・イベントページ、12枠提供マトリクス、詳細パネル、段階的フィルター、ライトテーマを提供する。育成条件はデッキ別に保存し、検索内の一時変更は保存しない。既存の集計・保存形式・公開データの承認範囲を維持する。[要件](../reference/requirements.md)・[公開受入](../evidence/quality/ui-workspace-20261128.md)。
 
