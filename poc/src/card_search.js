@@ -60,8 +60,8 @@ function routeOf(card,model,skillQuery=''){
 function matches(card,model,filters={},owned={}){
  const {query='',skillQuery='',rarity='all',type='all',ownership='all',route='all'}=filters;
  if(!card||typeof card.id!=='string')return false;
- if(rarity!=='all'&&card.rarity!==rarity)return false;
- if(type!=='all'&&card.type!==type)return false;
+ const accepts=(v,item)=>v==='all'||(Array.isArray(v)?!v.length||v.includes(item):v===item);
+ if(!accepts(rarity,card.rarity)||!accepts(type,card.type))return false;
  const status=owned[card.id]?.status||'unregistered';
  if(ownership!=='all'&&status!==ownership)return false;
  const q=str(query);

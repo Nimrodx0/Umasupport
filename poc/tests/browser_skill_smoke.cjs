@@ -219,12 +219,18 @@ async function main(){
    await (await control(pickerPage,'button[data-action="pick"][data-deck="inherit"][data-index="0"]')).click();
    assert.deepEqual(await pickerPage.locator('#picker-search').evaluate(input=>({
     start:input.selectionStart,end:input.selectionEnd,length:input.value.length
-   })),{start:0,end:4,length:4},
-   'Switching decks must also select the retained search text');
-   assert.equal(await pickerPage.locator('#picker-only-owned').isChecked(),true);
-   assert.equal(await pickerPage.locator('#picker-skill-search').inputValue(),'右回り○');
-   assert.equal(await pickerPage.locator('button[data-action="set-card"]').count(),0);
-   await (await control(pickerPage,'#picker-only-owned')).uncheck();
+   })),{start:0,end:0,length:0},
+    'D-084: the inheritance picker has its own query');
+    assert.equal(await pickerPage.locator('#picker-only-owned').isChecked(),false);
+    assert.equal(await pickerPage.locator('#picker-skill-search').inputValue(),'');
+    assert.equal(await pickerPage.locator('button[data-action="set-card"]').count(),120);
+    await (await control(pickerPage,'button[data-action="close"]')).click();
+    await (await control(pickerPage,'button[data-action="pick"][data-deck="main"][data-index="1"]')).click();
+    assert.equal(await pickerPage.locator('#picker-only-owned').isChecked(),true);
+    assert.equal(await pickerPage.locator('#picker-skill-search').inputValue(),'右回り○');
+    assert.equal(await pickerPage.locator('#picker-search').inputValue(),'サポカ0');
+    await (await control(pickerPage,'button[data-action="close"]')).click();
+    await (await control(pickerPage,'button[data-action="pick"][data-deck="inherit"][data-index="0"]')).click();
    await (await control(pickerPage,'#picker-search')).fill('サポカ');
    await (await control(pickerPage,'#picker-skill-search')).fill('');
    await (await control(pickerPage,'#picker-route')).selectOption('all');
@@ -261,8 +267,9 @@ async function main(){
    assert.match(await pickerPage.locator('.picker-card').nth(1).innerText(),/目標候補0件/);
    await (await control(pickerPage,'button[data-action="close"]')).click();
    await (await control(pickerPage,'button[data-action="pick"][data-deck="inherit"][data-index="2"]')).click();
-   assert.equal(await pickerPage.locator('#picker-sort').inputValue(),'goals-desc');
-   assert.doesNotMatch(await pickerPage.locator('.picker-card').first().innerText(),/目標候補/,
+   assert.equal(await pickerPage.locator('#picker-sort').inputValue(),'id-desc','D-084: inheritance sort is independent');
+    await (await control(pickerPage,'#picker-sort')).selectOption('goals-desc');
+    assert.doesNotMatch(await pickerPage.locator('.picker-card').first().innerText(),/目標候補/,
     'Main-only goals must never inflate inheritance matching counts');
    await (await control(pickerPage,'button[data-action="close"]')).click();
   }finally{await pickerContext.close();}
@@ -744,8 +751,10 @@ async function main(){
   assert.equal(saved.decks.main[0].slots[0].choices['synthetic-start'],'go');
   await (await control(eventPage,'button[data-action="edit-card"][data-deck="main"][data-index="0"]')).click();
   await (await control(eventPage,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
-  eventPage.once('dialog',dialog=>dialog.dismiss());
   await (await control(eventPage,'button[data-action="set-card"][data-id="30002"]')).click();
+   assert.match(await eventPage.locator('.modal-head').innerText(),/入れ替えの確認/);
+   assert.match(await eventPage.locator('.modal-body').innerText(),/イベント選択・結果指定を解除/);
+   await (await control(eventPage,'button[data-action="modal-back"]')).click();
   saved=await eventPage.evaluate(()=>JSON.parse(localStorage.getItem('uma-support-lab-runtime-umasim-v1')));
   assert.equal(saved.decks.main[0].slots[0].cardId,'30001');
   assert.equal(saved.decks.main[0].slots[0].choices['synthetic-start'],'go');
@@ -787,7 +796,8 @@ async function main(){
   await (await control(eventPage,'button[data-action="edit-card"][data-deck="main"][data-index="1"]')).click();
   await (await control(eventPage,'button[data-action="pick"][data-deck="main"][data-index="1"]')).click();
   await (await control(eventPage,'button[data-action="set-card"][data-id="30001"]')).click();
-  await (await control(eventPage,'button[data-action="edit-card"][data-deck="main"][data-index="1"]')).click();
+   await (await control(eventPage,'button[data-action="confirm-replacement"]')).click();
+   await (await control(eventPage,'button[data-action="edit-card"][data-deck="main"][data-index="1"]')).click();
   await (await control(eventPage,'select[data-stage]')).selectOption('0');
   await (await control(eventPage,'button[data-action="close"]')).click();
   const duplicatedRow=await control(eventPage,'tr[data-skill="hint:右回り○"]');
