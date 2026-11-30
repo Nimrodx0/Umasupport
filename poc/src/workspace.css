@@ -353,7 +353,37 @@ tbody tr[data-skill]:hover, tbody tr.skill-group-child:hover { background: var(-
 
 .skill-provider-sort-note { display: block; color: var(--muted); font-size: .75rem; font-weight: 500; margin-top: 2px; }
 
-/* D084: route-separated card details, three aligned columns, one line per skill. */
+/* D-084 compact controls */
+.slot-wrap { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.slot-wrap > .slot { width:100%; flex:1; }
+.slot-actions { display:flex; gap:3px; align-items:center; flex-wrap:wrap; }
+.slot-actions .btn.tiny,.slot-actions .slot-stage { min-height:32px; padding:3px 5px; font-size:.75rem; flex:1; min-width:0; }
+.slot-actions .slot-stage { width:100%; }
+.quick-filters { display:flex; flex-wrap:wrap; gap:6px 14px; width:100%; }
+.quick-choice { display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
+.quick-choice .btn[aria-pressed="true"] { border-color:var(--teal); color:var(--teal); background:var(--panel2); font-weight:700; }
+.filter-chips { display:flex; flex-wrap:wrap; gap:5px; align-items:center; width:100%; }
+.filter-chips:empty { display:none; }
+.filter-chip { background:var(--panel2); border:1px solid var(--line); border-radius:20px; color:var(--text); padding:4px 9px; min-height:32px; font:inherit; font-size:.8125rem; max-width:100%; overflow-wrap:anywhere; cursor:pointer; }
+.filter-chip:hover { border-color:var(--teal); }
+.picker-view { margin:8px 0; width:max-content; }
+.picker-table { min-width:660px; }
+.picker-table td { vertical-align:middle; }
+.picker-table td:first-child { min-width:175px; }
+.picker-table td:nth-child(n+4) { text-align:right; font-variant-numeric:tabular-nums; }
+.table-sort { background:none; color:inherit; border:none; font:inherit; cursor:pointer; text-align:left; padding:5px 0; }
+.table-sort:hover { color:var(--teal); }
+.replacement-cards { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:center; }
+.replacement-cards > div { background:var(--panel2); border-radius:6px; padding:10px; overflow-wrap:anywhere; }
+.replacement-columns { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.replacement-columns > div { min-width:0; }
+.replacement-columns ul { padding-left:18px; overflow-wrap:anywhere; }
+.replacement-diff { border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+.slot-target { display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--line); padding:6px 0; }
+.slot-target > span { flex:1; min-width:0; overflow-wrap:anywhere; }
+@media(max-width:680px){.slot-actions .btn.tiny,.slot-actions .slot-stage{min-height:36px}.slot-actions .slot-stage{flex:1 0 100%;}.replacement-cards>div{padding:6px}.quick-choice .btn.tiny{min-height:36px}}
+
+/* D086: route-separated card details, three aligned columns, one line per skill. */
 .card-fit-disclosure { margin: 8px 0; }
 .card-fit-disclosure .advanced-content { padding-block: 8px; }
 .card-skill-section { margin: 6px 0; }

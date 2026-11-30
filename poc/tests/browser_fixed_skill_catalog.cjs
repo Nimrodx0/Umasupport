@@ -195,11 +195,11 @@ async function main(){
    };
    await verifyDetail(4);await (await control(page,'#stage-select')).selectOption('0');await verifyDetail(0);
    const prior=await snapshot();
-   const summary=detail.locator('[data-disclosure="card-fit"] > summary');
-   if(await summary.evaluate(e=>e.parentElement.open))await summary.click();
+   const detailSummary=detail.locator('[data-disclosure="card-fit"] > summary');
+   if(await detailSummary.evaluate(e=>e.parentElement.open))await detailSummary.click();
    assert.equal(await detail.locator('.card-fit-table').isVisible(),false);
    assert(await page.locator('#card-skill-list').isVisible());
-   await summary.click();assert(await detail.locator('.card-fit-table').isVisible());
+   await detailSummary.click();assert(await detail.locator('.card-fit-table').isVisible());
    assert.equal(await detail.locator('.fit-name-tree').count(),0);assert.equal(await snapshot(),prior);
    assert.deepEqual(errors,[]);
    await page.close();

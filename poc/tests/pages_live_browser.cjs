@@ -311,7 +311,7 @@ async function main(){
    assert.ok(await rows.evaluateAll(rs=>rs.every(r=>r.cells.length===3&&[...r.cells].every(c=>getComputedStyle(c).whiteSpace==='nowrap'))));
   }
   assert.equal(await page.locator('[data-disclosure="card-fit"]').evaluate(e=>e.open),false);
-  console.log('D084_PAGES_CARD_DETAIL='+JSON.stringify({hint:detail.hint.length,event:detail.event.length,columns:3}));
+  console.log('D086_PAGES_CARD_DETAIL='+JSON.stringify({hint:detail.hint.length,event:detail.event.length,columns:3}));
   const eventChoice=page.locator('input[data-event-choice][data-event="'+actual.eventPick.eventId+
     '"][value="'+actual.eventPick.choiceId+'"]');
   await eventChoice.check();

@@ -133,8 +133,8 @@ async function main(){
    await slot.click();
    await (await control(page,'[data-picker-fit-axis="running_style"]')).selectOption('2');
    const verifyDetail=async stage=>{
-     const summary=page.locator('.modal [data-disclosure="card-fit"] > summary');
-     if(!await summary.evaluate(e=>e.parentElement.open))await summary.click();
+     const detailSummary=page.locator('.modal [data-disclosure="card-fit"] > summary');
+     if(!await detailSummary.evaluate(e=>e.parentElement.open))await detailSummary.click();
     const v=await page.evaluate(async({id,stage})=>{const d=UmaDemoData,l=(await UmaSkillCatalog.loadPublicLabels(d)).labels;return UmaCardSuitabilityView.browseCard(d.cardById[id],{stage,choices:{},outcomes:{}},d,l,{running_style:2});},{id,stage});
     const tier=x=>'金 '+x.gold+'・白 '+x.white+'・その他 '+x.other;
     for(const [k,cur,pot] of [['inside',v.current.counts.total-v.current.counts.outside-v.current.counts.scopeUnknown-v.current.counts.scopePending,v.potential.counts.total-v.potential.counts.outside-v.potential.counts.scopeUnknown-v.potential.counts.scopePending],['matching',v.current.matching,v.potential.matching]]){const cells=page.locator('[data-fit-group="'+k+'"] td');a.equal(await cells.nth(1).innerText(),String(cur));a.equal(await cells.nth(2).innerText(),String(pot));}
@@ -154,7 +154,14 @@ async function main(){
    for(const [n,v] of training)a.equal(await (await pickerAxis(n)).inputValue(),v);
    const trainingSaved=await snapshot();await (await pickerAxis('running_style')).selectOption('1');await closeModal();a.equal(await snapshot(),trainingSaved);
    await (await control(page,'[data-action="pick"][data-deck="main"][data-index="1"]')).click();
-   for(const [n,v] of training)a.equal(await (await pickerAxis(n)).inputValue(),v);
+   for(const [n,v] of training)a.equal(await (await pickerAxis(n)).inputValue(),n==='running_style'?'1':v,'D-084 retains temporary filters in the same deck picker session');
+   await closeModal();
+   await (await control(page,'[data-action="pick"][data-deck="inherit"][data-index="1"]')).click();
+   a.equal(await (await pickerAxis('running_style')).inputValue(),'4','D-084 temporary filters do not leak between decks');
+   await closeModal();
+   await (await control(page,'[data-action="pick"][data-deck="main"][data-index="1"]')).click();
+   a.equal(await (await pickerAxis('running_style')).inputValue(),'1');
+   await (await pickerAxis('running_style')).selectOption('2');
    await closeModal();
    const beforeRanking=await snapshot();
    await (await control(page,'[data-action="pick"][data-deck="main"][data-index="1"]')).click();
