@@ -22,7 +22,7 @@ async function main(){
   for(const width of (process.env.UI_WIDTHS||'1440,390,320').split(',').map(Number)){
    const context=await browser.newContext({viewport:{width,height:960},reducedMotion:'reduce'});
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await mockSources(page);await boot(page,base);
+   await mockSources(page,{supportHints:{1:'架空の下位白',2:'無関係な架空スキル0'}});await boot(page,base);
    assert.equal(await page.locator('.slot-grid').count(),2);
    for(const grid of await page.locator('.slot-grid').all()){
     const rects=await grid.locator('.slot').evaluateAll(es=>es.map(e=>({x:e.offsetLeft,y:e.offsetTop})));
@@ -126,6 +126,22 @@ async function main(){
    const stored=JSON.parse(await page.evaluate(key=>localStorage.getItem(key),KEY));
    assert.equal(stored.view,'matrix');assert.equal(stored.ownedCards['30001'].stage,2);
    assert.equal(stored.decks.main[0].slots[1].cardId,'30001');
+   // Three different skills, including the same provider in both decks.
+   await addCard(page,'main',2,'30002');await addCard(page,'inherit',1,'30003');
+   if(width<=980)await navigate(page,'compare');
+   await disclosure(page,'comparison');
+   await page.locator('#skill-sort').selectOption('provider-main');
+   const labels=()=>page.locator('#table-region .skill-provider-sort-note').allTextContents();
+   assert.deepEqual(await labels(),['本1 · サポカ0','本3 · サポカ1','継2 · サポカ2']);
+   await page.locator('#skill-sort').selectOption('provider-inherit');
+   assert.deepEqual(await labels(),['継1 · サポカ0','継2 · サポカ2','本3 · サポカ1']);
+   await page.locator('[data-action="view"][data-value="integrated"]').click();
+   assert.deepEqual(await labels(),['継1 · サポカ0','継2 · サポカ2','本3 · サポカ1']);
+   await page.locator('[data-action="view"][data-value="split"]').click();
+   assert.deepEqual(await labels(),['本1 · サポカ0','本3 · サポカ1','継1 · サポカ0','継2 · サポカ2']);
+   await page.locator('[data-action="skill-filters-reset"]').click();
+   assert.equal(await page.locator('#skill-sort').inputValue(),'name');
+   assert.equal(await page.locator('.skill-provider-sort-note').count(),0);
    assert.deepEqual(errors,[],'no runtime errors at '+width);
    await context.close();
   }

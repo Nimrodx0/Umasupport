@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-083",
+      "date": "2026-11-30",
+      "heading": "2026-11-30：比較表を直接提供サポカの編成枠順で並べ替える",
+      "status": "current",
+      "relation": [],
+      "note": "比較表の直接提供枠順。本育成／継承育成優先、左右比較は自デッキ順、重複行なし。同一枠の金白階層維持、別枠は枠順優先。集計・保存不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-083",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-083",
+      "reviewedAt": "2026-11-30"
+    },
+    {
       "id": "D-082",
       "date": "2026-11-30",
       "heading": "2026-11-30：編成候補は両立可能な獲得経路の最大数を用いる",

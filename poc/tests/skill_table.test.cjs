@@ -86,3 +86,26 @@ test('unknown sort and invalid view inputs fail closed',()=>{
  assert.equal(matches(rows[0],{route:'invalid'},core,data),false);
  assert.equal(matches(rows[0],{coverage:'invalid'},core,data),false);
 });
+
+test('provider sort uses first actual slot with configurable deck priority, no duplicate skill rows',()=>{
+ const {rows,data}=fixtures();
+ const p=(...indices)=>({count:indices.length,providers:Object.fromEntries(indices.map(i=>[i,{slotIndex:i,cardId:'card-'+i,routes:[{source:'hint'}]}]))});
+ const by=Object.fromEntries(rows.map(r=>[r.skill.id,r]));
+ by.gold.main=p(4);by.white.main=p(0,4);by.solo.main=p(2);by.solo.inherit=p(0);
+ by.conditional.main=null;by.conditional.inherit=p(3);by.goal.main=null;by.goal.inherit=null;
+ const before=JSON.stringify(rows);
+ const main=build(rows,core,data,{sort:'provider-main'});
+ assert.deepEqual(main.map(r=>r.skill.id),['white','solo','gold','conditional','goal']);
+ assert.equal(main.find(r=>r.skill.id==='gold').lowerElsewhere,true);
+ assert.equal(main[0].sortProvider.index,0);
+ assert.deepEqual(build(rows,core,data,{sort:'provider-inherit'}).map(r=>r.skill.id),['solo','conditional','white','gold','goal']);
+ assert.deepEqual(build(rows,core,data,{sort:'provider-main',providerScope:'inherit'}).map(r=>r.sortProvider?.rank??12),[0,3,12,12,12]);
+ assert.deepEqual(build(rows,core,data,{sort:'provider-inherit',providerScope:'main'}).map(r=>r.sortProvider?.rank??12),[0,2,4,12,12]);
+ assert.equal(JSON.stringify(rows),before);
+ by.gold.main=p(0);const same=build(rows,core,data,{sort:'provider-main'});
+ assert.deepEqual(same.slice(0,2).map(r=>r.skill.id),['gold','white']);
+ assert.equal(same[1].groupRole,'child');
+ assert.equal(same[0].lowerElsewhere,false);
+ const filtered=build(rows,core,data,{sort:'provider-main',tier:'white'});
+ assert.equal(filtered.find(r=>r.skill.id==='white').groupRole,'solo');
+});
