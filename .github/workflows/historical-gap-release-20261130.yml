@@ -1,0 +1,46 @@
+name: One-off approved historical event release
+on:
+  pull_request:
+    paths:
+      - 'poc/config/historical-gap-20261130.v1.json'
+      - 'poc/tools/release_historical_gap_20261130.cjs'
+      - '.github/workflows/historical-gap-release-20261130.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'poc/config/historical-gap-20261130.v1.json'
+permissions:
+  contents: read
+concurrency:
+  group: gametora-direct-new-card-limited-read
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    outputs:
+      published_head: ${{ steps.release.outputs.published_head }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test poc/tests/d074_event_data_branch.test.cjs poc/tests/d072_release_proposal.test.cjs
+      - uses: actions/github-script@v7
+        id: release
+        with:
+          script: |
+            const mode=context.eventName==='push'&&context.ref==='refs/heads/main'?'publish':'plan';
+            const baseSha=mode==='publish'?context.sha:context.payload.pull_request.base.sha;
+            const r=await require('./poc/tools/release_historical_gap_20261130.cjs').run({github,...context.repo,baseSha,mode});
+            if(mode==='publish')core.setOutput('published_head',r.head);
+  accept:
+    needs: release
+    if: needs.release.outputs.published_head != ''
+    uses: ./.github/workflows/pages-real-browser-acceptance.yml
+    with:
+      expected_head: ${{ needs.release.outputs.published_head }}
