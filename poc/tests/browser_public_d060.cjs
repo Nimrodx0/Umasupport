@@ -117,7 +117,7 @@ async function main(){
    const expectedIds=await page.evaluate(id=>{const c=UmaDemoData.cardById[id];return [...new Set([...(c.sourceStatus?.startsWith('verified_hints')?(c.hintsByStage?.['0']??c.hints??[]):[]),...UmaCardSearch.approvedEventSkillIds(c,UmaDemoData)])].filter(id=>UmaDemoData.skillById[id]).sort();},cardId);
    a.deepEqual(await page.locator('[data-card-skill-id]').evaluateAll(rs=>rs.map(r=>r.dataset.cardSkillId).sort()),expectedIds);await page.getByRole('button',{name:'戻る',exact:true}).click();await closeModal();a.equal(await snapshot(),saved);a.equal(await (await control(page,'#table-region')).innerText(),comparison);
    await (await control(page,'[data-action="pick"][data-deck="main"][data-index="0"]')).click();for(const mode of ['source','owned-first','type'])a.equal(await page.locator(`#picker-sort option[value="${mode}"]`).count(),0,mode);await (await control(page,'#picker-sort')).selectOption('new-skills-desc');
-   const expectedCounts=await page.evaluate(()=>Object.fromEntries(UmaDemoData.cards.map(c=>{const hints=c.sourceStatus?.startsWith('verified_hints')?(c.hintsByStage?.['4']??c.hints??[]):[];const ids=new Set([...hints,...UmaCardSearch.approvedEventSkillIds(c,UmaDemoData)].filter(id=>UmaDemoData.skillById[id]&&UmaDemoData.skillById[id].tier!=='negative'));return [c.id,ids.size]})));
+   const expectedCounts=await page.evaluate(()=>Object.fromEntries(UmaDemoData.cards.map(c=>[c.id,UmaCardSearch.maximumSkillSet(UmaCardSearch.feasibleSkillGroups(c,UmaDemoData,4)).size])));
    const sortedCounts=await page.locator('.picker-card').evaluateAll(rs=>rs.map(r=>({id:r.dataset.id,n:Number(r.querySelector('[data-new-skills]').dataset.newSkills)})));
    for(let i=0;i<sortedCounts.length;i++){const x=sortedCounts[i];a.equal(x.n,expectedCounts[x.id]);if(i)a(sortedCounts[i-1].n>=x.n);}
    await (await control(page,'#picker-sort')).selectOption('id-desc');await (await control(page,'[data-picker-fit-axis="running_style"]')).selectOption('2');
@@ -160,11 +160,11 @@ async function main(){
    const verifyNew=async ctx=>{
     const expected=await page.evaluate(async({id,ctx})=>{
      const d=UmaDemoData,labels=(await UmaSkillCatalog.loadPublicLabels(d)).labels;
-     const potential=(card,stage)=>new Set([...(card.sourceStatus?.startsWith('verified_hints')?(card.hintsByStage?.[String(stage)]??card.hints??[]):[]),...UmaCardSearch.approvedEventSkillIds(card,d)].filter(id=>d.skillById[id]&&d.skillById[id].tier!=='negative'));
-     const existing=potential(d.cardById[id],0);
+     const search=UmaCardSearch,existing=search.maximumSkillSet(search.feasibleSkillGroups(d.cardById[id],d,0));
      return Object.fromEntries(d.cards.map(c=>{
-      const all=potential(c,4),matches=ctx.running_style?new Set(UmaCardSuitabilityView.browseCard(c,{stage:4},d,labels,ctx).potential.rows.filter(r=>r.matching).map(r=>r.appSkillId)):all;
-      return [c.id,{total:all.size,newCount:[...all].filter(id=>matches.has(id)&&!existing.has(id)).length}];
+      const groups=search.feasibleSkillGroups(c,d,4),matches=ctx.running_style?new Set(UmaCardSuitabilityView.browseCard(c,{stage:4},d,labels,ctx).potential.rows.filter(r=>r.matching).map(r=>r.appSkillId)):null;
+      // Compute the exact count independently from the picker sorting path.
+      return [c.id,{total:search.maximumSkillSet(groups).size,newCount:search.maximumSkillSet(groups,id=>(!matches||matches.has(id))&&!existing.has(id)).size}];
      }));
     },{id,ctx});
     const actual=await page.locator('.picker-card').evaluateAll(rs=>rs.map(r=>({id:r.dataset.id,n:Number(r.querySelector('[data-new-skills]').dataset.newSkills),total:Number(r.querySelector('[data-total-skills]').dataset.totalSkills)})));

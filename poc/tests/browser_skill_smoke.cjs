@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'../..');
 const CARDS=563,SKILL_NORMALS=120;
 
-function supportFixture(){
+function supportFixture(overrides={}){
  const lines=[];
  for(let n=0;n<CARDS;n++){
   const id=String(30001+n);
@@ -20,7 +20,7 @@ function supportFixture(){
    for(let k=7;k<=58;k++)f[k]='0';
    f[23]=String(stage>=2?2:0);f[24]=String(10+stage*5);
    f[49]='1';f[50]='5';
-   f[59]=n===0?'右回り○':'';
+   f[59]=overrides[n]??(n===0?'右回り○':'');
    lines.push(f.join('\t'));
   }
  }
@@ -67,8 +67,8 @@ async function boot(page,base){
  assert.notEqual(mode,'error');
  return await page.locator('#bootstrap-status').innerText();
 }
-async function mockSources(page,{eventFailure=false}={}){
- await page.route('**/data/support_card.txt',r=>r.fulfill({status:200,contentType:'text/plain',body:supports}));
+async function mockSources(page,{eventFailure=false,supportHints=null}={}){
+ await page.route('**/data/support_card.txt',r=>r.fulfill({status:200,contentType:'text/plain',body:supportHints?supportFixture(supportHints):supports}));
  await page.route('**/data/skill_data.txt',r=>r.fulfill({status:200,contentType:'text/plain',body:skills}));
  // This test deliberately uses SYNTHETIC cards and skills, so the real
  // 2487-event public catalog MUST NOT be mixed into this artificial model.

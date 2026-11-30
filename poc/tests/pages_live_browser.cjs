@@ -342,6 +342,28 @@ async function main(){
   console.log('D082_PAGES_PICKER='+JSON.stringify({target:'inherit',deckNew:cardTotal,bothNew:expectedCross.bothNewCount,crossReduction:expectedCross.crossReduction,viewport:390}));
   await (await control(page,'button[data-action="set-card"][data-id="'+cardId+'"]')).click();
   assert.ok(await page.locator('section[aria-label="継承育成デッキ"] .slot:not(.empty)').count()>=1);
+  // Verify actual comparison row order using the visible slot cells, not
+  // the same sorting function as the code under test.
+  await (await control(page,'[data-page="compare"]')).click();
+  await (await control(page,'[data-action="view"][data-value="matrix"]')).click();
+  for(const [mode,first] of [['provider-main','main'],['provider-inherit','inherit']]){
+   await (await control(page,'#skill-sort')).selectOption(mode);
+   const check=await page.locator('.matrix-table tbody tr').evaluateAll((rows,first)=>{
+    const ranks=rows.map(r=>{
+     for(const [i,k] of [first,first==='main'?'inherit':'main'].entries()){
+      const cell=r.querySelector('td[data-deck="'+k+'"]:has(button)');
+      if(cell)return i*6+Number(cell.dataset.slot);
+     }
+     return 12;
+    });
+    return {ranks,ids:rows.map(r=>r.dataset.skill)};
+   },first);
+   assert.ok(check.ranks.length>0&&check.ranks.every((n,i)=>i===0||check.ranks[i-1]<=n));
+   assert.equal(new Set(check.ids).size,check.ids.length);
+  }
+  console.log('D083_PAGES_PROVIDER_SORT=PASS');
+  await (await control(page,'[data-action="view"][data-value="integrated"]')).click();
+  await (await control(page,'[data-action="skill-filters-reset"]')).click();
   await (await control(page,'button[data-action="goals"]')).click();
   await (await control(page,'button[data-action="close"]')).click();
 

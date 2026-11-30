@@ -350,3 +350,5 @@ tbody tr[data-skill]:hover, tbody tr.skill-group-child:hover { background: var(-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.skill-provider-sort-note { display: block; color: var(--muted); font-size: .75rem; font-weight: 500; margin-top: 2px; }
