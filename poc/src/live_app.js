@@ -674,13 +674,13 @@ function skillDetailModal(){
   ?`<section class="info-item skill-effect-panel"><strong>スキル効果</strong><div class="skill-effect-description">${esc(skill.effectDescription)}</div>${effectDetailLines.length?`<details class="skill-effect-detail"><summary>発動条件・効果量の詳細${effectDetailLines.length>1?'（'+effectDetailLines.length+'件）':''}</summary>${effectDetailsHtml}</details>`:''}<div class="tiny-note">出典：<a href="${esc(effectSourceUrl)}" target="_blank" rel="noopener noreferrer">${effectSourceLabel}</a></div></section>`
   :'<section class="info-item skill-effect-panel"><strong>スキル効果</strong><div class="sub">効果説明は未収録です。</div></section>';
  const body=`${effectBlock}${catalogDetail(skill)}<p class="help">現在の編成で選択済みの直接提供枚数と、全サポカの提供経路を区別します。逆引きの通常ヒントは0～4凸いずれかのデータであり、現在の編成の解放段階やイベント到達・実獲得を保証しません。</p>${scopes}<h3 style="margin:15px 0 9px">全カードから逆引き</h3>${filterHtml}<div class="info-list">${reverseHtml}</div>${upper.length?`<div class="info-item" style="margin-top:11px"><strong>上位スキル経由</strong><div class="sub">${upper.map(s=>esc(s.name)).join(' / ')} からの間接カバーは、直接提供枚数には加算しません。</div></div>`:''}${skill.lowerId?`<div class="info-item" style="margin-top:11px">下位スキル：${esc(data.skillById[skill.lowerId]?.name||skill.lowerId)}</div>`:''}`;
- titleModal(skill.name,skill.tier==='gold'?'金スキル':'スキル詳細',body,ui.modal.returnTo?'<button class="btn" data-action="modal-back">'+(ui.modal.returnTo.kind==='catalog'?'スキル一覧へ戻る':'カード詳細へ戻る')+'</button>':ui.page.kind==='catalog'?'<button class="btn" data-action="modal-back">スキル一覧へ戻る</button>':'');
+ titleModal(skill.name,skill.tier==='gold'?'金スキル':'スキル詳細',body,ui.modal.returnTo?'<button class="btn" data-action="modal-back">'+(['card-detail','edit'].includes(ui.modal.returnTo.kind)?'カード詳細へ戻る':'戻る')+'</button>':ui.page.kind==='catalog'?'<button class="btn" data-action="modal-back">スキル一覧へ戻る</button>':'');
 }
-function previewReplacement(k,i,id){
+function previewReplacement(k,i,id,trigger){
  const sl=activeDeck(k).slots[i];
  if(sl.cardId===id){ui.modal=null;renderModal();return;}
  if(!sl.cardId){activeDeck(k).slots[i]={cardId:id,stage:4,choices:{},outcomes:{}};ui.modal=null;saveRender();return;}
- ui.modal={kind:'replace-preview',deckKey:k,index:i,cardId:id,returnTo:{...ui.modal,scrollTop:document.querySelector('.modal-body')?.scrollTop||0}};renderModal();
+ openModal({kind:'replace-preview',deckKey:k,index:i,cardId:id},trigger);
  }
  function replacementModal(){
  const {deckKey:k,index:i,cardId:id}=ui.modal,sl=activeDeck(k).slots[i],old=data.cardById[sl.cardId],next=data.cardById[id];
@@ -811,40 +811,40 @@ case 'owned-manage':navigate('owned');break;
 case 'close-bottom':
 case 'close':dismissModal();break;
 case 'card-library':navigate('cards');break;
-case 'card-detail':{const id=el.dataset.id;if(!data.cardById[id])break;ui.modal={kind:'card-detail',cardId:id,stage:4,returnTo:ui.modal};renderModal();break;}
-case 'modal-back':ui.modal=ui.modal?.returnTo||null;renderModal();if(!ui.modal)restoreModalFocus();{const body=document.querySelector('.modal-body');if(body)body.scrollTop=ui.modal?.scrollTop||0;}break;
-case 'pick':initDeckPicker(k);ui.modal={kind:'pick',deckKey:k,index:i};renderModal();break;
-case 'edit-card':initDeckPicker(k);ui.modal={kind:'edit',deckKey:k,index:i};renderModal();break;
+case 'card-detail':{const id=el.dataset.id;if(!data.cardById[id])break;openModal({kind:'card-detail',cardId:id,stage:4},el);break;}
+case 'modal-back':dismissModal();break;
+case 'pick':initDeckPicker(k);openModal({kind:'pick',deckKey:k,index:i},el);break;
+case 'edit-card':initDeckPicker(k);openModal({kind:'edit',deckKey:k,index:i},el);break;
 case 'deck-events':navigate('events/'+k);break;
  case 'events-expand-all':for(const element of document.querySelectorAll('[data-event-card-fold],[data-event-item-fold]'))element.open=true;captureEventFolds();break;
  case 'events-collapse-all':for(const element of document.querySelectorAll('[data-event-card-fold],[data-event-item-fold]'))element.open=false;captureEventFolds();break;
  case 'deck-event-slot-reset':{const d=activeDeck(k),slot=d.slots[i],count=Object.keys(slot?.choices||{}).length+Object.keys(slot?.outcomes||{}).length;if(count&&confirm(scopeLabel[k]+'のスロット'+(i+1)+'のイベント選択'+count+'件を解除しますか？')){window.UmaDeckEvents.clearSlot(d,i);store();render();}break;}
  case 'deck-events-reset':{const d=activeDeck(k),count=d.slots.reduce((n,sl)=>n+Object.keys(sl.choices||{}).length+Object.keys(sl.outcomes||{}).length,0);if(count&&confirm(scopeLabel[k]+'の「'+d.name+'」にあるイベント選択'+count+'件をすべて解除しますか？他の保存デッキには影響しません。')){window.UmaDeckEvents.clearDeck(d);store();render();}break;}
- case 'deck-manage':ui.modal={kind:'deck-manager',deckKey:k};renderModal();break;
+ case 'deck-manage':openModal({kind:'deck-manager',deckKey:k},el);break;
  case 'deck-new':
  case 'deck-copy':try{window.UmaSettings.addDeck(state,k,a==='deck-copy');saveRender();}catch(e){alert(e.message)}break;
  case 'deck-rename':try{window.UmaSettings.renameDeck(state,k,document.getElementById('deck-name').value);saveRender();}catch(e){alert(e.message)}break;
  case 'deck-delete':if(state.decks[k].length>1&&confirm('「'+activeDeck(k).name+'」を削除しますか？このデッキのスロットとイベント設定も消えます。')){window.UmaSettings.deleteDeck(state,k);saveRender();}break;
-case 'set-card':previewReplacement(ui.modal.deckKey,ui.modal.index,el.dataset.id);break;
+case 'set-card':previewReplacement(ui.modal.deckKey,ui.modal.index,el.dataset.id,el);break;
  case 'remove-card':{const sl=activeDeck(k).slots[i];
  if(slotHasEventChoices(sl)&&!confirm('このカードを外すと、設定済みのイベント選択が消えます。外しますか？'))break;
  activeDeck(k).slots[i]=blank();ui.modal=null;saveRender();break;}
 case 'view':state.view=el.dataset.value;saveRender();break;
 case 'density':state.density=el.dataset.value;saveRender();break;
-case 'skill':{const prev=ui.modal;ui.modal={kind:'skill',id:el.dataset.id,returnTo:['card-detail','edit','catalog'].includes(prev?.kind)?{...prev,scrollTop:document.querySelector('.modal-body')?.scrollTop||0}:null};renderModal();break;}
-case 'assign':ui.modal={kind:'assign',cardId:el.dataset.id};renderModal();break;
-case 'assign-slot':previewReplacement(k,i,ui.modal.cardId);break;
+case 'skill':openModal({kind:'skill',id:el.dataset.id},el);break;
+case 'assign':openModal({kind:'assign',cardId:el.dataset.id},el);break;
+case 'assign-slot':previewReplacement(k,i,ui.modal.cardId,el);break;
  case 'confirm-replacement':{const {deckKey,index,cardId}=ui.modal;activeDeck(deckKey).slots[index]={cardId,stage:4,choices:{},outcomes:{}};ui.modal=null;saveRender();break;}
- case 'slot-transfer':ui.modal={kind:'slot-transfer',deckKey:k,index:i};renderModal();break;
+ case 'slot-transfer':openModal({kind:'slot-transfer',deckKey:k,index:i},el);break;
  case 'transfer-slot':
  case 'copy-slot':{const source={deck:ui.modal.deckKey,index:ui.modal.index},target={deck:k,index:i};if(a==='copy-slot'&&activeDeck(k).slots[i].cardId&&!confirm('配置先のカードとイベント設定を置き換えますか？'))break;
  if(workspace.transferSlot({main:activeDeck('main'),inherit:activeDeck('inherit')},source,target,a==='copy-slot')){ui.modal=null;saveRender();}break;}
- case 'quick-replace':initDeckPicker(k);ui.modal={kind:'pick',deckKey:k,index:i};renderModal();break;
+ case 'quick-replace':initDeckPicker(k);openModal({kind:'pick',deckKey:k,index:i},el);break;
  case 'filter-toggle':{const key=el.dataset.key;if(!['pickerRarity','pickerType','ownedRarity','ownedType'].includes(key))break;ui[key]=workspace.toggleChoice(ui[key],el.dataset.value);refreshFilterSurface(key.startsWith('picker')?'picker':'owned',el);break;}
  case 'filter-chip':clearChip(el);break;
  case 'picker-view':ui.pickerView=el.dataset.value==='table'?'table':'cards';renderModal(true);break;
  case 'picker-column-sort':ui.pickerSort=ui.pickerSort===el.dataset.value&&el.dataset.value==='name-asc'?'name-desc':el.dataset.value;ui.pickerPage=0;renderModal(true);break;
- case 'goals':ui.modal={kind:'goals'};renderModal();break;case 'source-health':ui.modal={kind:'source-health'};renderModal();break;
+ case 'goals':openModal({kind:'goals'},el);break;case 'source-health':openModal({kind:'source-health'},el);break;
 case 'rename-goal-set':try{window.UmaSettings.renameGoalSet(state,document.getElementById('goal-set-name').value);store();render();}catch(e){alert(e.message)}break;
 case 'duplicate-goal-set':try{window.UmaSettings.addGoalSet(state,true);store();render();}catch(e){alert(e.message)}break;
 case 'new-goal-set':try{window.UmaSettings.addGoalSet(state);store();render();}catch(e){alert(e.message)}break;
@@ -858,10 +858,34 @@ case 'import-replace':if(ui.importCandidate&&confirm('現在の編成・所持�
 case 'import-merge':if(ui.importCandidate){try{const result=window.UmaSettings.merge(state,ui.importCandidate,data);state=result.settings;settingsLoadError=null;ui.importCandidate=null;ui.importPreview=null;ui.modal=null;saveRender();}catch(e){ui.importPreview={error:e.message};renderModal();}}break;
 case 'reset':if(confirm('すべての設定を初期状態に戻しますか？')){state=DEFAULT();settingsLoadError=null;ui.modal=null;saveRender();}break;
 }}
+// D-088: a single visible dialog, with a linked history of parent dialog states.
+function openModal(next,trigger){
+ const root=document.querySelector('.modal');
+ if(ui.modal){
+  const actions=Array.from(root?.querySelectorAll('[data-action]')||[]);
+  const returnFocus=actions.indexOf(trigger);
+  const returnDetails=Array.from(root?.querySelectorAll('details')||[]).map(d=>d.open);
+  next.returnTo={...ui.modal,scrollTop:root?.querySelector('.modal-body')?.scrollTop||0,returnFocus,returnDetails};
+  if(ui.modal.kind==='skill')next.returnTo.reverseFilters={onlyOwned:ui.reverseOnlyOwned,route:ui.reverseRoute};
+ }
+ ui.modal=next;renderModal();
+}
 function dismissModal(){
  if(!ui.modal)return;
  if(ui.modal.kind==='import-preview'){ui.importCandidate=null;ui.importPreview=null;}
- ui.modal=null;if(ui.page.kind==='card-library')activatePickerContext('library');renderModal();
+ const parent=ui.modal.returnTo||null;
+ ui.modal=parent;
+ if(!parent){
+  if(ui.page.kind==='card-library')activatePickerContext('library');
+  renderModal();restoreModalFocus();return;
+ }
+ if(parent.reverseFilters){ui.reverseOnlyOwned=parent.reverseFilters.onlyOwned;ui.reverseRoute=parent.reverseFilters.route;}
+ renderModal();
+ const root=document.querySelector('.modal');
+ Array.from(root?.querySelectorAll('details')||[]).forEach((d,i)=>{if(parent.returnDetails?.[i]!==undefined)d.open=parent.returnDetails[i];});
+ const target=Array.from(root?.querySelectorAll('[data-action]')||[])[parent.returnFocus];
+ target?.focus?.({preventScroll:true});
+ const body=root?.querySelector('.modal-body');if(body)body.scrollTop=parent.scrollTop||0;
 }
 function restoreModalFocus(){
  const opener=ui.modalOpener;
@@ -896,7 +920,7 @@ document.addEventListener('keydown',e=>{
  if(!ui.modal)return;
  if(e.key==='Escape'){
   if(e.isComposing||e.keyCode===229)return;
-  e.preventDefault();e.stopPropagation();dismissModal();restoreModalFocus();return;
+  e.preventDefault();e.stopPropagation();dismissModal();return;
  }
  
  if(e.key!=='Tab')return;

@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-088",
+      "date": "2026-12-01",
+      "heading": "2026-12-01：モーダルを一段ずつ閉じる",
+      "status": "current",
+      "relation": [],
+      "note": "閉じる・下端ボタン・背景・Escape・戻るを共通化し、最上位のモーダルだけを閉じる。親の凸数・展開状態・スクロール・操作元フォーカスを復元。保存・集計不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-088",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-088",
+      "reviewedAt": "2026-12-01"
+    },
+    {
       "id": "D-087",
       "date": "2026-12-01",
       "heading": "2026-12-01：編成候補の検索欄への自動フォーカスを廃止する",
