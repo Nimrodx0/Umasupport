@@ -142,6 +142,41 @@ async function main(){
    await page.locator('[data-action="skill-filters-reset"]').click();
    assert.equal(await page.locator('#skill-sort').inputValue(),'name');
    assert.equal(await page.locator('.skill-provider-sort-note').count(),0);
+
+   // D-084: separate filter state, multi-choice chips, table and safe replacement.
+   if(width<=980)await navigate(page,'workspace');
+   await navigate(page,'cards');
+   await page.locator('#picker-search').fill('30003');
+   await page.locator('[data-action="picker-view"][data-value="table"]').click();
+   assert.equal(await page.locator('.picker-table tbody tr').count(),1);
+   await page.locator('[data-action="picker-column-sort"][data-value="name-asc"]').click();
+   await navigate(page,'workspace');
+   await page.locator('[data-action="quick-replace"][data-deck="main"][data-index="0"]').click();
+   await page.locator('#picker-search').fill('30002');
+   await page.locator('[data-action="filter-toggle"][data-key="pickerRarity"][data-value="SSR"]').click();
+   await page.locator('[data-action="filter-toggle"][data-key="pickerRarity"][data-value="SR"]').click();
+   assert.equal(await page.locator('.modal [data-action="filter-toggle"][aria-pressed="true"][data-key="pickerRarity"]').count(),2);
+   await page.locator('.modal [data-action="filter-chip"][data-key="pickerRarity"][data-value="SR"]').click();
+   assert.equal(await page.locator('.modal [data-action="filter-toggle"][aria-pressed="true"][data-key="pickerRarity"]').count(),1);
+   await page.locator('.modal [data-action="filter-chip"][data-key="pickerRarity"][data-value="SSR"]').click();
+   const pre=await page.evaluate(key=>localStorage.getItem(key),KEY);
+   await page.locator('.modal [data-action="set-card"][data-id="30002"]').click();
+   assert.match(await page.locator('.modal-head').innerText(),/入れ替えの確認/);
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),KEY),pre,'preview never stores');
+   await page.locator('.modal [data-action="modal-back"]').click();
+   assert.equal(await page.locator('#picker-search').inputValue(),'30002');
+   await page.locator('.modal [data-action="set-card"][data-id="30002"]').click();
+   await page.locator('[data-action="confirm-replacement"]').click();
+   await page.locator('[data-quick-stage][data-deck="main"][data-index="0"]').selectOption('2');
+   await page.locator('[data-action="slot-transfer"][data-deck="main"][data-index="0"]').click();
+   await page.locator('[data-action="transfer-slot"][data-deck="inherit"][data-index="5"]').click();
+   const moved=JSON.parse(await page.evaluate(key=>localStorage.getItem(key),KEY));
+   assert.equal(moved.decks.inherit[0].slots[5].cardId,'30002');
+   assert.equal(moved.decks.inherit[0].slots[5].stage,2);
+   assert.equal(moved.decks.main[0].slots[0].cardId,null);
+   await navigate(page,'cards');
+   assert.equal(await page.locator('#picker-search').inputValue(),'30003','library independent from deck picker');
+   assert.equal(await page.locator('.picker-table').count(),1,'library view retained');
    assert.deepEqual(errors,[],'no runtime errors at '+width);
    await context.close();
   }

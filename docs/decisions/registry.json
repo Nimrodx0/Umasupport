@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-084",
+      "date": "2026-11-30",
+      "heading": "2026-11-30：編成入れ替え差分・検索・一覧・編成枠の操作改善",
+      "status": "current",
+      "relation": [],
+      "note": "UIレビュー1-1、3-1〜3-4、4-1を採用。集計・保存形式・公開データ不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-084",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-084",
+      "reviewedAt": "2026-11-30"
+    },
+    {
       "id": "D-083",
       "date": "2026-11-30",
       "heading": "2026-11-30：比較表を直接提供サポカの編成枠順で並べ替える",

@@ -32,3 +32,37 @@ test('matrix preference round-trips through current settings and preserves old v
  const base={version:3,ownedCards:{},decks:{main:[deck],inherit:[{...deck,id:'i'}]},activeDecks:{main:'d',inherit:'i'},nextDeckId:1,goalSets:[{id:'g',name:'g',goals:[]}],currentGoalSet:'g',density:'compact'};
  for(const view of ['integrated','split','matrix'])assert.equal(settings.parse({...base,view},{cardById:{},skillById:{}}).view,view);
 });
+
+test('D-084 multi-select is OR within an axis, and removing the last choice clears it',()=>{
+ const {toggleChoice,choices}=require('../src/workspace_ui.js');
+ const search=require('../src/card_search.js');
+ let sel=toggleChoice('all','SSR');sel=toggleChoice(sel,'SR');
+ assert.deepEqual(choices(sel),['SSR','SR']);
+ const cards=[{id:'a',rarity:'SSR',type:'スピード'},{id:'b',rarity:'SR',type:'賢さ'},{id:'c',rarity:'R',type:'賢さ'},{id:'d',rarity:'SR',type:'根性'}];
+ assert.deepEqual(search.filterCards(cards,{}, {rarity:sel,type:['スピード','賢さ']}).map(c=>c.id),['a','b']);
+ assert.equal(toggleChoice(toggleChoice(sel,'SSR'),'SR'),'all');
+});
+test('D-084 replacement delta is read-only, excludes cross-deck overlap, and uses goal coverage',()=>{
+ const {replacementDelta}=require('../src/workspace_ui.js');
+ const skills=[{id:'a',name:'A',tier:'white'},{id:'b',name:'B',tier:'white'}];
+ const cardById={old:{id:'old',hints:['a'],events:[]},next:{id:'next',hints:['b'],events:[]}};
+ const data={skills,skillById:Object.fromEntries(skills.map(s=>[s.id,s])),cardById};
+ const slot=id=>({cardId:id,stage:4,choices:{},outcomes:{}});
+ const decks={main:{slots:[slot('old')]},inherit:{slots:[slot('old')]}};
+ const before=JSON.stringify(decks),d=replacementDelta(decks,'main',0,'next',[{skillId:'b',scope:'main'}],data,core);
+ assert.deepEqual(d.local,{added:['b'],lost:['a']});
+ assert.deepEqual(d.combined,{added:['b'],lost:[]});
+ assert.equal(d.coveredBefore,0);assert.equal(d.coveredAfter,1);
+ assert.equal(JSON.stringify(decks),before);
+});
+test('D-084 transfer preserves complete slot, copy does not alias event selections',()=>{
+ const {transferSlot}=require('../src/workspace_ui.js');
+ const source={cardId:'a',stage:2,choices:{e:'choice'},outcomes:{e:'result'}};
+ const empty={cardId:null,stage:4,choices:{},outcomes:{}};
+ const decks={main:{slots:[source,empty]},inherit:{slots:[{cardId:'b',stage:0,choices:{},outcomes:{}}]}};
+ assert.equal(transferSlot(decks,{deck:'main',index:0},{deck:'inherit',index:0}),true);
+ assert.equal(decks.main.slots[0].cardId,'b');assert.equal(decks.inherit.slots[0],source);
+ assert.equal(transferSlot(decks,{deck:'inherit',index:0},{deck:'main',index:1},true),true);
+ assert.deepEqual(decks.main.slots[1],source);
+ decks.main.slots[1].choices.e='changed';assert.equal(source.choices.e,'choice');
+});
