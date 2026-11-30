@@ -1938,6 +1938,466 @@
         "kind": "original-factual-description",
         "reason": "D-068 conditional owner authorization and D-070 scoped source decision. Independently structured numeric skill IDs and levels, short identifying event titles, generated choice labels and reviewed outing sequence. No source prose, source JSON, images, non-skill effect reproduction, or claim of complete in-game coverage."
       }
+    },
+    {
+      "cardId": "30318",
+      "eventId": "gt-json:30318:29",
+      "eventSha256": "8e259a4aa65437509874663b0b371884aabda1911cd61248a016d72d1a849036",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30318",
+      "eventId": "gt-json:30318:30",
+      "eventSha256": "ad1ffd8bf19a06083dc5716a34838a19f4e830a28632a5e18e9d87c1eb0625c5",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30318",
+      "eventId": "gt-json:30318:1343",
+      "eventSha256": "bd862eaec515a5c87e917495f8b9cefeb1dc6cd583e7a1dadd029461a9d903aa",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30318",
+      "eventId": "gt-json:30318:1344",
+      "eventSha256": "a6d445d0454e797ee89c16bae1a446da5ab2505497ddfaeb88b046669b13f610",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30318",
+      "eventId": "gt-json:30318:1345",
+      "eventSha256": "7c772b149c1cd09dd295991c5c7492d884f5c8c6330286bb712952cc5468cc58",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30318-rice-shower",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30319",
+      "eventId": "gt-json:30319:137",
+      "eventSha256": "46a1758449d758b0a4925cc32c340442b58bcbbe4ddbbf7531c766719a17a35e",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30319",
+      "eventId": "gt-json:30319:138",
+      "eventSha256": "95afacf35a015609956fd1c5896a22ccca810d5770f3ec3f3f41c8bc9a091a33",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30319",
+      "eventId": "gt-json:30319:1346",
+      "eventSha256": "36d8478c3d5fee76832bb0f0d914306f48420cf80eb8342adee7dd098409cf5f",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30319",
+      "eventId": "gt-json:30319:1347",
+      "eventSha256": "d97d3245802215b73b7e4d2854bdbfc3a19c9f4c9252e99eb6e125ab196fb509",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30319",
+      "eventId": "gt-json:30319:1348",
+      "eventSha256": "b5381c2d6390e028eb2fe2a54aa7c0b70899d4a646f3139184e6901aab7f4740",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner 2026-11-30 explicit approval; assistant verified direct source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30319-narita-brian",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/issues/302"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
     }
   ]
 }

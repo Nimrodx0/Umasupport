@@ -116443,6 +116443,235 @@
           ]
         }
       ]
+    },
+    {
+      "cardId": "30318",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30318:29",
+          "name": "お花屋さんでの1ページ",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30318:30",
+          "name": "曇りの日の1ページ",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:200152",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "良バ場○"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30318:1343",
+          "name": "見上げた空は眩しくて",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30318:1344",
+          "name": "手にした花は煌めいて",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30318:1343"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30318:1345",
+          "name": "届けた幸せは、甘く花開いて",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30318:1344"
+              }
+            ]
+          },
+          "rewards": [
+            {
+              "skillId": "skill:201323",
+              "kind": "hint",
+              "level": 1,
+              "verifiedSkillName": "勇迅円刃"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "30319",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30319:137",
+          "name": "生徒会役員！",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30319:138",
+          "name": "孤狼",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:201641",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "一匹狼"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30319:1346",
+          "name": "生徒会副会長の報告書",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30319:1347",
+          "name": "生徒会副会長の根源",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30319:1346"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:204412",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "憂いなし"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30319:1348",
+          "name": "生徒会副会長の“未来”",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30319:1347"
+              }
+            ]
+          },
+          "rewards": [
+            {
+              "skillId": "skill:202371",
+              "kind": "hint",
+              "level": 1,
+              "verifiedSkillName": "アンストッパブル"
+            },
+            {
+              "skillId": "skill:204151",
+              "kind": "hint",
+              "level": 2,
+              "verifiedSkillName": "ぶっちぎり!"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
