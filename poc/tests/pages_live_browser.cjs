@@ -208,7 +208,8 @@ async function main(){
   assert.deepEqual(runtimeIds,expectedIds,'Runtime event identity coverage differs from approved catalog');
   // Exact identity coverage above is authoritative for all current cards.
   // Specific historical event facts are verified in fixed baseline tests; a later correction may change them.
-  assert.ok(page.url().includes('/poc/live.html'),'normal entry must reach production app');
+  assert.equal(new URL(page.url()).pathname,new URL(BASE+'/poc/live.html').pathname,'normal entry must reach production app');
+  assert.equal(new URL(page.url()).search,'','normal entry must have no version query');
   assert.equal(actual.eventMode,'reviewed');
   const provenance=await page.evaluate(()=>window.UmaDemoData.meta.runtimeSources.events);
   assert.equal(provenance.revision,manifest.revision);
@@ -504,6 +505,13 @@ async function main(){
    rare:actual.rare,linked:actual.linked,withoutLower:actual.withoutLower,
    unresolved:actual.unresolved,reviewedEventCount:actual.reviewedEvents,
    cacheKeys:Object.keys(stored),firstNavigationPublisherGETs:2}));
+  // A saved legacy home-screen shortcut must boot the same release without a version query.
+  const legacy=await context.newPage();
+  await legacy.goto(BASE+'/poc/live.html?v=obsolete-home-shortcut',{waitUntil:'domcontentloaded',timeout:45000});
+  await legacy.locator('#app main.app').waitFor({timeout:55000});
+  assert.equal(new URL(legacy.url()).search,'');
+  assert.equal(await legacy.locator('#app-release').getAttribute('data-release'),runtime.version);
+  await legacy.close();
   await context.close();
  }finally{await browser?.close();}
 }

@@ -28,7 +28,7 @@
 ## 現行構成
 
 ~~~text
-GitHub Pages: index.html → poc/live.html
+GitHub Pages: index.html → poc/live.html（版番号なしの固定入口）
   ├─ poc/src/live_loader.js：UmaSim support_card.txt の取得・形式検証・IndexedDB
   ├─ poc/src/skill_hierarchy.js / skill_bridge.js：skill_data.txt の数値ID照合と階層候補
   ├─ poc/src/skill_effects.js：UmaSim skill_data.txt の info[0]/info[1..] をID・名称照合し、全詳細行を表示専用に付与
