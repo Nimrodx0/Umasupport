@@ -226,6 +226,28 @@ async function main(){
   const stored=await cacheInventory(page);
   assert.ok(Object.values(stored).every(r=>r.present&&r.textLength>10000&&r.fetchedAt));
   const cardId=actual.candidate.id,skillId=actual.candidate.hint;
+  // Every live card must complete the exact solver, and at least one card
+  // must demonstrate that a union of mutually exclusive rewards overstates it.
+  const maxAudit=await page.evaluate(()=>{
+   const m=window.UmaDemoData,s=window.UmaCardSearch;
+   let changed=0,example=null;
+   for(const c of m.cards){
+    const union=s.potentialSkillIds(c,m,4).size,max=s.maximumSkillSet(s.feasibleSkillGroups(c,m,4)).size;
+    if(max>union)throw Error('Feasible maximum exceeds union');
+    if(max<union){changed++;if(!example)example={id:c.id,name:c.name,union,max};}
+   }
+   return {cards:m.cards.length,changed,example};
+  });
+  assert.ok(maxAudit.changed>0,'Expected a real exclusive event reward combination');
+  await (await control(page,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
+  await (await control(page,'#picker-search')).fill(maxAudit.example.id);
+  const feasibleCount=page.locator('.picker-card[data-id="'+maxAudit.example.id+'"] .picker-acquisition-count');
+  assert.equal(Number(await feasibleCount.getAttribute('data-total-skills')),maxAudit.example.max);
+  assert.equal(Number(await feasibleCount.getAttribute('data-new-skills')),maxAudit.example.max);
+  assert.equal(Number(await feasibleCount.getAttribute('data-both-new-skills')),maxAudit.example.max);
+  await (await control(page,'button[data-action="close"]')).click();
+  console.log('D082_LIVE_FEASIBLE='+JSON.stringify({cards:maxAudit.cards,changed:maxAudit.changed,union:maxAudit.example.union,max:maxAudit.example.max}));
+
   // Real deck and goal UI, with a card/hint chosen from the live game-data source.
   await (await control(page,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
   await (await control(page,'#picker-search')).fill(actual.candidate.name);
@@ -304,6 +326,20 @@ async function main(){
     'Page-wide overflow at mobile width: '+JSON.stringify(geometry));
   await (await control(page,'button[data-action="pick"][data-deck="inherit"][data-index="0"]')).click();
   await (await control(page,'#picker-search')).fill(actual.candidate.name);
+  const crossCount=page.locator('.picker-card[data-id="'+cardId+'"] .picker-acquisition-count');
+  const cardTotal=await page.evaluate(id=>window.UmaCardSearch.maximumSkillSet(window.UmaCardSearch.feasibleSkillGroups(window.UmaDemoData.cardById[id],window.UmaDemoData,4)).size,cardId);
+  assert.ok(cardTotal>0);
+  assert.equal(Number(await crossCount.getAttribute('data-new-skills')),cardTotal,'empty target deck: all candidates are locally new');
+  const expectedCross=await page.evaluate(({id,second})=>{
+   const m=window.UmaDemoData,s=window.UmaCardSearch;
+   const d={slots:[{cardId:id,stage:4},{cardId:second,stage:4}]};
+   return s.deckAcquisitionCounts(m.cardById[id],m,new Set(),s.deckMaximumIds(d,-1,m));
+  },{id:cardId,second:actual.eventPick.id});
+  assert.equal(Number(await crossCount.getAttribute('data-both-new-skills')),expectedCross.bothNewCount);
+  assert.equal(Number(await crossCount.getAttribute('data-cross-reduction')),expectedCross.crossReduction);
+  await (await control(page,'#picker-sort')).selectOption('both-new-skills-desc');
+  assert.equal(Number(await crossCount.getAttribute('data-both-new-skills')),expectedCross.bothNewCount);
+  console.log('D082_PAGES_PICKER='+JSON.stringify({target:'inherit',deckNew:cardTotal,bothNew:expectedCross.bothNewCount,crossReduction:expectedCross.crossReduction,viewport:390}));
   await (await control(page,'button[data-action="set-card"][data-id="'+cardId+'"]')).click();
   assert.ok(await page.locator('section[aria-label="継承育成デッキ"] .slot:not(.empty)').count()>=1);
   await (await control(page,'button[data-action="goals"]')).click();

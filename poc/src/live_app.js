@@ -71,7 +71,7 @@ const SORT_LABELS=[
  ['hints-desc','通常ヒント数：多い順']
 ];
 function sortOptions(current,picker=false){
- const choices=picker?[...(surface()?.kind==='card-library'?[]:[['new-skills-desc','新規獲得候補数が多い順'],['total-skills-desc','獲得候補総数が多い順'],['goals-desc','目標候補が多い順']]),...(ui.pickerFitContext.running_style?[['fit-count-desc','一致候補数が多い順']]:[]),...SORT_LABELS]:SORT_LABELS;
+ const choices=picker?[...(surface()?.kind==='card-library'?[]:[['new-skills-desc','デッキ内新規最大数が多い順'],['both-new-skills-desc','両デッキ通算新規最大数が多い順'],['total-skills-desc','獲得候補総数最大が多い順'],['goals-desc','目標候補が多い順']]),...(ui.pickerFitContext.running_style?[['fit-count-desc','一致候補数が多い順']]:[]),...SORT_LABELS]:SORT_LABELS;
  return choices.map(([value,label])=>`<option value="${value}" ${current===value?'selected':''}>${label}</option>`).join('');
 }
 function cardIcon(c,sm=false){return `<span class="card-icon${sm?' small':''}" style="background:${esc(c.accent)}" aria-hidden="true">${esc((c.character||'?').slice(0,2))}</span>`;}
@@ -290,8 +290,8 @@ function pickerGoals(){
 function pickerMatches(){
  let filtered=window.UmaCardSearch.filterCards(data.cards,data,{query:ui.pickerSearch,skillQuery:ui.pickerSkillQuery,rarity:ui.pickerRarity,type:ui.pickerType,route:ui.pickerRoute,ownership:ui.pickerOnlyOwned?'owned':'all'},state.ownedCards);
  if(ui.pickerFitContext.running_style&&ui.pickerFitOnly)filtered=filtered.filter(c=>pickerFit(c).matching>0);
- if(surface().kind==='pick'&&['new-skills-desc','total-skills-desc'].includes(ui.pickerSort)){
-  const metric=ui.pickerSort==='new-skills-desc'?'newCount':'total';
+ if(surface().kind==='pick'&&['new-skills-desc','both-new-skills-desc','total-skills-desc'].includes(ui.pickerSort)){
+  const metric=ui.pickerSort==='new-skills-desc'?'newCount':ui.pickerSort==='both-new-skills-desc'?'bothNewCount':'total';
   return window.UmaCardSearch.sortCards(filtered,'id-desc').sort((a,b)=>pickerSkillCount(b)[metric]-pickerSkillCount(a)[metric]);
  }
  if(ui.pickerSort==='fit-count-desc'){
@@ -301,13 +301,13 @@ function pickerMatches(){
  }
  if(ui.pickerSort==='goals-desc'&&surface().kind!=='card-library')
   return window.UmaCardSearch.sortByGoalCandidates(filtered,data,pickerGoals(),ui.modal.deckKey);
- return window.UmaCardSearch.sortCards(filtered,['goals-desc','new-skills-desc','total-skills-desc'].includes(ui.pickerSort)?'id-desc':ui.pickerSort,state.ownedCards);
+ return window.UmaCardSearch.sortCards(filtered,['goals-desc','new-skills-desc','both-new-skills-desc','total-skills-desc'].includes(ui.pickerSort)?'id-desc':ui.pickerSort,state.ownedCards);
 }
-let pickerFitCache=new Map(),pickerSkillCountCache=new Map(),pickerExistingSkills=new Set();
+let pickerFitCache=new Map(),pickerSkillCountCache=new Map(),pickerExistingSkills=new Set(),pickerOtherDeckSkills=new Set();
 function pickerSkillCount(card){
  if(!pickerSkillCountCache.has(card.id)){
   const matchingIds=ui.pickerFitContext.running_style?new Set(pickerFit(card).rows.filter(r=>r.matching).map(r=>r.appSkillId)):null;
-  pickerSkillCountCache.set(card.id,window.UmaCardSearch.acquisitionCounts(card,data,pickerExistingSkills,matchingIds));
+  pickerSkillCountCache.set(card.id,window.UmaCardSearch.deckAcquisitionCounts(card,data,pickerExistingSkills,pickerOtherDeckSkills,matchingIds));
  }
  return pickerSkillCountCache.get(card.id);
 }
@@ -328,14 +328,16 @@ function pickerFiltersHtml(){
 }
 function pickerCardsHtml(){
  pickerFitCache=new Map();pickerSkillCountCache=new Map();
- pickerExistingSkills=surface().kind==='pick'?window.UmaCardSearch.deckPotentialIds(activeDeck(ui.modal.deckKey),ui.modal.index,data):new Set();
+ const picking=surface().kind==='pick';
+  pickerExistingSkills=picking?window.UmaCardSearch.deckMaximumIds(activeDeck(ui.modal.deckKey),ui.modal.index,data):new Set();
+  pickerOtherDeckSkills=picking?window.UmaCardSearch.deckMaximumIds(activeDeck(ui.modal.deckKey==='main'?'inherit':'main'),-1,data):new Set();
  const matched=pickerMatches(),perPage=120,pages=Math.max(1,Math.ceil(matched.length/perPage));
  ui.pickerPage=Math.max(0,Math.min(ui.pickerPage,pages-1));
  const shown=matched.slice(ui.pickerPage*perPage,(ui.pickerPage+1)*perPage);
- const footnote=['new-skills-desc','total-skills-desc'].includes(ui.pickerSort)?
-  '<p class="tiny-note">新規＝選択中の枠以外の編成カード（現在の凸数・全分岐）にない候補。脚質指定時は一致候補内の新規のみ集計（「一致候補ありのみ」のチェック状態に関係なく適用）。総数＝適性によらないこのカードの候補全体。新カードは4凸・全分岐、金白は別IDで重複排除。発動・同時獲得の保証ではありません。</p>':ui.pickerSort==='goals-desc'?
+ const countNote=picking?'<p class="tiny-note">デッキ内新規／両デッキ通算新規は、それぞれ重複を除いて同時に獲得可能な最多候補数。比較元は各編成済みデッキの最多候補経路（選択枠を除外、同数時は固定順）。総数も両立する最多候補数。脚質指定時は新規数のみ一致候補内。既存カードは現在の凸、新カードは4凸。排他的選択・結果・打ち切りを考慮し、外部発生確率は扱いません。各最大値の経路は異なる場合があります。</p>':'';
+  const footnote=ui.pickerSort==='goals-desc'?
   '<p class="tiny-note">目標候補順は現在の目標セットと対象デッキのスキルIDに一致するカードを優先。通常ヒントは4凸時、イベントは結果未確定の候補も含みます。獲得保証やイベントの収録完全性を意味しません。</p>':'';
- return `<p class="tiny-note">候補 ${matched.length} 件 / ${ui.pickerPage+1} / ${pages} ページ（1ページ最大120枚）</p>${footnote}<div class="picker-list">${shown.map(pickerCard).join('')||'<p class="help">該当なし</p>'}</div><div class="owned-pages"><button class="btn tiny" data-action="picker-prev" ${ui.pickerPage===0?'disabled':''}>前へ</button><span class="tiny-note">${ui.pickerPage+1} / ${pages}</span><button class="btn tiny" data-action="picker-next" ${ui.pickerPage===pages-1?'disabled':''}>次へ</button></div>`;
+ return `<p class="tiny-note">候補 ${matched.length} 件 / ${ui.pickerPage+1} / ${pages} ページ（1ページ最大120枚）</p>${countNote}${footnote}<div class="picker-list">${shown.map(pickerCard).join('')||'<p class="help">該当なし</p>'}</div><div class="owned-pages"><button class="btn tiny" data-action="picker-prev" ${ui.pickerPage===0?'disabled':''}>前へ</button><span class="tiny-note">${ui.pickerPage+1} / ${pages}</span><button class="btn tiny" data-action="picker-next" ${ui.pickerPage===pages-1?'disabled':''}>次へ</button></div>`;
 }
 function pickerModal(){
  const {deckKey,index}=ui.modal,d=activeDeck(deckKey),selected=d.slots[index];
@@ -354,7 +356,7 @@ function pickerCard(c){
  const candidateFit=ui.pickerFitContext.running_style?pickerFit(c):null;
  const fitText=candidateFit?'<span class="picker-fit-compact" data-picker-fit-summary><span data-fit-count="matching">一致候補 '+candidateFit.matching+'件</span> <span data-picker-fit-tier>金 '+candidateFit.matchingByTier.gold+' · 白 '+candidateFit.matchingByTier.white+' · その他 '+candidateFit.matchingByTier.other+'</span></span>':'';
  const counts=!library?pickerSkillCount(c):null;
- const countText=counts?'<span class="picker-acquisition-count" data-new-skills="'+counts.newCount+'" data-total-skills="'+counts.total+'">'+(ui.pickerFitContext.running_style?'一致内新規':'新規')+' '+counts.newCount+'件 · 総数 '+counts.total+'件</span>':'';
+  const countText=counts?'<span class="picker-acquisition-count" data-new-skills="'+counts.newCount+'" data-both-new-skills="'+counts.bothNewCount+'" data-cross-reduction="'+counts.crossReduction+'" data-total-skills="'+counts.total+'">'+(ui.pickerFitContext.running_style?'<span class="picker-count-context">一致候補内</span>':'')+'<span class="picker-count-row"><span>デッキ内新規最大 <strong>'+counts.newCount+'</strong>件</span><span>両デッキ通算新規最大 <strong>'+counts.bothNewCount+'</strong>件</span></span><span class="picker-count-row picker-count-secondary"><span>通算との差 '+counts.crossReduction+'件</span><span>総数最大 '+counts.total+'件</span></span></span>':'';
  const goalLabel=goals.length?' · 目標候補'+window.UmaCardSearch.goalCandidateIds(
   c,data,goals,ui.modal.deckKey).length+'件':'';
  const preview=library?window.UmaCardSearch.normalHintIds(c,data):new Set();
@@ -689,7 +691,7 @@ case 'owned-manage':navigate('owned');break;
  case 'owned-next':ui.ownedPage++;refreshOwnedGrid();break;
  case 'close-overlay':ui.modal=null;renderModal();break;
 case 'close':ui.modal=null;renderModal();break;
-case 'card-library':ui.pickerFitContext={};ui.pickerFitOnly=false;if(['goals-desc','new-skills-desc','total-skills-desc','fit-count-desc'].includes(ui.pickerSort))ui.pickerSort='id-desc';navigate('cards');break;
+case 'card-library':ui.pickerFitContext={};ui.pickerFitOnly=false;if(['goals-desc','new-skills-desc','both-new-skills-desc','total-skills-desc','fit-count-desc'].includes(ui.pickerSort))ui.pickerSort='id-desc';navigate('cards');break;
 case 'card-detail':{const id=el.dataset.id;if(!data.cardById[id])break;ui.modal={kind:'card-detail',cardId:id,stage:4,returnTo:ui.modal};renderModal();break;}
 case 'modal-back':ui.modal=ui.modal?.returnTo||null;renderModal();if(!ui.modal)restoreModalFocus();{const body=document.querySelector('.modal-body');if(body)body.scrollTop=ui.modal?.scrollTop||0;}break;
 case 'pick':initDeckPicker(k);ui.modal={kind:'pick',deckKey:k,index:i};renderModal();break;

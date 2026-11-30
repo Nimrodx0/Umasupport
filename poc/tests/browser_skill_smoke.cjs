@@ -146,6 +146,9 @@ async function main(){
    await (await control(pickerPage,'#picker-sort')).selectOption('new-skills-desc');
    const scores=await pickerPage.locator('.picker-acquisition-count').evaluateAll(es=>es.map(e=>Number(e.dataset.newSkills)));
    assert(scores.length>0&&scores.every((n,i)=>i===0||scores[i-1]>=n));
+    await (await control(pickerPage,'#picker-sort')).selectOption('both-new-skills-desc');
+    const crossScores=await pickerPage.locator('.picker-acquisition-count').evaluateAll(es=>es.map(e=>Number(e.dataset.bothNewSkills)));
+    assert.deepEqual(crossScores,scores,'empty opposite deck: both new rankings are equal');
    await (await control(pickerPage,'#picker-sort')).selectOption('total-skills-desc');
    const totals=await pickerPage.locator('.picker-acquisition-count').evaluateAll(es=>es.map(e=>Number(e.dataset.totalSkills)));
    assert(totals.every((n,i)=>i===0||totals[i-1]>=n));
@@ -161,9 +164,11 @@ async function main(){
    assert.equal(await acquisition.getAttribute('data-new-skills'),'1');
    await (await control(pickerPage,'[data-picker-fit-axis="running_style"]')).selectOption('1');
    assert.equal(await acquisition.getAttribute('data-new-skills'),'0','required distance is unspecified');
-   assert.match(await acquisition.innerText(),/一致内新規/);
+   assert.match(await acquisition.innerText(),/一致候補内/);
+    assert.equal(await acquisition.getAttribute('data-both-new-skills'),'0');
    await (await control(pickerPage,'[data-picker-fit-axis="distance_type"]')).selectOption('3');
    assert.equal(await acquisition.getAttribute('data-new-skills'),'1','explicit style and distance now match');
+    assert.equal(await acquisition.getAttribute('data-both-new-skills'),'1');
    assert.equal(await acquisition.getAttribute('data-total-skills'),'1');
    await (await control(pickerPage,'[data-picker-fit-axis="running_style"]')).selectOption('2');
    assert.equal(await acquisition.getAttribute('data-new-skills'),'0','wrong style');
