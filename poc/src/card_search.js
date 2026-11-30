@@ -138,17 +138,119 @@ function deckPotentialIds(deck,excludedIndex,model){
  }
  return result;
 }
-// matchingIds is the existing product's D063 match set, not a separate aptitude policy.
-function acquisitionCounts(card,model,existing=new Set(),matchingIds=null){
- const all=potentialSkillIds(card,model,4);
- return {total:all.size,newCount:[...all].filter(id=>!existing.has(id)&&(matchingIds===null||matchingIds.has(id))).length};
+// D-082: one feasible branch/result per event. Dependencies are evaluated
+// in topological order, including choice gates, DNF outcome gates and terminal
+// branches. Independent event components become independent option groups.
+// These are structural possibilities, not probabilities or guarantees.
+const requirements=x=>x?.requires?(x.requires.all||[x.requires]):[];
+const outcomeClauses=x=>x?.requires?.any||[];
+function union(a,b){return new Set([...a,...b]);}
+function maximalSets(sets){
+ const ordered=sets.slice().sort((a,b)=>b.size-a.size),kept=[];
+ for(const s of ordered)if(!kept.some(t=>[...s].every(id=>t.has(id))))kept.push(s);
+ return kept.length?kept:[new Set()];
 }
-// Partition target-deck new candidates by presence in the opposite active deck.
+function feasibleSkillGroups(card,model,stage=4){
+ if(!card||![0,1,2,3,4].includes(stage))return [];
+ const known=id=>Object.hasOwn(model?.skillById||{},id)&&model.skillById[id].tier!=='negative';
+ const raw=card.hintsByStage&&Object.hasOwn(card.hintsByStage,String(stage))?card.hintsByStage[String(stage)]:card.hints;
+ const hints=new Set((card.sourceStatus?.startsWith('verified_hints')?ids(raw):[]).filter(known));
+ const groups=[[hints]];
+ const approved=approvedEventSkillIds(card,model);
+ if(!approved.size)return groups;
+ const events=card.events||[],byId=new Map(events.map(e=>[e.id,e]));
+ const dependencies=e=>{
+  const parts=e.type==='choice'?e.choices||[]:[e];
+  return new Set([...requirements(e),...parts.flatMap(p=>[
+   ...(p===e?[]:requirements(p)),...(p.outcomes||[]).flatMap(o=>outcomeClauses(o).flatMap(c=>c.all||[]))
+  ])].map(r=>r.eventId));
+ };
+ const deps=new Map(events.map(e=>[e.id,dependencies(e)])),neighbors=new Map(events.map(e=>[e.id,new Set()]));
+ for(const [id,refs] of deps)for(const p of refs){
+  if(!byId.has(p))throw Error('Unknown event dependency: '+p);
+  neighbors.get(id).add(p);neighbors.get(p).add(id);
+ }
+ const seen=new Set(),visiting=new Set(),sorted=[];
+ function visit(id){
+  if(visiting.has(id))throw Error('Cyclic event dependency: '+id);
+  if(seen.has(id))return;
+  visiting.add(id);for(const p of deps.get(id))visit(p);
+  visiting.delete(id);seen.add(id);sorted.push(byId.get(id));
+ }
+ for(const e of events)visit(e.id);
+ const assigned=new Set();
+ for(const event of sorted){
+  if(assigned.has(event.id))continue;
+  const component=new Set(),todo=[event.id];
+  while(todo.length){const id=todo.pop();if(component.has(id))continue;component.add(id);assigned.add(id);todo.push(...neighbors.get(id));}
+  const order=sorted.filter(e=>component.has(e.id)),active=new Map(),sets=[];
+  const gate=rs=>rs.every(r=>{
+   const p=active.get(r.eventId);
+   return !!p&&!p.terminal&&(r.choiceId===undefined||r.choiceId===p.choiceId)&&(r.outcomeId===undefined||r.outcomeId===p.outcomeId);
+  });
+  function walk(i,skills){
+   if(i===order.length){sets.push(skills);return;}
+   const e=order[i];
+   if(!gate(requirements(e))){walk(i+1,skills);return;}
+   const parts=e.type==='choice'?(e.choices||[]).filter(p=>gate(requirements(p))):e.type==='auto'?[e]:[];
+   let found=false;
+   for(const p of parts){
+    const variants=p.outcomes?.length?p.outcomes.filter(o=>!o.requires||outcomeClauses(o).some(c=>gate(c.all||[]))):[null];
+    for(const o of variants){
+     found=true;
+     active.set(e.id,{choiceId:e.type==='choice'?p.id:undefined,outcomeId:o?.id,terminal:p.terminal===true||o?.terminal===true});
+     const rewards=(o||p).rewards||[];
+     const added=rewards.filter(r=>r.kind!=='negative'&&approved.has(r.skillId)&&known(r.skillId)).map(r=>r.skillId);
+     walk(i+1,union(skills,added));active.delete(e.id);
+    }
+   }
+   // No permitted branch: it offers no reward and cannot unlock a successor.
+   if(!found)walk(i+1,skills);
+  }
+  walk(0,new Set());groups.push(maximalSets(sets));
+ }
+ return groups;
+}
+// Exact maximum distinct-ID union. A group chooses one of its feasible sets;
+// removing subsets is safe for this monotone objective. Projection first
+// allows different optimal event routes for local, cross-deck and total counts.
+// Fixed groups are merged before DFS; suffix union is a safe pruning bound.
+function maximumSkillSet(groups,accept=()=>true){
+ const options=groups.map(g=>maximalSets(g.map(s=>new Set([...s].filter(accept)))));
+ let fixed=new Set(),variable=[];
+ for(const g of options){if(g.length===1)fixed=union(fixed,g[0]);else variable.push(g);}
+ variable=variable.map(g=>maximalSets(g.map(s=>new Set([...s].filter(id=>!fixed.has(id))))));
+ variable.sort((a,b)=>a.length-b.length);
+ const suffix=Array(variable.length+1);suffix[variable.length]=new Set();
+ for(let i=variable.length-1;i>=0;i--)suffix[i]=union(suffix[i+1],variable[i].flatMap(s=>[...s]));
+ let best=fixed;
+ function walk(i,chosen){
+  if(chosen.size>best.size)best=chosen;
+  if(i===variable.length||union(chosen,suffix[i]).size<=best.size)return;
+  const next=variable[i].map(s=>union(chosen,s)).sort((a,b)=>b.size-a.size);
+  for(const s of next)walk(i+1,s);
+ }
+ walk(0,fixed);return best;
+}
+function deckMaximumIds(deck,excludedIndex,model){
+ const groups=[];
+ for(const [i,slot] of (deck?.slots||[]).entries()){
+  if(i!==excludedIndex)groups.push(...feasibleSkillGroups(model?.cardById?.[slot?.cardId],model,slot?.stage??4));
+ }
+ return maximumSkillSet(groups);
+}
+// matchingIds is the existing product's D063 match set, not a new policy.
+function acquisitionCounts(card,model,existing=new Set(),matchingIds=null){
+ const c=deckAcquisitionCounts(card,model,existing,new Set(),matchingIds);
+ return {total:c.total,newCount:c.newCount};
+}
 function deckAcquisitionCounts(card,model,existing=new Set(),otherDeck=new Set(),matchingIds=null){
- const all=potentialSkillIds(card,model,4);
- const localNew=[...all].filter(id=>!existing.has(id)&&(matchingIds===null||matchingIds.has(id)));
- const otherDeckOverlapCount=localNew.filter(id=>otherDeck.has(id)).length;
- return {total:all.size,newCount:localNew.length,bothNewCount:localNew.length-otherDeckOverlapCount,otherDeckOverlapCount};
+ const groups=feasibleSkillGroups(card,model,4);
+ const local=id=>!existing.has(id)&&(matchingIds===null||matchingIds.has(id));
+ const total=maximumSkillSet(groups).size;
+ const newCount=maximumSkillSet(groups,local).size;
+ const bothNewCount=maximumSkillSet(groups,id=>local(id)&&!otherDeck.has(id)).size;
+ return {total,newCount,bothNewCount,crossReduction:newCount-bothNewCount};
 }
 function goalCandidateIds(card,model,goals=[],deckKey='main'){
  if(!card||!['main','inherit'].includes(deckKey)||!Array.isArray(goals))return [];
@@ -172,7 +274,7 @@ function sortByGoalCandidates(cards,model,goals=[],deckKey='main'){
  return cards.slice().sort((a,b)=>(score.get(b.id)||0)-(score.get(a.id)||0));
 }
 const api={normalHintIds,approvedEventSkillIds,routeOf,matches,filterCards,sortCards,
- eventCatalogState,goalCandidateIds,sortByGoalCandidates,potentialSkillIds,deckPotentialIds,acquisitionCounts,deckAcquisitionCounts};
+ eventCatalogState,goalCandidateIds,sortByGoalCandidates,potentialSkillIds,deckPotentialIds,acquisitionCounts,deckAcquisitionCounts,feasibleSkillGroups,maximumSkillSet,deckMaximumIds};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 g.UmaCardSearch=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

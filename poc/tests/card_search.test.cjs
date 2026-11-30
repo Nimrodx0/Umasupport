@@ -165,14 +165,14 @@ test('local-new and cross-deck-new partition direct candidate IDs; only the repl
  const other={slots:[{cardId:'3',stage:4},{cardId:'3',stage:4},{cardId:'2',stage:4}]};
  const card=m.cards[2],existing=s.deckPotentialIds(own,0,m),opposite=s.deckPotentialIds(other,-1,m);
  const before=JSON.stringify({own,other,m});
- assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite),{total:2,newCount:1,bothNewCount:0,otherDeckOverlapCount:1});
- assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,new Set()),{total:2,newCount:1,bothNewCount:1,otherDeckOverlapCount:0});
- assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite,new Set(['skill:金'])),{total:2,newCount:0,bothNewCount:0,otherDeckOverlapCount:0});
- assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite,new Set(['skill:展開'])),{total:2,newCount:1,bothNewCount:0,otherDeckOverlapCount:1});
- assert.deepEqual(s.deckAcquisitionCounts(m.cards[1],m,existing,opposite),{total:1,newCount:1,bothNewCount:0,otherDeckOverlapCount:1});
- assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金'])),{total:2,newCount:2,bothNewCount:1,otherDeckOverlapCount:1});
- assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金']),new Set(['skill:展開'])),{total:2,newCount:1,bothNewCount:1,otherDeckOverlapCount:0});
- assert.deepEqual(s.deckAcquisitionCounts(m.cards[3],m,existing,opposite),{total:0,newCount:0,bothNewCount:0,otherDeckOverlapCount:0});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite),{total:2,newCount:1,bothNewCount:0,crossReduction:1});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,new Set()),{total:2,newCount:1,bothNewCount:1,crossReduction:0});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite,new Set(['skill:金'])),{total:2,newCount:0,bothNewCount:0,crossReduction:0});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite,new Set(['skill:展開'])),{total:2,newCount:1,bothNewCount:0,crossReduction:1});
+ assert.deepEqual(s.deckAcquisitionCounts(m.cards[1],m,existing,opposite),{total:1,newCount:1,bothNewCount:0,crossReduction:1});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金'])),{total:2,newCount:2,bothNewCount:1,crossReduction:1});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金']),new Set(['skill:展開'])),{total:2,newCount:1,bothNewCount:1,crossReduction:0});
+ assert.deepEqual(s.deckAcquisitionCounts(m.cards[3],m,existing,opposite),{total:0,newCount:0,bothNewCount:0,crossReduction:0});
  assert.deepEqual([...s.deckPotentialIds(own,1,m)].sort(),['skill:展開','skill:金'].sort());
  assert.equal(JSON.stringify({own,other,m}),before);
 });
@@ -180,9 +180,51 @@ test('opposite deck current stage and exact IDs matter, not names or hierarchy',
  const m=fixture(),s=require('../src/card_search.js');m.cardById=Object.fromEntries(m.cards.map(c=>[c.id,c]));
  const candidate={...m.cards[1],hints:['hint:右回り○','skill:夢','skill:金']};
  const other={slots:[{cardId:'1',stage:0}]};
- assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:1,otherDeckOverlapCount:2});
+ assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:1,crossReduction:2});
  other.slots[0].stage=4;
- assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:2,otherDeckOverlapCount:1});
+ assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:2,crossReduction:1});
  m.meta.reviewedEventRecords=0;
- assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:3,otherDeckOverlapCount:0});
+ assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:3,crossReduction:0});
+});
+
+test('maximum excludes mutually exclusive event choices, results, terminal and incompatible continuations',()=>{
+ const s=require('../src/card_search.js'),m=fixture();
+ for(const id of ['A','B','C','D','E','F','G','H'])m.skillById[id]={id,name:id};
+ const reward=(...ids)=>ids.map(skillId=>({skillId,kind:'hint',level:1}));
+ const card={id:'max',sourceStatus:'verified_hints',hints:['B'],events:[
+  {id:'end',type:'auto',requires:{all:[{eventId:'start',choiceId:'go'},{eventId:'middle',outcomeId:'yes'}]},rewards:reward('D')},
+  {id:'start',type:'choice',choices:[{id:'stop',terminal:true,rewards:reward('A','E')},{id:'go',rewards:reward('B')}]},
+  {id:'middle',type:'auto',requires:{all:[{eventId:'start'}]},outcomes:[{id:'yes',rewards:reward('C')},{id:'no',terminal:true,rewards:reward('F')}]},
+  {id:'independent',type:'choice',choices:[{id:'one',rewards:reward('D')},{id:'two',rewards:reward('G')}]},
+  {id:'gated',type:'choice',requires:{all:[{eventId:'start'}]},choices:[
+   {id:'one',requires:{all:[{eventId:'middle',outcomeId:'yes'}]},outcomes:[
+    {id:'yes',requires:{any:[{all:[{eventId:'middle',outcomeId:'yes'}]}]},rewards:reward('H')},
+    {id:'no',requires:{any:[{all:[{eventId:'start',choiceId:'go'},{eventId:'middle',outcomeId:'yes'}]}]},rewards:reward('C')}]}
+  ]}
+ ]};
+ assert.equal(s.potentialSkillIds(card,m).size,8);
+ const g=s.feasibleSkillGroups(card,m),best=s.maximumSkillSet(g);
+ assert.equal(best.size,5);assert.deepEqual([...best].sort(),['B','C','D','G','H']);
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(['B','C','D','H']),new Set(['G'])),{total:5,newCount:3,bothNewCount:2,crossReduction:1});
+ assert.equal(s.deckAcquisitionCounts(card,m,new Set(),new Set(),new Set(['A','E','F'])).newCount,2);
+});
+test('deck baseline maximizes unique coverage jointly instead of greedily choosing each card',()=>{
+ const m=fixture(),s=require('../src/card_search.js');
+ const a={id:'a',sourceStatus:'verified_hints',hints:[],events:[{id:'e',type:'choice',choices:[{id:'first',rewards:[{skillId:'skill:金'}]},{id:'second',rewards:[{skillId:'skill:夢'}]}]}]};
+ const b={id:'b',sourceStatus:'verified_hints',hints:['skill:金'],events:[]};
+ m.cardById={a,b};
+ const d={slots:[{cardId:'a',stage:4},{cardId:'b',stage:4}]};
+ assert.deepEqual([...s.deckMaximumIds(d,-1,m)].sort(),['skill:夢','skill:金'].sort());
+ assert.equal(s.deckMaximumIds(d,1,m).size,1);
+ m.meta.reviewedEventRecords=0;
+ assert.deepEqual([...s.deckMaximumIds(d,-1,m)],['skill:金']);
+});
+test('separate maxima may select different routes, and negative effects never inflate them',()=>{
+ const m=fixture(),s=require('../src/card_search.js');
+ const card={sourceStatus:'verified_hints',hints:[],events:[{id:'event',type:'choice',choices:[
+  {id:'a',rewards:[{skillId:'skill:金'},{skillId:'skill:夢'}]},
+  {id:'b',rewards:[{skillId:'skill:展開'},{skillId:'hint:右回り○',kind:'negative'}]}
+ ]}]};
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金','skill:夢'])),{total:2,newCount:2,bothNewCount:1,crossReduction:1});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(['skill:金','skill:夢'])),{total:2,newCount:1,bothNewCount:1,crossReduction:0});
 });

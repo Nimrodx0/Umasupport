@@ -83,7 +83,7 @@ async function main(){
    a.equal(accepted+Object.values(reasons).reduce((a,b)=>a+b,0),n);
    a(accepted>0,'no compatible labels: investigate rather than declare usable');
    const snapshot=()=>page.evaluate(()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
-   const saved=await snapshot(),comparison=await page.locator('#table-region').innerText();
+   const saved=await snapshot(),comparison=await page.locator('#table-region').textContent();
    await (await control(page,'header [data-action="catalog-toggle"]')).click();
    await (await control(page,'.catalog-data summary')).click();
    await page.locator('#catalog-label-file').setInputFiles(FILE);
@@ -104,7 +104,7 @@ async function main(){
    await page.locator('#catalog-label-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});
    await page.waitForFunction(()=>document.querySelector('#catalog-label-status')?.textContent.includes('前回の検証済みラベルを維持'));
    a.deepEqual(await collect(page,'targeted',total),groups.targeted.sort());
-   a.equal(await snapshot(),saved);a.equal(await page.locator('#table-region').innerText(),comparison);
+   a.equal(await snapshot(),saved);a.equal(await page.locator('#table-region').textContent(),comparison);
    await page.reload();await page.locator('#app main.app').waitFor({timeout:60000});
    await (await control(page,'header [data-action="catalog-toggle"]')).click();await (await control(page,'.catalog-data summary')).click();
    await page.waitForFunction(()=>document.querySelector('#catalog-label-status')?.textContent.includes('適性データ未読込'));

@@ -71,7 +71,7 @@ const SORT_LABELS=[
  ['hints-desc','通常ヒント数：多い順']
 ];
 function sortOptions(current,picker=false){
- const choices=picker?[...(surface()?.kind==='card-library'?[]:[['new-skills-desc','デッキ内新規候補数が多い順'],['both-new-skills-desc','両デッキ通算新規候補数が多い順'],['total-skills-desc','獲得候補総数が多い順'],['goals-desc','目標候補が多い順']]),...(ui.pickerFitContext.running_style?[['fit-count-desc','一致候補数が多い順']]:[]),...SORT_LABELS]:SORT_LABELS;
+ const choices=picker?[...(surface()?.kind==='card-library'?[]:[['new-skills-desc','デッキ内新規最大数が多い順'],['both-new-skills-desc','両デッキ通算新規最大数が多い順'],['total-skills-desc','獲得候補総数最大が多い順'],['goals-desc','目標候補が多い順']]),...(ui.pickerFitContext.running_style?[['fit-count-desc','一致候補数が多い順']]:[]),...SORT_LABELS]:SORT_LABELS;
  return choices.map(([value,label])=>`<option value="${value}" ${current===value?'selected':''}>${label}</option>`).join('');
 }
 function cardIcon(c,sm=false){return `<span class="card-icon${sm?' small':''}" style="background:${esc(c.accent)}" aria-hidden="true">${esc((c.character||'?').slice(0,2))}</span>`;}
@@ -329,12 +329,12 @@ function pickerFiltersHtml(){
 function pickerCardsHtml(){
  pickerFitCache=new Map();pickerSkillCountCache=new Map();
  const picking=surface().kind==='pick';
-  pickerExistingSkills=picking?window.UmaCardSearch.deckPotentialIds(activeDeck(ui.modal.deckKey),ui.modal.index,data):new Set();
-  pickerOtherDeckSkills=picking?window.UmaCardSearch.deckPotentialIds(activeDeck(ui.modal.deckKey==='main'?'inherit':'main'),-1,data):new Set();
+  pickerExistingSkills=picking?window.UmaCardSearch.deckMaximumIds(activeDeck(ui.modal.deckKey),ui.modal.index,data):new Set();
+  pickerOtherDeckSkills=picking?window.UmaCardSearch.deckMaximumIds(activeDeck(ui.modal.deckKey==='main'?'inherit':'main'),-1,data):new Set();
  const matched=pickerMatches(),perPage=120,pages=Math.max(1,Math.ceil(matched.length/perPage));
  ui.pickerPage=Math.max(0,Math.min(ui.pickerPage,pages-1));
  const shown=matched.slice(ui.pickerPage*perPage,(ui.pickerPage+1)*perPage);
- const countNote=picking?'<p class="tiny-note">デッキ内新規＝選択枠を除く同デッキにない候補。両デッキ通算新規＝さらに'+(ui.modal.deckKey==='main'?'継承育成':'本育成')+'デッキにもない候補。「うち他デッキ既出」はデッキ内新規のうち他方にある数。脚質指定時は一致候補内のみ集計。総数は適性によらないカード単体の候補。既存カードは現在の凸、新カードは4凸、全分岐・同一ID重複排除。獲得保証ではありません。</p>':'';
+ const countNote=picking?'<p class="tiny-note">デッキ内新規／両デッキ通算新規は、それぞれ重複を除いて同時に獲得可能な最多候補数。比較元は各編成済みデッキの最多候補経路（選択枠を除外、同数時は固定順）。総数も両立する最多候補数。脚質指定時は新規数のみ一致候補内。既存カードは現在の凸、新カードは4凸。排他的選択・結果・打ち切りを考慮し、外部発生確率は扱いません。各最大値の経路は異なる場合があります。</p>':'';
   const footnote=ui.pickerSort==='goals-desc'?
   '<p class="tiny-note">目標候補順は現在の目標セットと対象デッキのスキルIDに一致するカードを優先。通常ヒントは4凸時、イベントは結果未確定の候補も含みます。獲得保証やイベントの収録完全性を意味しません。</p>':'';
  return `<p class="tiny-note">候補 ${matched.length} 件 / ${ui.pickerPage+1} / ${pages} ページ（1ページ最大120枚）</p>${countNote}${footnote}<div class="picker-list">${shown.map(pickerCard).join('')||'<p class="help">該当なし</p>'}</div><div class="owned-pages"><button class="btn tiny" data-action="picker-prev" ${ui.pickerPage===0?'disabled':''}>前へ</button><span class="tiny-note">${ui.pickerPage+1} / ${pages}</span><button class="btn tiny" data-action="picker-next" ${ui.pickerPage===pages-1?'disabled':''}>次へ</button></div>`;
@@ -356,7 +356,7 @@ function pickerCard(c){
  const candidateFit=ui.pickerFitContext.running_style?pickerFit(c):null;
  const fitText=candidateFit?'<span class="picker-fit-compact" data-picker-fit-summary><span data-fit-count="matching">一致候補 '+candidateFit.matching+'件</span> <span data-picker-fit-tier>金 '+candidateFit.matchingByTier.gold+' · 白 '+candidateFit.matchingByTier.white+' · その他 '+candidateFit.matchingByTier.other+'</span></span>':'';
  const counts=!library?pickerSkillCount(c):null;
-  const countText=counts?'<span class="picker-acquisition-count" data-new-skills="'+counts.newCount+'" data-both-new-skills="'+counts.bothNewCount+'" data-other-deck-overlap="'+counts.otherDeckOverlapCount+'" data-total-skills="'+counts.total+'">'+(ui.pickerFitContext.running_style?'<span class="picker-count-context">一致候補内</span>':'')+'<span class="picker-count-row"><span>デッキ内新規 <strong>'+counts.newCount+'</strong>件</span><span>両デッキ通算新規 <strong>'+counts.bothNewCount+'</strong>件</span></span><span class="picker-count-row picker-count-secondary"><span>うち他デッキ既出 '+counts.otherDeckOverlapCount+'件</span><span>総数 '+counts.total+'件</span></span></span>':'';
+  const countText=counts?'<span class="picker-acquisition-count" data-new-skills="'+counts.newCount+'" data-both-new-skills="'+counts.bothNewCount+'" data-cross-reduction="'+counts.crossReduction+'" data-total-skills="'+counts.total+'">'+(ui.pickerFitContext.running_style?'<span class="picker-count-context">一致候補内</span>':'')+'<span class="picker-count-row"><span>デッキ内新規最大 <strong>'+counts.newCount+'</strong>件</span><span>両デッキ通算新規最大 <strong>'+counts.bothNewCount+'</strong>件</span></span><span class="picker-count-row picker-count-secondary"><span>通算との差 '+counts.crossReduction+'件</span><span>総数最大 '+counts.total+'件</span></span></span>':'';
  const goalLabel=goals.length?' · 目標候補'+window.UmaCardSearch.goalCandidateIds(
   c,data,goals,ui.modal.deckKey).length+'件':'';
  const preview=library?window.UmaCardSearch.normalHintIds(c,data):new Set();
