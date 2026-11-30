@@ -1,0 +1,15 @@
+{
+  "dataKind": "umasupport-event-data-manifest",
+  "schemaVersion": 1,
+  "catalogSchemaVersion": 1,
+  "revision": 3,
+  "snapshotCommit": "ee2c22e3b4289496f23db740e9a70e32d9f9344c",
+  "codeCommit": "89f37e2c2e5d7ca06207810514fdc92fcf8b1d1f",
+  "previousManifestCommit": "bdbe71afcd5e6990be5340495de114d6c33cad36",
+  "cardCount": 568,
+  "eventCount": 2541,
+  "catalogSha256": "38c9c6f9beb641fe20a235a1e0b2b95575e9cd0b927222ed137c4a70a342f5a8",
+  "approvalSha256": "35a64deecd30a53fc8baaaed928cd22bad01861b7602a21f0ca738196a7cef5a",
+  "catalogContentSha256": "11229f89f5e7bc25bbcc47b283aca10dad03076d499fdfa6a28dabe4f37e5986",
+  "approvalContentSha256": "0d7971c2d02bb150f0b636ef478dab30f100f36ddc8415639a7f33fc881a4169"
+}
