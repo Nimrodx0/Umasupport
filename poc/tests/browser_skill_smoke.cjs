@@ -759,6 +759,7 @@ async function main(){
   assert.equal(saved.decks.main[0].slots[0].cardId,'30001');
   assert.equal(saved.decks.main[0].slots[0].choices['synthetic-start'],'go');
   await (await control(eventPage,'button[data-action="close"]')).click();
+  await (await control(eventPage,'button[data-action="close"]')).click();
   await (await control(eventPage,'button[data-action="deck-events"][data-deck="main"]')).click();
   await (await control(eventPage,'#event-status-filter')).selectOption('configured');
   await (await control(eventPage,'button[data-action="close"]')).click();
