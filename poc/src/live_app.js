@@ -40,6 +40,9 @@ const results=()=>{const main=core.aggregate(activeDeck('main'),data),inherit=co
 let settingsLoadError=null;
 let saveFailureNotified=false;
 function store(){
+ editHistory.record(state);updateHistoryButtons();persistSettings();
+}
+function persistSettings(){
  try{
   localStorage.setItem(SAVE_KEY,JSON.stringify(state));
   saveFailureNotified=false;
@@ -59,6 +62,35 @@ try {
 } catch(e) {
  settingsLoadError=String(e.message||e);
  console.warn('保存設定を読み込めませんでした',e);
+}
+const editHistory=workspace.createEditHistory(state);
+function historyAvailable(){return !settingsLoadError&&(!ui.modal||['edit','goals','deck-manager'].includes(ui.modal.kind));}
+function historyTools(){
+ const n=editHistory.counts();
+ return '<div class="edit-history" role="group" aria-label="編集履歴"><button type="button" class="btn tiny" data-action="undo" aria-label="元に戻す（Undo）" title="元に戻す Ctrl+Z" '+(n.undo?'':'disabled')+'>↶ 戻す <span data-history-count="undo">'+n.undo+'</span></button><button type="button" class="btn tiny" data-action="redo" aria-label="やり直す（Redo）" title="やり直す Ctrl+Y / Ctrl+Shift+Z" '+(n.redo?'':'disabled')+'>↷ やり直す <span data-history-count="redo">'+n.redo+'</span></button></div>';
+}
+function updateHistoryButtons(){
+ const counts=editHistory.counts();
+ for(const el of document.querySelectorAll?.('[data-history-count]')||[]){
+  const key=el.dataset.historyCount;el.textContent=counts[key];el.parentElement.disabled=!counts[key];
+ }
+}
+function applyHistory(direction){
+ if(!historyAvailable())return;
+ const next=editHistory.step(direction,state);if(!next)return;
+ const old=state,modal=ui.modal,scroll=window.scrollY||0,modalScroll=document.querySelector?.('.modal-body')?.scrollTop||0;
+ state=next;persistSettings();
+ // A restored deck/card can invalidate an existing editing dialog.
+ if(modal?.kind==='edit'&&(old.activeDecks[modal.deckKey]!==state.activeDecks[modal.deckKey]||
+   !activeDeck(modal.deckKey).slots[modal.index]?.cardId||
+   old.decks[modal.deckKey].find(d=>d.id===old.activeDecks[modal.deckKey])?.slots[modal.index]?.cardId!==activeDeck(modal.deckKey).slots[modal.index].cardId)){
+  ui.modal=null;ui.modalOpener=null;if(ui.page.kind==='card-library')activatePickerContext('library');
+ }
+ render();window.scrollTo?.(0,scroll);
+ const body=document.querySelector?.('.modal-body');if(body)body.scrollTop=modalScroll;
+ const root=ui.modal?document.querySelector?.('.modal'):document.getElementById('app-shell');
+ const target=root?.querySelector?.('[data-action="'+direction+'"]:not([disabled])')||root?.querySelector?.('.edit-history button:not([disabled])')||root?.querySelector?.('.modal-head [data-action="close"]');
+ target?.focus?.({preventScroll:true});
 }
 function saveRender(){store();render();}
 function cardIdentity(c){
@@ -296,7 +328,7 @@ function render(){
  const previewBanner=window.UmaPreviewRequested
   ? '<div class="notice" role="alert" id="candidate-preview-warning"><strong>開発用・未承認イベントの試用モードです。</strong> イベントID・後続条件・スキル報酬には未検証部分があり、実ゲームでの獲得を保証しません。'+previewChainNotice+' 通常版とは保存設定を分離します。 <a href="./live.html">通常版に戻る</a></div>'
   : '';
- document.getElementById('app').innerHTML=`<main class="app" id="app-shell"><a class="skip-link" href="#content">本文へ</a><header class="top"><div class="brand-block"><h1>ウマサルタント</h1><span class="brand-caption">育成計画を、見渡せる。</span></div>${navigationHTML()}<button class="btn settings-link" data-action="navigate" data-page="settings" ${ui.page.route==='settings'?'aria-current="page"':''}>設定</button></header>${previewBanner}${alertHtml}<div id="content" tabindex="-1"><div class="workspace" data-mobile-view="${ui.page.route==='compare'?'compare':'decks'}" ${ui.page.kind==='workspace'?'':'hidden'}><aside class="deck-workspace" aria-label="編成ワークスペース"><div class="workspace-heading"><h2 id="workspace-title" tabindex="-1">編成</h2><span class="tiny-note">変更は自動保存</span></div><div class="deck-grid">${deckHTML('main')}${deckHTML('inherit')}</div>${goalHTML(r)}</aside><section class="analysis-workspace" aria-label="スキル分析">${statsHTML(r)}${comparisonHTML(r)}</section></div><div id="page-region" class="standalone-page" ${ui.page.kind==='workspace'?'hidden':''}></div></div></main><input id="import-file" type="file" accept="application/json,.json" hidden><div id="modal-layer"></div>`;
+ document.getElementById('app').innerHTML=`<main class="app" id="app-shell"><a class="skip-link" href="#content">本文へ</a><header class="top"><div class="brand-block"><h1>ウマサルタント</h1><span class="brand-caption">育成計画を、見渡せる。</span></div>${navigationHTML()}<button class="btn settings-link" data-action="navigate" data-page="settings" ${ui.page.route==='settings'?'aria-current="page"':''}>設定</button></header><div class="history-bar">${historyTools()}</div>${previewBanner}${alertHtml}<div id="content" tabindex="-1"><div class="workspace" data-mobile-view="${ui.page.route==='compare'?'compare':'decks'}" ${ui.page.kind==='workspace'?'':'hidden'}><aside class="deck-workspace" aria-label="編成ワークスペース"><div class="workspace-heading"><h2 id="workspace-title" tabindex="-1">編成</h2><span class="tiny-note">変更は自動保存</span></div><div class="deck-grid">${deckHTML('main')}${deckHTML('inherit')}</div>${goalHTML(r)}</aside><section class="analysis-workspace" aria-label="スキル分析">${statsHTML(r)}${comparisonHTML(r)}</section></div><div id="page-region" class="standalone-page" ${ui.page.kind==='workspace'?'hidden':''}></div></div></main><input id="import-file" type="file" accept="application/json,.json" hidden><div id="modal-layer"></div>`;
  renderPage();renderModal(false,true);updateFilterCounts();document.getElementById('bootstrap-status')?.setAttribute?.('hidden','');
 }
 function refreshTable(){const r=results();document.getElementById('table-region').innerHTML=tableHTML(r);document.getElementById('skill-result-count').textContent=`${filteredRows(r).length} 件表示`;updateFilterCounts();}
@@ -309,7 +341,7 @@ function titleModal(title,subtitle,body,foot=''){
  const side=['pick','edit','card-detail','skill','assign','goals','source-health','replace-preview','slot-transfer'].includes(ui.modal?.kind);
  document.getElementById('app-shell')?.setAttribute?.('inert','');
  document.body?.classList?.add('dialog-open');
- document.getElementById('modal-layer').innerHTML=`<div class="overlay ${side?'side-overlay':''}" data-action="close-overlay"><section class="modal ${side?'side-panel':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-head"><div><h2>${esc(title)}</h2><div class="modal-sub">${esc(subtitle)}</div></div><button class="btn tiny" data-action="close">閉じる ×</button></div><div class="modal-body">${body}</div>${foot?`<div class="modal-foot">${foot}</div>`:''}<div class="modal-mobile-dismiss"><button type="button" class="btn" data-action="close-bottom" aria-label="閉じる（画面下部）">閉じる ×</button></div></section></div>`;
+ document.getElementById('modal-layer').innerHTML=`<div class="overlay ${side?'side-overlay':''}" data-action="close-overlay"><section class="modal ${side?'side-panel':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-head"><div><h2>${esc(title)}</h2><div class="modal-sub">${esc(subtitle)}</div></div><button class="btn tiny" data-action="close">閉じる ×</button></div>${['edit','goals','deck-manager'].includes(ui.modal?.kind)?'<div class="modal-history-bar">'+historyTools()+'</div>':''}<div class="modal-body">${body}</div>${foot?`<div class="modal-foot">${foot}</div>`:''}<div class="modal-mobile-dismiss"><button type="button" class="btn" data-action="close-bottom" aria-label="閉じる（画面下部）">閉じる ×</button></div></section></div>`;
  const prior=lastField?document.getElementById(lastField):null;
  const target=prior?.closest?.('.modal')?prior:
   surface()?.kind==='catalog'?document.getElementById('catalog-query'):
@@ -791,6 +823,7 @@ function confirmCardReplacement(slot,newCardId){
  return confirm('この枠のカードを変更すると、設定済みのイベント選択が消えます。変更しますか？');
 }
 function handleAction(el){const a=el.dataset.action,k=el.dataset.deck,i=Number(el.dataset.index);switch(a){
+ case 'undo':case 'redo':applyHistory(a);break;
  case 'navigate':navigate(el.dataset.page);break;
  case 'theme':theme=el.dataset.value==='light'?'light':'dark';applyTheme();try{localStorage.setItem(THEME_KEY,theme);}catch(e){alert('表示テーマを保存できませんでした。');}renderPage();break;
  case 'catalog-toggle':navigate('skills');break;
@@ -899,7 +932,7 @@ document.addEventListener('click',e=>{
  if(el.dataset.action==='close-overlay'&&!e.target.classList.contains('overlay'))return;
  const before=!!ui.modal;
   if(['filter-toggle','filter-chip','picker-filters-reset','owned-filters-reset','picker-view','picker-column-sort','picker-next','picker-prev'].includes(el.dataset.action))el.focus?.({preventScroll:true});
- if(!before)ui.modalOpener=el;
+ if(!before&&!['undo','redo'].includes(el.dataset.action))ui.modalOpener=el;
  handleAction(el);
  if(before&&!ui.modal)restoreModalFocus();
 });
@@ -917,6 +950,11 @@ document.addEventListener('change',e=>{const el=e.target;if(el.id==='catalog-lab
  const f=el.files?.[0];if(!f)return;el.value='';f.text().then(t=>{let obj;try{obj=JSON.parse(t)}catch(e){alert('JSONを読み取れませんでした。');return}let parsed;try{parsed=window.UmaSettings.parse(obj,data)}catch(e){alert('設定JSONの構造を読み取れませんでした。'+String(e.message||e));return}ui.importCandidate=parsed;try{ui.importPreview={report:window.UmaSettings.merge(state,parsed,data).report}}catch(e){ui.importPreview={error:e.message}}ui.modal={kind:'import-preview'};renderModal();}).catch(()=>alert('ファイルの読み込みに失敗しました。'));
  }});
 document.addEventListener('keydown',e=>{
+ const key=String(e.key||'').toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.isComposing&&e.keyCode!==229&&
+    (key==='z'||key==='y')&&!e.target?.closest?.('input,textarea,[contenteditable]:not([contenteditable="false"])')&&historyAvailable()){
+  e.preventDefault();applyHistory(key==='y'||e.shiftKey?'redo':'undo');return;
+ }
  if(!ui.modal)return;
  if(e.key==='Escape'){
   if(e.isComposing||e.keyCode===229)return;

@@ -427,3 +427,12 @@ tbody tr[data-skill]:hover, tbody tr.skill-group-child:hover { background: var(-
  }
  .modal-mobile-dismiss .btn { width: 100%; min-height: 44px; font-weight: 650; }
 }
+
+/* D-089: compact shared history controls, including editable dialogs. */
+.history-bar { display:flex; justify-content:flex-end; margin: -8px 0 12px; }
+.edit-history { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.edit-history .btn { white-space:nowrap; }
+.edit-history .btn:disabled { opacity:.45; cursor:default; }
+.edit-history [data-history-count] { font-variant-numeric:tabular-nums; color:var(--muted); }
+.modal-history-bar { flex:0 0 auto; display:flex; justify-content:flex-end; padding:0 24px 8px; }
+@media(max-width:680px){.history-bar{margin:-8px 0 8px}.modal-history-bar{padding:0 16px 6px}.edit-history .btn{min-height:36px}}

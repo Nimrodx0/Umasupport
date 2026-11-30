@@ -66,3 +66,18 @@ test('D-084 transfer preserves complete slot, copy does not alias event selectio
  assert.deepEqual(decks.main.slots[1],source);
  decks.main.slots[1].choices.e='changed';assert.equal(source.choices.e,'choice');
 });
+
+test('D-089 edit history is bounded, independent, ignores no-ops and view changes, and forks',()=>{
+ const {createEditHistory}=require('../src/workspace_ui.js');
+ let s={decks:{main:[{slots:[{cardId:'a',stage:4,choices:{e:'go'},outcomes:{e:'yes'}}]}]},ownedCards:{},activeDecks:{main:'m'},currentGoalSet:'g',view:'integrated',density:'compact'};
+ const h=createEditHistory(s,2),original=JSON.stringify(s.decks);
+ s.decks.main[0].slots[0].cardId='b';assert.equal(h.record(s),true);
+ s.decks.main[0].slots[0].choices={};s.decks.main[0].slots[0].outcomes={};h.record(s);
+ s.view='matrix';assert.equal(h.record(s),false);assert.deepEqual(h.counts(),{undo:2,redo:0});
+ s=h.step('undo',s);assert.equal(s.decks.main[0].slots[0].choices.e,'go');assert.equal(s.view,'matrix');
+ s=h.step('undo',s);assert.equal(JSON.stringify(s.decks),original);assert.equal(s.view,'matrix');
+ assert.equal(h.step('undo',s),null);s=h.step('redo',s);assert.equal(s.decks.main[0].slots[0].cardId,'b');
+ s.density='comfortable';h.record(s);assert.equal(h.counts().redo,1);
+ s.ownedCards.a={status:'owned',stage:2};h.record(s);assert.equal(h.counts().redo,0);
+ s.ownedCards.a.stage=3;h.record(s);s.ownedCards.a.stage=4;h.record(s);assert.equal(h.counts().undo,2);
+});
