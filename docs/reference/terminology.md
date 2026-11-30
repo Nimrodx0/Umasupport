@@ -12,6 +12,7 @@
 | 脚質間の条件成立機会差・シナリオ平均差の下限・仮の判定閾値 | [P2.30の方法と限界](../evidence/skills/skill-p2-30-context-margin-sensitivity-20261111.md#方法と限界) | P2のモデル研究。製品の適性判定基準としては未採用 |
 | 適用範囲条件、脚質依存条件、文脈による相互作用 | [有効要件の適用範囲と文脈相互作用](requirements.md)・[P2.17の方法と観測](../evidence/skills/skill-p2-17-distance-context-style-gap-20261112.md) | P2のスキル条件。適用範囲と相互作用は排他的な区分ではない |
 | スキル発動条件、AND／OR、`Invoke`、`preConditions` | [スキル条件の研究設計](../explanation/skill-activation-tendencies-design.md) | スキル条件の構造・解釈 |
+| デッキ内新規、両デッキ通算新規、うち他デッキ既出 | [D-081の現行要件](requirements.md) | 編成候補の同一ID集合による差分と内訳 |
 | サポートカードの獲得候補、通常ヒント、イベント | [現行要件](requirements.md)・[イベントスキーマ](event-schema.md) | 製品の機能・データ構造 |
 | 出典、収録、公開承認 | [データソース契約](data-sources.md)・[公開ゲート](../how-to/checker-public-catalog.md) | データの取得・公開 |
 | 適用範囲内／外／未確認、一致候補、適性未判定 | [D-061の現行要件](requirements.md) | 明示的な適用範囲を第一階層とする。明示脚質限定は比較判定と区別 |

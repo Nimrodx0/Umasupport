@@ -143,6 +143,13 @@ function acquisitionCounts(card,model,existing=new Set(),matchingIds=null){
  const all=potentialSkillIds(card,model,4);
  return {total:all.size,newCount:[...all].filter(id=>!existing.has(id)&&(matchingIds===null||matchingIds.has(id))).length};
 }
+// Partition target-deck new candidates by presence in the opposite active deck.
+function deckAcquisitionCounts(card,model,existing=new Set(),otherDeck=new Set(),matchingIds=null){
+ const all=potentialSkillIds(card,model,4);
+ const localNew=[...all].filter(id=>!existing.has(id)&&(matchingIds===null||matchingIds.has(id)));
+ const otherDeckOverlapCount=localNew.filter(id=>otherDeck.has(id)).length;
+ return {total:all.size,newCount:localNew.length,bothNewCount:localNew.length-otherDeckOverlapCount,otherDeckOverlapCount};
+}
 function goalCandidateIds(card,model,goals=[],deckKey='main'){
  if(!card||!['main','inherit'].includes(deckKey)||!Array.isArray(goals))return [];
  const eligible=[...new Set(goals.filter(g=>g&&
@@ -165,7 +172,7 @@ function sortByGoalCandidates(cards,model,goals=[],deckKey='main'){
  return cards.slice().sort((a,b)=>(score.get(b.id)||0)-(score.get(a.id)||0));
 }
 const api={normalHintIds,approvedEventSkillIds,routeOf,matches,filterCards,sortCards,
- eventCatalogState,goalCandidateIds,sortByGoalCandidates,potentialSkillIds,deckPotentialIds,acquisitionCounts};
+ eventCatalogState,goalCandidateIds,sortByGoalCandidates,potentialSkillIds,deckPotentialIds,acquisitionCounts,deckAcquisitionCounts};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 g.UmaCardSearch=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

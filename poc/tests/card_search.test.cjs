@@ -158,3 +158,31 @@ test('new candidate counts intersect the matching IDs before excluding other dec
  assert.deepEqual(s.acquisitionCounts(card,m,existing,new Set(['skill:展開','skill:夢'])),{total:2,newCount:1});
  assert.deepEqual(s.acquisitionCounts(card,m,existing,new Set()),{total:2,newCount:0});
 });
+
+test('local-new and cross-deck-new partition direct candidate IDs; only the replaced slot is excluded',()=>{
+ const m=fixture(),s=require('../src/card_search.js');m.cardById=Object.fromEntries(m.cards.map(c=>[c.id,c]));
+ const own={slots:[{cardId:'3',stage:4},{cardId:'1',stage:0}]};
+ const other={slots:[{cardId:'3',stage:4},{cardId:'3',stage:4},{cardId:'2',stage:4}]};
+ const card=m.cards[2],existing=s.deckPotentialIds(own,0,m),opposite=s.deckPotentialIds(other,-1,m);
+ const before=JSON.stringify({own,other,m});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite),{total:2,newCount:1,bothNewCount:0,otherDeckOverlapCount:1});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,new Set()),{total:2,newCount:1,bothNewCount:1,otherDeckOverlapCount:0});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite,new Set(['skill:金'])),{total:2,newCount:0,bothNewCount:0,otherDeckOverlapCount:0});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,existing,opposite,new Set(['skill:展開'])),{total:2,newCount:1,bothNewCount:0,otherDeckOverlapCount:1});
+ assert.deepEqual(s.deckAcquisitionCounts(m.cards[1],m,existing,opposite),{total:1,newCount:1,bothNewCount:0,otherDeckOverlapCount:1});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金'])),{total:2,newCount:2,bothNewCount:1,otherDeckOverlapCount:1});
+ assert.deepEqual(s.deckAcquisitionCounts(card,m,new Set(),new Set(['skill:金']),new Set(['skill:展開'])),{total:2,newCount:1,bothNewCount:1,otherDeckOverlapCount:0});
+ assert.deepEqual(s.deckAcquisitionCounts(m.cards[3],m,existing,opposite),{total:0,newCount:0,bothNewCount:0,otherDeckOverlapCount:0});
+ assert.deepEqual([...s.deckPotentialIds(own,1,m)].sort(),['skill:展開','skill:金'].sort());
+ assert.equal(JSON.stringify({own,other,m}),before);
+});
+test('opposite deck current stage and exact IDs matter, not names or hierarchy',()=>{
+ const m=fixture(),s=require('../src/card_search.js');m.cardById=Object.fromEntries(m.cards.map(c=>[c.id,c]));
+ const candidate={...m.cards[1],hints:['hint:右回り○','skill:夢','skill:金']};
+ const other={slots:[{cardId:'1',stage:0}]};
+ assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:1,otherDeckOverlapCount:2});
+ other.slots[0].stage=4;
+ assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:2,otherDeckOverlapCount:1});
+ m.meta.reviewedEventRecords=0;
+ assert.deepEqual(s.deckAcquisitionCounts(candidate,m,new Set(),s.deckPotentialIds(other,-1,m)),{total:3,newCount:3,bothNewCount:3,otherDeckOverlapCount:0});
+});

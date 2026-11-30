@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-081",
+      "date": "2026-11-30",
+      "heading": "2026-11-30：編成候補のデッキ内新規と両デッキ通算新規を区別する",
+      "status": "current",
+      "relation": [],
+      "note": "デッキ内新規と両デッキ通算新規、うち他方既出を表示。個別ソート追加。現在選択中の2デッキ、対象枠のみ除外。従来のD-065一致条件・保存不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-081",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-081",
+      "reviewedAt": "2026-11-30"
+    },
+    {
       "id": "D-080",
       "date": "2026-11-30",
       "heading": "2026-11-30：旧公開保留イベントはGameToraの直接取得事実を採用する",
@@ -212,13 +224,15 @@
       "id": "D-065",
       "date": "2026-11-27",
       "heading": "2026-11-27：新規獲得候補数を一致候補内で集計",
-      "status": "current",
-      "relation": [],
-      "note": "脚質指定時、新規獲得候補数はD-063の一致候補IDと4凸全分岐候補IDの共通部分から対象枠以外の既存候補IDを除いた数。一致候補ありのみのチェックに依存せず、条件変更・ラベル読込で再集計と再ソート。脚質未指定時は従来の全候補新規数。カード単体総数・既存重複基準・研究判定・保存不変。",
+      "status": "qualified",
+      "relation": [
+        "D-081"
+      ],
+      "note": "脚質指定時、新規獲得候補数はD-063の一致候補IDと4凸全分岐候補IDの共通部分から対象枠以外の既存候補IDを除いた数。一致候補ありのみのチェックに依存せず、条件変更・ラベル読込で再集計と再ソート。脚質未指定時は従来の全候補新規数。カード単体総数・既存重複基準・研究判定・保存不変。 D-081で両デッキ通算新規を追加。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-065",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-065",
-      "reviewedAt": "2026-11-27"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-081",
+      "reviewedAt": "2026-11-30"
     },
     {
       "id": "D-064",
@@ -226,13 +240,14 @@
       "heading": "2026-11-26：サポカの既定ID降順・獲得候補数順・スキル一覧モーダル",
       "status": "qualified",
       "relation": [
-        "D-065"
+        "D-065",
+        "D-081"
       ],
-      "note": "カード一覧・編成候補・所持管理・逆引きは既定ID降順。編成候補は対象枠以外の同デッキの現在凸・全分岐の直接候補を除いた新規ID数とカード単体4凸・全分岐の総数で別ソート。金白等価・同一ID重複排除・負スキル除外。全スキル一覧はモーダル、詳細から戻って検索条件とページを維持。研究ラベル・保存形式不変。 新規数の適性非依存はD-065で変更。",
+      "note": "カード一覧・編成候補・所持管理・逆引きは既定ID降順。編成候補は対象枠以外の同デッキの現在凸・全分岐の直接候補を除いた新規ID数とカード単体4凸・全分岐の総数で別ソート。金白等価・同一ID重複排除・負スキル除外。全スキル一覧はモーダル、詳細から戻って検索条件とページを維持。研究ラベル・保存形式不変。 新規数の適性非依存はD-065で変更。 D-081で両デッキ通算新規を追加。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-064",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-065",
-      "reviewedAt": "2026-11-27"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-081",
+      "reviewedAt": "2026-11-30"
     },
     {
       "id": "D-063",

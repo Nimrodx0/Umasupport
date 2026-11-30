@@ -304,6 +304,15 @@ async function main(){
     'Page-wide overflow at mobile width: '+JSON.stringify(geometry));
   await (await control(page,'button[data-action="pick"][data-deck="inherit"][data-index="0"]')).click();
   await (await control(page,'#picker-search')).fill(actual.candidate.name);
+  const crossCount=page.locator('.picker-card[data-id="'+cardId+'"] .picker-acquisition-count');
+  const cardTotal=await page.evaluate(id=>window.UmaCardSearch.potentialSkillIds(window.UmaDemoData.cardById[id],window.UmaDemoData,4).size,cardId);
+  assert.ok(cardTotal>0);
+  assert.equal(Number(await crossCount.getAttribute('data-new-skills')),cardTotal,'empty target deck: all candidates are locally new');
+  assert.equal(await crossCount.getAttribute('data-both-new-skills'),'0','same 4-limit card is already in the opposite active deck');
+  assert.equal(Number(await crossCount.getAttribute('data-other-deck-overlap')),cardTotal);
+  await (await control(page,'#picker-sort')).selectOption('both-new-skills-desc');
+  assert.equal(await crossCount.getAttribute('data-both-new-skills'),'0');
+  console.log('D081_PAGES_PICKER='+JSON.stringify({target:'inherit',deckNew:cardTotal,bothNew:0,otherDeckOverlap:cardTotal,viewport:390}));
   await (await control(page,'button[data-action="set-card"][data-id="'+cardId+'"]')).click();
   assert.ok(await page.locator('section[aria-label="継承育成デッキ"] .slot:not(.empty)').count()>=1);
   await (await control(page,'button[data-action="goals"]')).click();
