@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "description": "Editorial status classification for historic owner decisions. Only primary records are authoritative; not a substitute for requirements or formal approval.",
   "source": "docs/decisions/log.md",
   "allowedStatuses": [
@@ -10,6 +10,18 @@
     "review-required"
   ],
   "entries": [
+    {
+      "id": "D-087",
+      "date": "2026-12-01",
+      "heading": "2026-12-01：編成候補の検索欄への自動フォーカスを廃止する",
+      "status": "current",
+      "relation": [],
+      "note": "候補パネルの初期フォーカスを閉じる操作へ変更。頻用フィルターとチップ解除後は操作対象へ復帰。検索・保存・集計不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-087",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-087",
+      "reviewedAt": "2026-12-01"
+    },
     {
       "id": "D-086",
       "date": "2026-11-30",

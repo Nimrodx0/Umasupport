@@ -32,6 +32,8 @@
 
 ### 公開アプリ
 
+D-087（2026-12-01）：候補検索欄の自動フォーカスを廃止し、頻用条件の操作／チップ解除後に同じ操作対象へ復帰。候補版 `20261201-ui-focus-1`。回帰試験を追加、CI・公開受入は未確認。
+
 2026-11-30：ホーム画面登録用の固定URL対応（`20261130-stable-url-1`）。通常入口の版指定を除き、旧 `v` のみを履歴置換で除去する。CSS/JSの版指定とデータ・設定保存は維持。固定入口・旧URL互換・資産版整合の回帰を追加。CI・Pages配信・物理端末の受入は未確認。
 
 D-084：UIレビューの指定6項目（入替差分、適用条件チップ、複数選択、検索状態分離、テーブル型一覧、編成枠の直接操作）の実装変更と回帰試験を追加。候補は `20261130-ui-r6`。[#614](https://github.com/Nimrodx0/Umasupport/pull/614) をmain `d0065ca4` に統合。PRの6CI、[Core回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46384670725)、[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316285)、[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46386316814) 成功。公開D060はr6の29資産一致後、旧一時検索条件の期待値で停止したためD-084セッション独立保持へ試験を更新。公開適性再受入は未確認。

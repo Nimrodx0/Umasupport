@@ -40,7 +40,9 @@ async function main(){
    const boot=async(dir,version,events,settingsError=false,historical=false)=>{
     served=dir;historicSources=historical;
     await page.goto(url,{waitUntil:'domcontentloaded'});
-    await page.waitForURL('**/poc/live.html?v='+version);
+    // The historical release still redirects to a versioned URL; the current
+    // release uses a stable launch URL while its executable assets retain version tags.
+    await page.waitForURL(dir===old?'**/poc/live.html?v='+version:'**/poc/live.html');
     await page.locator('#app-release').waitFor();
     a.equal(await page.locator('#app-release').getAttribute('data-release'),version);
     if(settingsError){
