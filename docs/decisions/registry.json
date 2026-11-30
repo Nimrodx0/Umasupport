@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-30",
   "description": "Editorial status classification for historic owner decisions. Only primary records are authoritative; not a substitute for requirements or formal approval.",
   "source": "docs/decisions/log.md",
   "allowedStatuses": [
@@ -10,6 +10,18 @@
     "review-required"
   ],
   "entries": [
+    {
+      "id": "D-080",
+      "date": "2026-11-30",
+      "heading": "2026-11-30：旧公開保留イベントはGameToraの直接取得事実を採用する",
+      "status": "current",
+      "relation": [],
+      "note": "旧保留25件の限定補完。20件の正式公開承認、残りはGameWith照合不要でGameTora直接取得事実を採用。未掲載・未知条件は保留、既存DB非破壊・承認ゲート維持。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-080",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-080",
+      "reviewedAt": "2026-11-30"
+    },
     {
       "id": "D-079",
       "date": "2026-11-28",

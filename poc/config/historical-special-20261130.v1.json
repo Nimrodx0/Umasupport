@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "ownerApproved": true,
+  "expectedHead": "d37c03d8b111de1f08344dc4482272b6fd345f25",
+  "observation": {
+    "sourceUrl": "https://gametora.com/ja/umamusume/supports/30080-sasami-anshinzawa",
+    "buildId": "YPLOSdvvNw27c516AQvYw",
+    "bodySha256": "99208cd58685db9ff1f68269b405df379033079e260ca0e7b581b22efd6c55f8",
+    "htmlJsonSame": true,
+    "sourceEventType": "ny",
+    "category": "special",
+    "meaninglessChoices": true,
+    "historyCount": 0,
+    "sourceEventId": 1410,
+    "sourceTitleDigest": "03ffa7043c1f739aaf6cb9ef297d49131cc1d4ab1a2c2465b73a20f878aeb072",
+    "sourcePin": {
+      "commit": "0e87f7fce5e769056dded789cdb08d921380624b",
+      "cardBlob": "a6fec178de309785ce049966122d11dc29506b8a",
+      "skillBlob": "0bc7075be624880f6a6f3e65967db0b00d37c4a8"
+    },
+    "event": {
+      "id": "gt-json:30080:1410",
+      "name": "刺々美との絆・酔えばあんし～ん？",
+      "type": "auto",
+      "availabilityKind": "special-trigger",
+      "rewards": [
+        {
+          "skillId": "skill:201591",
+          "kind": "hint",
+          "level": 3,
+          "verifiedSkillName": "ウマ好み"
+        }
+      ]
+    },
+    "eventSha256": "ff597703dc73964f5fef79e5984c9dd7cbf64f212173eae3a779a592d7ea1fe6",
+    "priorCardSha256": "2bd8b55996490b4b8b22171aaf3f2b04b41987e7c028602d29eb932a0aa9094b",
+    "existingEventCount": 10,
+    "omittedNonSkillEffects": 3,
+    "publicationApproved": false
+  },
+  "observationRun": 46337036053
+}
