@@ -152,7 +152,14 @@ async function main(){
    for(const [n,v] of training)a.equal(await (await pickerAxis(n)).inputValue(),v);
    const trainingSaved=await snapshot();await (await pickerAxis('running_style')).selectOption('1');await closeModal();a.equal(await snapshot(),trainingSaved);
    await (await control(page,'[data-action="pick"][data-deck="main"][data-index="1"]')).click();
-   for(const [n,v] of training)a.equal(await (await pickerAxis(n)).inputValue(),v);
+   for(const [n,v] of training)a.equal(await (await pickerAxis(n)).inputValue(),n==='running_style'?'1':v,'D-084 retains temporary filters in the same deck picker session');
+   await closeModal();
+   await (await control(page,'[data-action="pick"][data-deck="inherit"][data-index="1"]')).click();
+   a.equal(await (await pickerAxis('running_style')).inputValue(),'4','D-084 temporary filters do not leak between decks');
+   await closeModal();
+   await (await control(page,'[data-action="pick"][data-deck="main"][data-index="1"]')).click();
+   a.equal(await (await pickerAxis('running_style')).inputValue(),'1');
+   await (await pickerAxis('running_style')).selectOption('2');
    await closeModal();
    const beforeRanking=await snapshot();
    await (await control(page,'[data-action="pick"][data-deck="main"][data-index="1"]')).click();
