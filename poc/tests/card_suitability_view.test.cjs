@@ -88,3 +88,16 @@ test('scope-pending skills do not count as matches, even with positive evidence 
  a.equal(y.counts.scopePending,0);a.equal(y.matching,3);a.deepEqual(y.matchingByTier,{gold:1,white:2,other:0});
  const rows=view.candidateList(c,{stage:0},data,labels,{running_style:2});a(rows.every(r=>r.scopePending&&!r.matching));
 });
+
+test('detail route sections retain both sources of a shared skill and source-specific current paths',()=>{
+ const {c,data,labels}=fixture();
+ c.events[0].choices[0].rewards.push({skillId:'h'});
+ const rows=view.candidateList(c,{stage:0,choices:{ev:'b'}},data,labels,{});
+ const [hint,event]=view.candidateSections(rows);
+ a.deepEqual(hint.rows.map(r=>r.skill.id),['h']);
+ a.deepEqual(event.rows.map(r=>r.skill.id),['h','e','other']);
+ a.equal(hint.rows[0].shared,true);a.equal(event.rows[0].shared,true);
+ a.equal(hint.rows[0].sourceCurrent.length,1);a.equal(event.rows[0].sourceCurrent.length,0);
+ a.equal(event.rows.find(r=>r.skill.id==='other').sourceCurrent.length,1);
+ a.equal(rows.length,3);
+});

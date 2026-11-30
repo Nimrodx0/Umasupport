@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-084",
+      "date": "2026-11-30",
+      "heading": "2026-11-30：サポカ詳細のスキルを経路別のコンパクトな3列にする",
+      "status": "current",
+      "relation": [],
+      "note": "通常ヒント／イベント別の共通3列1行。両経路は各区分に表示、総数重複除外。育成条件・数内訳を折りたたみ。詳細リンク・適性・集計・保存不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-084",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-084",
+      "reviewedAt": "2026-11-30"
+    },
+    {
       "id": "D-083",
       "date": "2026-11-30",
       "heading": "2026-11-30：比較表を直接提供サポカの編成枠順で並べ替える",
@@ -293,13 +305,15 @@
       "id": "D-062",
       "date": "2026-11-26",
       "heading": "2026-11-26：明示脚質限定の適性採用と独立サポカ一覧",
-      "status": "current",
-      "relation": [],
-      "note": "単一脚質の明示限定を脚質適性ありに分類し、比較根拠と区別して一致候補へ含める。全スキル一覧の適性未判定から除外。独立サポカ一覧から閲覧専用詳細・凸別の獲得候補リストを開く。金白等価・既存研究ラベル・設定保存は不変。",
+      "status": "qualified",
+      "relation": [
+        "D-084"
+      ],
+      "note": "単一脚質の明示限定を脚質適性ありに分類し、比較根拠と区別して一致候補へ含める。全スキル一覧の適性未判定から除外。独立サポカ一覧から閲覧専用詳細・凸別の獲得候補リストを開く。金白等価・既存研究ラベル・設定保存は不変。 D-084で詳細の経路別3列へ変更。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-062",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-062",
-      "reviewedAt": "2026-11-26"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-084",
+      "reviewedAt": "2026-11-30"
     },
     {
       "id": "D-061",

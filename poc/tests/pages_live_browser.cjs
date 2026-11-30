@@ -304,6 +304,14 @@ async function main(){
   await (await control(page,'button[data-action="set-card"][data-id="'+actual.eventPick.id+'"]')).click();
   await (await control(page,'button[data-action="edit-card"][data-deck="main"][data-index="1"]')).click();
   assert.ok((await page.locator('.modal-body').innerText()).includes(actual.eventPick.eventName));
+  const detail=await page.evaluate(id=>{const d=UmaDemoData,c=d.cardById[id];return {hint:[...new Set(c.sourceStatus?.startsWith('verified_hints')?(c.hintsByStage?.['4']??c.hints??[]):[])].filter(id=>d.skillById[id]).sort(),event:[...UmaCardSearch.approvedEventSkillIds(c,d)].filter(id=>d.skillById[id]).sort()};},actual.eventPick.id);
+  for(const [source,ids] of Object.entries(detail)){
+   const rows=page.locator('[data-card-skill-section="'+source+'"] [data-card-skill-id]');
+   assert.deepEqual(await rows.evaluateAll(rs=>rs.map(r=>r.dataset.cardSkillId).sort()),ids);
+   assert.ok(await rows.evaluateAll(rs=>rs.every(r=>r.cells.length===3&&[...r.cells].every(c=>getComputedStyle(c).whiteSpace==='nowrap'))));
+  }
+  assert.equal(await page.locator('[data-disclosure="card-fit"]').evaluate(e=>e.open),false);
+  console.log('D084_PAGES_CARD_DETAIL='+JSON.stringify({hint:detail.hint.length,event:detail.event.length,columns:3}));
   const eventChoice=page.locator('input[data-event-choice][data-event="'+actual.eventPick.eventId+
     '"][value="'+actual.eventPick.choiceId+'"]');
   await eventChoice.check();

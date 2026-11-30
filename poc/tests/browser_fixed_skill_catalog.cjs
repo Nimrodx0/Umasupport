@@ -52,7 +52,9 @@ async function main(){
    await card.click();await page.locator('#card-skill-list').waitFor();
    const verifyList=async stage=>{
     const expected=await page.evaluate(({cardId,stage})=>{const c=UmaDemoData.cardById[cardId];return [...new Set([...(c.sourceStatus?.startsWith('verified_hints')?(c.hintsByStage?.[String(stage)]??c.hints??[]):[]),...UmaCardSearch.approvedEventSkillIds(c,UmaDemoData)])].filter(id=>UmaDemoData.skillById[id]).sort();},{cardId,stage});
-    const actual=await page.locator('[data-card-skill-id]').evaluateAll(rs=>rs.map(r=>r.dataset.cardSkillId).sort());assert.deepEqual(actual,expected);
+    const actual=await page.locator('[data-card-skill-id]').evaluateAll(rs=>[...new Set(rs.map(r=>r.dataset.cardSkillId))].sort());assert.deepEqual(actual,expected);
+     const groups=await page.evaluate(({cardId,stage})=>{const c=UmaDemoData.cardById[cardId];return {hint:[...new Set(c.sourceStatus?.startsWith('verified_hints')?(c.hintsByStage?.[String(stage)]??c.hints??[]):[])].filter(id=>UmaDemoData.skillById[id]).sort(),event:[...UmaCardSearch.approvedEventSkillIds(c,UmaDemoData)].filter(id=>UmaDemoData.skillById[id]).sort()};},{cardId,stage});
+     for(const [source,ids] of Object.entries(groups))assert.deepEqual(await page.locator('[data-card-skill-section="'+source+'"] [data-card-skill-id]').evaluateAll(rs=>rs.map(r=>r.dataset.cardSkillId).sort()),ids);
    };
    await verifyList(4);await (await control(page,'#library-stage')).selectOption('0');await verifyList(0);assert.equal(await page.locator('[data-event-choice],[data-event-outcome]').count(),0);
    const link=page.locator('#card-skill-list [data-action="skill"]').first();if(await link.count()){await link.click();await page.getByRole('button',{name:'カード詳細へ戻る'}).click();assert.equal(await page.locator('#library-stage').inputValue(),'0');}

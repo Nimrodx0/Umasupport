@@ -454,10 +454,6 @@ function hintPerformanceHTML(card,slot){
  const hintLevel=1+p.levelBase+p.levelUnique;
  return `<div class="info-item"><strong>ヒント関連性能（${slot.stage}凸）</strong><div class="sub">通常ヒント取得Lv：基礎 Lv.${hintLevel}（ヒントLvアップ：基本 +${p.levelBase} / 固有 +${p.levelUnique}）</div><div class="sub">ヒント発生率アップ：基本 ${p.frequencyBase}% / 固有 ${p.frequencyUnique}%</div></div>`;
 }
-function fitSkillNames(v,ctx){
- const part=(key,label)=>{const rows=v.potential.rows.filter(r=>r.category===key);return rows.length?'<div class="fit-name-group"><strong>'+esc(label)+'（'+rows.length+'件）</strong><ul>'+rows.map(r=>'<li>'+esc(data.skillById[r.appSkillId]?.name||r.appSkillId)+(v.current.rows.some(q=>q.appSkillId===r.appSkillId)?'':' <span class="muted">（全分岐のみ）</span>')+'</li>').join('')+'</ul></div>':'';};
- return '<div class="fit-name-tree"><strong>適用範囲内（'+fitInside(v.potential.counts)+'件）</strong><div class="fit-name-children">'+(v.potential.matching?'<strong>一致候補（'+v.potential.matching+'件）</strong><div class="fit-name-children">'+((v.potential.counts.explicitOnly+v.potential.counts.targeted)?'<strong>脚質適性あり</strong><div class="fit-name-children">'+part('explicitOnly',styleName(ctx)+'限定（明示条件）')+part('targeted',styleName(ctx)+'向け（比較判定）')+'</div>':'')+part('general','汎用')+'</div>':'')+part('otherTargeted','他脚質向け')+part('undetermined','適性未判定')+'</div>'+part('scopePending','適用条件未指定')+part('outside','適用範囲外')+part('scopeUnknown','適用範囲未確認')+'</div>';
-}
 function fitDetailRows(v,ctx,library=false){
  const cell=(key,label,level,cur,pot,group=false)=>'<tr '+(group?'data-fit-group':'data-fit-category')+'="'+key+'" class="fit-depth-'+level+(group?' fit-group-row':'')+'"><td>'+esc(label)+'</td>'+(library?'':'<td>'+cur+'</td>')+'<td>'+pot+'</td></tr>';
  const row=(k,label,level)=>cell(k,label,level,v.current.counts[k],v.potential.counts[k]);
@@ -467,20 +463,41 @@ function fitDetailRows(v,ctx,library=false){
 function fitDetailHtml(c,slot,library=false){
  const ctx=ui.pickerFitContext;
  const controls=pickerFitControls(true);
- if(!ctx.running_style)return `<div class="info-item"><strong>獲得候補の適用範囲・脚質適性</strong>${controls}</div>`;
- const v=window.UmaCardSuitabilityView.browseCard(c,slot,data,catalogLabels,ctx);
- return `<div class="info-item" id="card-fit-detail"><strong>獲得候補の適用範囲・脚質適性</strong>${controls}<div class="table-scroll"><table class="card-fit-table"><thead><tr><th>適用範囲・脚質適性</th>${library?'':'<th>現在の候補</th>'}<th>全分岐候補</th></tr></thead><tbody>${fitDetailRows(v,ctx,library)}</tbody></table></div><div class="tiny-note" data-fit-tiers>一致候補の内訳：${library?'':`現在 金 ${v.current.matchingByTier.gold}・白 ${v.current.matchingByTier.white}・その他 ${v.current.matchingByTier.other} ／ `}全分岐 金 ${v.potential.matchingByTier.gold}・白 ${v.potential.matchingByTier.white}・その他 ${v.potential.matchingByTier.other}</div>${library?'':`<details><summary>スキル名の内訳</summary>${fitSkillNames(v,ctx)}</details>`}</div>`;
+ const v=ctx.running_style?window.UmaCardSuitabilityView.browseCard(c,slot,data,catalogLabels,ctx):null;
+ const summary=v?'<div class="table-scroll"><table class="card-fit-table"><thead><tr><th>適用範囲・脚質適性</th>'+(library?'':'<th>現在の候補</th>')+'<th>全分岐候補</th></tr></thead><tbody>'+fitDetailRows(v,ctx,library)+'</tbody></table></div><div class="tiny-note" data-fit-tiers>一致候補の内訳：'+(library?'':'現在 金 '+v.current.matchingByTier.gold+'・白 '+v.current.matchingByTier.white+'・その他 '+v.current.matchingByTier.other+' ／ ')+'全分岐 金 '+v.potential.matchingByTier.gold+'・白 '+v.potential.matchingByTier.white+'・その他 '+v.potential.matchingByTier.other+'</div>':'';
+ const label='育成条件・集計内訳'+(v?'（'+esc(styleName(ctx))+'：一致 '+v.potential.matching+'件）':'');
+ return '<div id="card-fit-detail" class="card-fit-disclosure">'+disclosureHTML('card-fit',controls+summary,0,label)+'</div>';
+}
+function compactCardScope(r,ctx){
+ const full=r.scopeSummary,description=full.replace('脚質・距離・馬場の明示制限なし','制限なし').replace('（組合せ条件あり）','（組合せ）').replace('適用範囲未確認','未確認');
+ const status=r.applicability==='outside'?'範囲外':r.scopePending?'条件未指定':'';
+ return '<span class="card-compact-scope" title="'+esc(full+(status?' / '+status:''))+'">'+esc(description)+(status?' <span class="card-compact-status">'+esc(status)+'</span>':'')+'</span>';
+}
+function compactCardAptitude(r){
+ const e=r.evidence;
+ if(r.category==='outside'||r.category==='scopeUnknown')return '<span class="fit-muted" data-aptitude="not-applicable" title="'+(r.category==='outside'?'適用範囲外':'適用範囲未確認')+'">—</span>';
+ if(r.category==='explicitOnly'){
+  const label=catalog.AXES.running_style[r.permittedStyles[0]-1]+'適性あり';
+  return '<span class="fit-positive" data-aptitude="explicitOnly" title="明示条件で当該脚質限定">'+esc(label)+'</span>';
+ }
+ return '<span class="'+(r.matching?'fit-positive':'')+'" data-aptitude="'+(r.category==='otherTargeted'?'otherTargeted':e.state)+'" title="'+esc([r.category==='otherTargeted'?'選択脚質向けではない':'',e.note].filter(Boolean).join(' / '))+'">'+esc(e.text)+'</span>';
 }
 function candidateListHtml(c,slot,library=false){
- const ctx=ui.pickerFitContext,rows=window.UmaCardSuitabilityView.candidateList(c,slot,data,catalogLabels,ctx);
+ const ctx=ui.pickerFitContext,view=window.UmaCardSuitabilityView,rows=view.candidateList(c,slot,data,catalogLabels,ctx);
  const tierRank={gold:0,white:1,negative:2,unknown:3};
  const sort=(a,b)=>(tierRank[a.skill.tier]??3)-(tierRank[b.skill.tier]??3)||a.skill.name.localeCompare(b.skill.name,'ja')||a.skill.id.localeCompare(b.skill.id);
- const tier=s=>s.tier==='gold'?'<span class="tag gold">金</span>':s.tier==='white'?'<span class="tag">白</span>':'<span class="tag">その他</span>';
- const row=r=>'<li class="card-skill-row" data-card-skill-id="'+esc(r.skill.id)+'" data-card-skill-category="'+(r.scopePending?'scopePending':r.category)+'"><div class="card-skill-top"><button class="catalog-skill-link" data-action="skill" data-id="'+esc(r.skill.id)+'">'+esc(r.skill.name)+'</button>'+tier(r.skill)+'</div><div class="card-skill-route">'+(r.hint?'<span>通常ヒント</span>':'')+(r.event?'<span>イベント</span>':'')+(!library?(r.current.length?'<span class="card-skill-current">現在の候補'+(r.current.every(q=>q.conditional)?'（条件付き）':'')+'</span>':'<span class="muted">全分岐のみ</span>'):'')+'</div><div class="card-skill-condition">'+catalogScopeMarkup(r,ctx)+'<div>'+catalogAptitudeMarkup(r,ctx)+'</div></div></li>';
- const groups=[['gold','金スキル'],['white','白スキル'],['other','その他']];
- const contents=groups.map(([key,label])=>{const xs=rows.filter(r=>key==='other'?!['gold','white'].includes(r.skill.tier):r.skill.tier===key).sort(sort);return xs.length?'<section class="card-skill-group"><h4>'+label+' <span>'+xs.length+'件</span></h4><ul>'+xs.map(row).join('')+'</ul></section>':'';}).join('');
- const event=window.UmaCardSearch.eventCatalogState(c,data);
- return '<section class="info-item card-skill-section" id="card-skill-list"><h3>獲得候補スキル <span class="muted">'+rows.length+'件</span></h3><p class="tiny-note">'+slot.stage+'凸の通常ヒントと収録済みイベント全分岐。'+(library?'':'現在の候補を区別して表示。')+'同じスキルIDは1行。スキル名を押すと詳細を開きます。発動・同時獲得の保証ではありません。</p>'+(!c.sourceStatus?.startsWith('verified_hints')?'<p class="tiny-note">通常ヒント未収録</p>':'')+(event.status!=='recorded'?'<p class="tiny-note">イベント'+(event.status==='unverified'?'情報未検証':'未収録')+'</p>':'')+(contents||'<p class="help">収録済み候補なし</p>')+'</section>';
+ const row=(r,source)=>{
+  const gold=r.skill.tier==='gold',state=library||source==='hint'?'':r.sourceCurrent.length?(r.sourceCurrent.every(q=>q.conditional)?'条件付き':'現在'):'別分岐';
+  const marker=state?'<small class="card-compact-route '+(state==='現在'?'fit-positive':'')+'">'+state+'</small>':'';
+  return '<tr data-card-skill-id="'+esc(r.skill.id)+'" data-card-skill-source="'+source+'" data-card-skill-category="'+(r.scopePending?'scopePending':r.category)+'"><td><button class="catalog-skill-link '+(gold?'card-compact-gold':'')+'" data-action="skill" data-id="'+esc(r.skill.id)+'">'+esc(r.skill.name)+'</button>'+(gold?' <span class="card-compact-gold" aria-label="金スキル">金</span>':'')+marker+'</td><td>'+compactCardScope(r,ctx)+'</td><td>'+compactCardAptitude(r)+'</td></tr>';
+ };
+ const event=window.UmaCardSearch.eventCatalogState(c,data),verified=c.sourceStatus?.startsWith('verified_hints');
+ const groups=view.candidateSections(rows).map(({source,rows:xs})=>{
+  const label=source==='hint'?'通常スキル（通常ヒント）':'イベント獲得スキル';
+  const empty=source==='hint'?(verified?'収録済み候補なし':'通常ヒント未収録'):event.status==='recorded'?'収録済み候補なし':event.status==='unverified'?'イベント情報未検証':'イベント情報未収録';
+  return '<tbody data-card-skill-section="'+source+'"><tr class="card-compact-heading"><th colspan="3" scope="rowgroup">'+label+' <span>'+xs.length+'件</span></th></tr>'+(xs.length?xs.sort(sort).map(r=>row(r,source)).join(''):'<tr class="card-compact-empty"><td colspan="3">'+empty+'</td></tr>')+'</tbody>';
+ }).join('');
+ return '<section class="info-item card-skill-section" id="card-skill-list"><h3>獲得候補スキル <span class="muted">'+rows.length+'種類</span></h3><div class="card-compact-scroll" tabindex="0" role="region" aria-label="通常ヒントとイベントの獲得候補スキル"><table class="card-compact-table"><thead><tr><th scope="col">スキル名</th><th scope="col">適用条件</th><th scope="col">脚質適性</th></tr></thead>'+groups+'</table></div><p class="tiny-note">'+slot.stage+'凸・収録済み全分岐。両経路にあるスキルは各区分に表示（総数は重複除外）。'+(library?'':'イベントの現在／条件付き／別分岐を表示。')+' 詳細はスキル名から。獲得保証ではありません。</p></section>';
 }
 function readOnlyCardEvents(c){
  const info=window.UmaCardSearch.eventCatalogState(c,data);

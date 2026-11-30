@@ -352,3 +352,25 @@ tbody tr[data-skill]:hover, tbody tr.skill-group-child:hover { background: var(-
 }
 
 .skill-provider-sort-note { display: block; color: var(--muted); font-size: .75rem; font-weight: 500; margin-top: 2px; }
+
+/* D084: route-separated card details, three aligned columns, one line per skill. */
+.card-fit-disclosure { margin: 8px 0; }
+.card-fit-disclosure .advanced-content { padding-block: 8px; }
+.card-skill-section { margin: 6px 0; }
+.card-skill-section h3 { margin: 0 0 10px; }
+.card-compact-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.card-compact-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: .8125rem; table-layout: auto; }
+.card-compact-table th, .card-compact-table td { padding: 6px 7px; white-space: nowrap; line-height: 1.45; text-align: left; vertical-align: middle; }
+.card-compact-table thead th { color: var(--muted); font-weight: 600; }
+.card-compact-table .card-compact-heading th { background: var(--panel2); color: var(--text); font-size: .8125rem; font-weight: 650; padding-block: 7px; }
+.card-compact-heading span, .card-compact-empty, .card-compact-status, .card-compact-route { color: var(--muted); font-weight: 400; font-size: .6875rem; }
+.card-compact-table .catalog-skill-link { display: inline; white-space: nowrap; font-size: inherit; line-height: inherit; padding: 0; }
+.card-compact-table .card-compact-gold { color: var(--gold); }
+.card-compact-route { margin-left: 5px; }
+.card-compact-route.fit-positive { color: var(--teal); }
+.card-compact-status { margin-left: 3px; }
+.card-compact-table .card-compact-scope { color: var(--muted); }
+@media(max-width:600px) {
+ .card-compact-table { font-size: .75rem; }
+ .card-compact-table th, .card-compact-table td { padding: 5px 4px; }
+}
