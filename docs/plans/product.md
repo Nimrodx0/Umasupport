@@ -30,8 +30,8 @@
 | ID | 小工程 | 状態・結果 | 終了条件 |
 | --- | --- | --- | --- |
 | W2.1 | 出典の異なるイベントの分類 | 部分完了。[出典例外監査](../evidence/events/phase2-source-lineage-exception-map-20261102.md)あり | 採否の根拠が個別に追跡可能 |
-| W2.2 | GameWith補正／別出典の権利と事実の審査 | 保留。[Issue #302](https://github.com/Nimrodx0/Umasupport/issues/302) | 根拠と利用条件が確認できた対象だけ承認 |
-| W2.3 | 承認済み差分のみ公開・回帰 | 未完 | 正式公開ゲートを通過 |
+| W2.2 | 旧保留の出典・事実・公開審査 | D-080で対象25件のうち21件をGameTora直接取得により承認。GameWith一致は必須としない。4件は未掲載保留。[Issue #302](https://github.com/Nimrodx0/Umasupport/issues/302) | 根拠と利用条件が確認できた対象だけ承認 |
+| W2.3 | 承認済み差分のみ公開・回帰 | 部分完了。D-080の21件はD-074増分／D-077訂正で公開しRaw・Chromium受入成功。[実測](../evidence/events/historical-gap-gametora-20261130.md) | 正式公開ゲートを通過 |
 
 ## W3 新サポカの継続更新
 

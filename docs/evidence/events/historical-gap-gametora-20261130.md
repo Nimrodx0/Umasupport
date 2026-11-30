@@ -20,6 +20,6 @@
 
 ## 公開
 
-4カード20件は[#606](https://github.com/Nimrodx0/Umasupport/pull/606)のplan・Core・文書CIに合格、main `89f37e2c` 統合。[公開run](https://github.com/Nimrodx0/Umasupport/actions/runs/46337133385)で2バッチを非破壊追加しrevision 3、head `d37c03d8b111de1f08344dc4482272b6fd345f25`、568カード2541件。公開Rawのmanifest・固定snapshot・承認SHAを確認。公開Chromiumは後続受入。30080の追加はD-077の個別訂正として検査し、既存10イベントと他の全カードを維持する。公開データの最新状態・検証結果は[status](../../project/status.md)を参照する。
+4カード20件は[#606](https://github.com/Nimrodx0/Umasupport/pull/606)のplan・Core・文書CIに合格、main `89f37e2c` 統合。[公開run](https://github.com/Nimrodx0/Umasupport/actions/runs/46337133385)で2バッチを非破壊追加しrevision 3、head `d37c03d8b111de1f08344dc4482272b6fd345f25`、568カード2541件。公開Rawのmanifest・固定snapshot・承認SHAを確認。同runの公開Chromium受入も成功。30080の追加はD-077の個別訂正として[#608](https://github.com/Nimrodx0/Umasupport/pull/608)のplan・Core・文書CIを通過し、main `a553a3bd` に統合。[公開・受入run](https://github.com/Nimrodx0/Umasupport/actions/runs/46337644823)で既存10イベントと他の全カードを維持し、revision 4、head `4329fb15e3d5dad6c681abe61d1506dadda6a037`、snapshot `c36ef67aeea96750ab6b063efd05d22b8014bcc6`、568カード2542件を公開。公開Raw・通常入口Chromiumで固定snapshot・承認SHA・イベントID全件・回帰を照合済み。合計21件を正式収録。公開データの最新状態・検証結果は[status](../../project/status.md)を参照する。
 
 4件は現行GameToraに未掲載であり不存在の証明ではない。他サイトを探し回ること、旧GameWith値で埋めることはD-080の今回の採用条件外。実ゲーム全体の正確性、第三者許諾、物理端末受入は別。
