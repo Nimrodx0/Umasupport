@@ -265,6 +265,11 @@ async function main(){
   });
   assert.ok(maxAudit.changed>0,'Expected a real exclusive event reward combination');
   await (await control(page,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
+  assert.equal(await page.evaluate(()=>document.activeElement?.dataset.action),'close','D-087: public picker does not focus search');
+  const quick=page.locator('.modal [data-action="filter-toggle"][data-key="pickerRarity"][data-value="SSR"]');
+  await quick.click();assert.equal(await quick.evaluate(e=>document.activeElement===e),true,'D-087: public quick filter retains focus');
+  await page.locator('.modal [data-action="filter-chip"][data-key="pickerRarity"][data-value="SSR"]').click();
+  assert.equal(await quick.evaluate(e=>document.activeElement===e),true,'D-087: public chip removal restores filter focus');
   await (await control(page,'#picker-search')).fill(maxAudit.example.id);
   const feasibleCount=page.locator('.picker-card[data-id="'+maxAudit.example.id+'"] .picker-acquisition-count');
   assert.equal(Number(await feasibleCount.getAttribute('data-total-skills')),maxAudit.example.max);

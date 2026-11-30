@@ -193,6 +193,7 @@ async function main(){
    await (await control(pickerPage,'#picker-sort')).selectOption('new-skills-desc');
    assert.equal(await pickerPage.locator('.picker-acquisition-count').getAttribute('data-new-skills'),'0');
    await (await control(pickerPage,'#picker-sort')).selectOption('id-asc');
+   assert.notEqual(await pickerPage.evaluate(()=>document.activeElement?.id),'picker-search','D-087: opening the picker does not focus search');
    await (await control(pickerPage,'#picker-search')).focus();await (await control(pickerPage,'#picker-search')).selectText();
    assert.equal(await pickerPage.locator('#picker-search').inputValue(),'サポカ0');
    const retainedSelection=await pickerPage.locator('#picker-search').evaluate(input=>({
@@ -202,7 +203,7 @@ async function main(){
     length:input.value.length
    }));
    assert.deepEqual(retainedSelection,{focused:true,start:0,end:4,length:4},
-    'Opening the next picker must select the complete retained search query');
+    'Explicitly focusing and selecting the retained query still works');
    await pickerPage.keyboard.type('サポカ1');
    assert.equal(await pickerPage.locator('#picker-search').inputValue(),'サポカ1',
     'Typing replaces the selected query rather than prefixing/appending');
@@ -304,8 +305,7 @@ async function main(){
   assert.equal(await page.evaluate(()=>window.UmaDemoData.skillById['skill:700004'].lowerId),'skill:700002');
   assert.equal(await page.evaluate(()=>window.UmaDemoData.skillById['skill:700002'].lowerId),'hint:右回り○');
   await (await control(page,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
-  assert.equal(await page.evaluate(()=>document.activeElement?.id),'picker-search',
-   'Opening the picker must focus the card search box');
+  assert.equal(await page.evaluate(()=>document.activeElement?.dataset.action),'close','D-087: opening the picker focuses the non-text close control');
   const palette=async locator=>locator.evaluate(element=>({
    background:getComputedStyle(element).backgroundColor,
    foreground:getComputedStyle(element).color

@@ -209,18 +209,26 @@ function quickFilters(p){
   }
   return chips.map(c=>'<button type="button" class="filter-chip" data-action="filter-chip" data-group="'+id+'" data-key="'+esc(c.key)+'" data-reset="'+esc(JSON.stringify(c.reset))+'" '+(c.value?'data-value="'+esc(c.value)+'" ':'')+'aria-label="'+esc(c.label)+'を解除">'+esc(c.label)+' ×</button>').join('');
  }
- function refreshFilterSurface(group){
+ function refreshFilterSurface(group,trigger){
+   // Touch browsers need not focus clicked buttons. Keep focus away from search.
+   trigger?.focus?.({preventScroll:true});
+   const {key,value}=trigger?.dataset||{};
   if(group==='picker')ui.pickerPage=0;if(group==='owned')ui.ownedPage=0;if(group==='catalog')ui.catalog.page=0;
   if(!ui.pickerFitContext.running_style){ui.pickerFitOnly=false;if(ui.pickerSort==='fit-count-desc')ui.pickerSort='id-desc';}
   if(!ui.catalog.context.running_style&&['otherTargeted','scopePending'].includes(ui.catalog.suitability))ui.catalog.suitability='all';
   if(catalogSuitDisabled(ui.catalog))ui.catalog.suitability='all';
   if(group==='comparison')render();else renderModal(true);
+   const root=document.querySelector('.modal')||(group==='comparison'?document.querySelector('.analysis-workspace'):document.getElementById('page-region'));
+   const next=Array.from(root?.querySelectorAll('[data-action="filter-toggle"]')||[]).find(b=>b.dataset.key===key&&b.dataset.value===value)
+    ||root?.querySelector('[data-disclosure="'+group+'"] > summary')
+    ||root?.querySelector('.modal-head [data-action="close"]');
+   next?.focus?.({preventScroll:true});
  }
  function clearChip(el){
   const key=el.dataset.key,reset=JSON.parse(el.dataset.reset);
   if(el.dataset.value){ui[key]=workspace.toggleChoice(ui[key],el.dataset.value);}
   else{const path=key.split('.'),last=path.pop();let obj=ui;for(const p of path)obj=obj[p];if(path[0]==='pickerFitContext'||path[1]==='context')delete obj[last];else obj[last]=reset;}
-  refreshFilterSurface(el.dataset.group);
+  refreshFilterSurface(el.dataset.group,el);
  }
  function disclosureHTML(id,body,count=0,label='詳細条件'){
  return `<details class="advanced-filters" data-disclosure="${id}" ${ui.disclosures[id]?'open':''}><summary>${label}<span class="filter-count" data-filter-count="${id}">${count?'適用中 '+count:''}</span></summary><div class="advanced-content">${body}</div></details><div class="filter-chips" data-filter-chips="${id}" aria-label="適用中の条件"></div>`;
@@ -297,21 +305,17 @@ function titleModal(title,subtitle,body,foot=''){
   document.getElementById('page-region').innerHTML=`<header class="page-heading"><div><h2 id="page-title" tabindex="-1">${esc(title)}</h2><p class="muted">${esc(subtitle)}</p></div>${ui.page.kind==='deck-events'?'<button class="btn" data-action="navigate" data-page="workspace">編成へ戻る</button>':''}</header><div class="page-body">${body}</div>${foot?'<div class="page-foot">'+foot+'</div>':''}`;
   return;
  }
- const lastField=document.activeElement?.id||'';
+ const lastField=document.activeElement?.closest?.('.modal')?document.activeElement.id:'';
  const side=['pick','edit','card-detail','skill','assign','goals','source-health','replace-preview','slot-transfer'].includes(ui.modal?.kind);
  document.getElementById('app-shell')?.setAttribute?.('inert','');
  document.body?.classList?.add('dialog-open');
  document.getElementById('modal-layer').innerHTML=`<div class="overlay ${side?'side-overlay':''}" data-action="close-overlay"><section class="modal ${side?'side-panel':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-head"><div><h2>${esc(title)}</h2><div class="modal-sub">${esc(subtitle)}</div></div><button class="btn tiny" data-action="close">閉じる ×</button></div><div class="modal-body">${body}</div>${foot?`<div class="modal-foot">${foot}</div>`:''}<div class="modal-mobile-dismiss"><button type="button" class="btn" data-action="close-bottom" aria-label="閉じる（画面下部）">閉じる ×</button></div></section></div>`;
  const prior=lastField?document.getElementById(lastField):null;
  const target=prior?.closest?.('.modal')?prior:
-  ['pick','card-library'].includes(surface()?.kind)?document.getElementById('picker-search'):
   surface()?.kind==='catalog'?document.getElementById('catalog-query'):
   document.querySelector('.modal-head [data-action="close"]');
  if(typeof target?.focus==='function')target.focus({preventScroll:true});
- // Keep the previous query as a filter, but make it replaceable immediately
- // when the card picker opens. Do not change selection during modal refreshes.
- if(target?.id==='picker-search'&&!prior?.closest?.('.modal')&&typeof target.select==='function')
-  target.select();
+ // D-087: the card picker starts on a non-text control; manual search still works.
 }
 function ownedLabel(c){
  const rec=state.ownedCards[c.id];
@@ -836,7 +840,7 @@ case 'assign-slot':previewReplacement(k,i,ui.modal.cardId);break;
  case 'copy-slot':{const source={deck:ui.modal.deckKey,index:ui.modal.index},target={deck:k,index:i};if(a==='copy-slot'&&activeDeck(k).slots[i].cardId&&!confirm('配置先のカードとイベント設定を置き換えますか？'))break;
  if(workspace.transferSlot({main:activeDeck('main'),inherit:activeDeck('inherit')},source,target,a==='copy-slot')){ui.modal=null;saveRender();}break;}
  case 'quick-replace':initDeckPicker(k);ui.modal={kind:'pick',deckKey:k,index:i};renderModal();break;
- case 'filter-toggle':{const key=el.dataset.key;if(!['pickerRarity','pickerType','ownedRarity','ownedType'].includes(key))break;ui[key]=workspace.toggleChoice(ui[key],el.dataset.value);refreshFilterSurface(key.startsWith('picker')?'picker':'owned');break;}
+ case 'filter-toggle':{const key=el.dataset.key;if(!['pickerRarity','pickerType','ownedRarity','ownedType'].includes(key))break;ui[key]=workspace.toggleChoice(ui[key],el.dataset.value);refreshFilterSurface(key.startsWith('picker')?'picker':'owned',el);break;}
  case 'filter-chip':clearChip(el);break;
  case 'picker-view':ui.pickerView=el.dataset.value==='table'?'table':'cards';renderModal(true);break;
  case 'picker-column-sort':ui.pickerSort=ui.pickerSort===el.dataset.value&&el.dataset.value==='name-asc'?'name-desc':el.dataset.value;ui.pickerPage=0;renderModal(true);break;
@@ -870,6 +874,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('[data-action]');if(!el)return;
  if(el.dataset.action==='close-overlay'&&!e.target.classList.contains('overlay'))return;
  const before=!!ui.modal;
+  if(['filter-toggle','filter-chip','picker-filters-reset','owned-filters-reset','picker-view','picker-column-sort','picker-next','picker-prev'].includes(el.dataset.action))el.focus?.({preventScroll:true});
  if(!before)ui.modalOpener=el;
  handleAction(el);
  if(before&&!ui.modal)restoreModalFocus();

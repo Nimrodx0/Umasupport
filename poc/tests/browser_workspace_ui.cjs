@@ -199,11 +199,18 @@ async function main(){
    await page.locator('[data-action="picker-column-sort"][data-value="name-asc"]').click();
    await navigate(page,'workspace');
    await page.locator('[data-action="quick-replace"][data-deck="main"][data-index="0"]').click();
+   assert.equal(await page.evaluate(()=>document.activeElement?.dataset.action),'close','D-087: picker opens without focusing search');
    await page.locator('#picker-search').fill('30002');
    await page.locator('[data-action="filter-toggle"][data-key="pickerRarity"][data-value="SSR"]').click();
+   assert.equal(await page.evaluate(()=>document.activeElement?.dataset.value),'SSR','D-087: filter retains focus after redraw');
    await page.locator('[data-action="filter-toggle"][data-key="pickerRarity"][data-value="SR"]').click();
+   assert.equal(await page.evaluate(()=>document.activeElement?.dataset.value),'SR');
+   const typeToggle=page.locator('[data-action="filter-toggle"][data-key="pickerType"][data-value="スピード"]');
+   await typeToggle.click();assert.equal(await typeToggle.evaluate(e=>document.activeElement===e),true);
+   await typeToggle.press('Space');assert.equal(await typeToggle.evaluate(e=>document.activeElement===e),true,'keyboard toggle keeps focus');
    assert.equal(await page.locator('.modal [data-action="filter-toggle"][aria-pressed="true"][data-key="pickerRarity"]').count(),2);
    await page.locator('.modal [data-action="filter-chip"][data-key="pickerRarity"][data-value="SR"]').click();
+   assert.equal(await page.evaluate(()=>document.activeElement?.dataset.value),'SR','D-087: chip removal returns to its filter');
    assert.equal(await page.locator('.modal [data-action="filter-toggle"][aria-pressed="true"][data-key="pickerRarity"]').count(),1);
    await page.locator('.modal [data-action="filter-chip"][data-key="pickerRarity"][data-value="SSR"]').click();
    const pre=await page.evaluate(key=>localStorage.getItem(key),KEY);
