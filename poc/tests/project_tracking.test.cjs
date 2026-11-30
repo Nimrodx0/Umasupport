@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {validateDocs, scanIssues} = require('../tools/check_project_tracking.cjs');
+const {validateDocs, scanIssues, validateStatusSize} = require('../tools/check_project_tracking.cjs');
 
 test('published counts, roadmap and status always follow the actual shipped catalog', () => {
   const result = validateDocs();
@@ -28,4 +28,9 @@ test('issues with no stale zero release assertion do not require alteration', ()
   const issue = {number: 283, state: 'open', title: 'Pending new cards',
     body: 'New cards awaiting source JSON'};
   assert.deepEqual(scanIssues([issue], 2487), []);
+});
+
+test('status size guard prevents cumulative historical progress from returning', () => {
+  assert.doesNotThrow(() => validateStatusSize('a'.repeat(12000)));
+  assert.throws(() => validateStatusSize('a'.repeat(12001)), /move detailed history to evidence\/archive/);
 });
