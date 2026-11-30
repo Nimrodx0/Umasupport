@@ -4,7 +4,229 @@
     {
       "id": "gt-derived-factual-2026-11-02-first-release",
       "selector": {
-        "eventIdPrefix": "gt-"
+        "eventIdPrefix": "gt-",
+        "excludedEventKeys": [
+          {
+            "cardId": "30080",
+            "eventId": "gt-json:30080:1410"
+          },
+          {
+            "cardId": "20102",
+            "eventId": "gt-site:20102:1"
+          },
+          {
+            "cardId": "20102",
+            "eventId": "gt-site:20102:2"
+          },
+          {
+            "cardId": "20102",
+            "eventId": "gt-site:20102:3"
+          },
+          {
+            "cardId": "20102",
+            "eventId": "gt-site:20102:4"
+          },
+          {
+            "cardId": "30322",
+            "eventId": "gt-site:30322:1"
+          },
+          {
+            "cardId": "30322",
+            "eventId": "gt-site:30322:2"
+          },
+          {
+            "cardId": "30322",
+            "eventId": "gt-site:30322:3"
+          },
+          {
+            "cardId": "30322",
+            "eventId": "gt-site:30322:4"
+          },
+          {
+            "cardId": "30322",
+            "eventId": "gt-site:30322:5"
+          },
+          {
+            "cardId": "30324",
+            "eventId": "gt-site:30324:1"
+          },
+          {
+            "cardId": "30324",
+            "eventId": "gt-site:30324:2"
+          },
+          {
+            "cardId": "30324",
+            "eventId": "gt-site:30324:3"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1494"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1495"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1497"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1498"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1499"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1496"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1500"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1501"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1502"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1503"
+          },
+          {
+            "cardId": "10149",
+            "eventId": "gt-json:10149:1504"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1494"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1495"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1497"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1498"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1499"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1496"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1500"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1501"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1502"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1503"
+          },
+          {
+            "cardId": "30323",
+            "eventId": "gt-json:30323:1504"
+          },
+          {
+            "cardId": "30318",
+            "eventId": "gt-json:30318:29"
+          },
+          {
+            "cardId": "30318",
+            "eventId": "gt-json:30318:30"
+          },
+          {
+            "cardId": "30318",
+            "eventId": "gt-json:30318:1343"
+          },
+          {
+            "cardId": "30318",
+            "eventId": "gt-json:30318:1344"
+          },
+          {
+            "cardId": "30318",
+            "eventId": "gt-json:30318:1345"
+          },
+          {
+            "cardId": "30319",
+            "eventId": "gt-json:30319:137"
+          },
+          {
+            "cardId": "30319",
+            "eventId": "gt-json:30319:138"
+          },
+          {
+            "cardId": "30319",
+            "eventId": "gt-json:30319:1346"
+          },
+          {
+            "cardId": "30319",
+            "eventId": "gt-json:30319:1347"
+          },
+          {
+            "cardId": "30319",
+            "eventId": "gt-json:30319:1348"
+          },
+          {
+            "cardId": "30320",
+            "eventId": "gt-json:30320:243"
+          },
+          {
+            "cardId": "30320",
+            "eventId": "gt-json:30320:244"
+          },
+          {
+            "cardId": "30320",
+            "eventId": "gt-json:30320:1349"
+          },
+          {
+            "cardId": "30320",
+            "eventId": "gt-json:30320:1350"
+          },
+          {
+            "cardId": "30320",
+            "eventId": "gt-json:30320:1351"
+          },
+          {
+            "cardId": "30321",
+            "eventId": "gt-json:30321:185"
+          },
+          {
+            "cardId": "30321",
+            "eventId": "gt-json:30321:186"
+          },
+          {
+            "cardId": "30321",
+            "eventId": "gt-json:30321:1352"
+          },
+          {
+            "cardId": "30321",
+            "eventId": "gt-json:30321:1353"
+          },
+          {
+            "cardId": "30321",
+            "eventId": "gt-json:30321:1354"
+          }
+        ]
       },
       "expectedEvents": 2487,
       "eventsSha256": "9cfb7f3241c1c94250605ef418260eef4080404debcfeea46738ba24bc756d2e",
@@ -2857,6 +3079,55 @@
       "publicationBasis": {
         "kind": "original-factual-description",
         "reason": "Owner approved these 20 historical events; bounded public-source GET, independently represented skill paths and short identifying names only; no raw JSON, source option prose or images. No third-party permission asserted."
+      }
+    },
+    {
+      "cardId": "30080",
+      "eventId": "gt-json:30080:1410",
+      "eventSha256": "ff597703dc73964f5fef79e5984c9dd7cbf64f212173eae3a779a592d7ea1fe6",
+      "reviewer": "Project owner 2026-11-30 conditional approval; assistant verified source facts",
+      "reviewedAt": "2026-11-30",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30080-sasami-anshinzawa",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30080-sasami-anshinzawa",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46337036053"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30080-sasami-anshinzawa",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46337036053"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30080-sasami-anshinzawa",
+          "https://github.com/mee1080/umasim/blob/0e87f7fce5e769056dded789cdb08d921380624b/data/skill_data.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46337036053"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30080-sasami-anshinzawa",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46337036053"
+        ],
+        "publication": [
+          "https://gametora.com/ja/umamusume/supports/30080-sasami-anshinzawa",
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46336644625",
+          "https://github.com/Nimrodx0/Umasupport/actions/runs/46337036053",
+          "https://github.com/Nimrodx0/Umasupport/blob/a553a3bd8d45006dbe06d97408f1964907abb9e7/docs/decisions/log.md"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "Owner approved correct direct GameTora source facts. Source explicitly marks choices immaterial, single unlabeled reward result, special-trigger; skill-path only, no source choice prose, raw JSON or images. No independent game verification or third-party permission asserted."
       }
     }
   ]

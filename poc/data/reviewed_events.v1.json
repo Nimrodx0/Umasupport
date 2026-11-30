@@ -55314,6 +55314,20 @@
               ]
             }
           ]
+        },
+        {
+          "id": "gt-json:30080:1410",
+          "name": "刺々美との絆・酔えばあんし～ん？",
+          "type": "auto",
+          "availabilityKind": "special-trigger",
+          "rewards": [
+            {
+              "skillId": "skill:201591",
+              "kind": "hint",
+              "level": 3,
+              "verifiedSkillName": "ウマ好み"
+            }
+          ]
         }
       ]
     },
