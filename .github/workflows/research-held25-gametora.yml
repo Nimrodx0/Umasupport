@@ -1,0 +1,24 @@
+name: One-off historical 25-event GameTora observation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/research-held25-gametora.yml'
+      - 'poc/tools/probe_held25_gametora.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: gametora-direct-new-card-limited-read
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check poc/tools/probe_held25_gametora.cjs
+      - run: node poc/tools/probe_held25_gametora.cjs
