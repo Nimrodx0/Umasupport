@@ -1,0 +1,26 @@
+name: Historical special-event bounded source review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/historical-special-observe.yml'
+      - 'poc/tools/historical_special_observe.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: gametora-direct-new-card-limited-read
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check poc/tools/historical_special_observe.cjs
+      - uses: actions/github-script@v7
+        with:
+          script: await require('./poc/tools/historical_special_observe.cjs').run({github,...context.repo})
