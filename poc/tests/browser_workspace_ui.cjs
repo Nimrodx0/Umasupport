@@ -105,6 +105,25 @@ async function main(){
    if(width<=980)await navigate(page,'compare');
    assert.equal(await page.locator('#table-region tbody tr').count(),1);
    assert.match(await page.locator('#table-region tbody tr td').nth(1).innerText(),/^1/,'same ID stays one provider');
+   await disclosure(page,'comparison');
+   assert.match(await page.locator('#comparison-fit-context').innerText(),/逃げ · 中距離/);
+   assert.equal(await page.locator('#skill-aptitude').isEnabled(),true);
+   const fitSaved=await snapshot(),fitTotal=await page.locator('#table-region tbody tr').count();
+   let partition=0;
+   for(const mode of ['possible','outside','unknown']){
+    await page.locator('#skill-scope').selectOption(mode);
+    partition+=await page.locator('#table-region tbody tr').count();
+   }
+   assert.equal(partition,fitTotal,'scope filters partition all comparison rows');
+   await page.locator('#skill-scope').selectOption('all');
+   await page.locator('#skill-aptitude').selectOption('positive');
+   await page.locator('#comparison-deck').selectOption('inherit');
+   assert.equal(await page.locator('#skill-aptitude').isEnabled(),false);
+   assert.equal(await page.locator('#skill-aptitude').inputValue(),'all');
+   assert.equal(await page.locator('#table-region tbody tr').count(),fitTotal);
+   await page.locator('[data-action="skill-filters-reset"]').click();
+   assert.equal(await page.locator('#comparison-deck').inputValue(),'main');
+   assert.equal(await snapshot(),fitSaved,'view filters do not modify decks');
    await page.locator('[data-action="view"][data-value="matrix"]').click();
    assert.equal(await page.locator('.matrix-table thead th').count(),13);
    assert.equal(await page.locator('.matrix-cell').count(),12);

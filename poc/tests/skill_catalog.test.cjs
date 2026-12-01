@@ -91,3 +91,28 @@ test('strict matching requires all still-unspecified explicit non-style conditio
  a.equal(cat.filter([single,dist,ground],{context:style,suitability:'scopePending'}).length,2);
  a.equal(cat.filter([single,dist,ground],{context:style,suitability:'apt-positive'}).length,3,'aptitude retained separately');
 });
+
+
+test('comparison filters use selected training context and keep unknown and generic distinct',()=>{
+ const full=Array(32).fill(15),only=cat.masks(profile([[p('running_style',1),p('distance_type',3),p('ground_type',1)]]));
+ const ctx={running_style:1,distance_type:3,ground_type:1};
+ const target={state:'targeted',styles:[3],scope:{kind:'rank-window-fixed-model',branches:[{courseIds:[10504]}]}};
+ const general={state:'general',styles:[],scope:{contexts:[{distance_type:3,ground_type:1,ground_condition:1}]}};
+ const r=(m,label)=>({explicitNecessaryMasks:m,label});
+ const match=(row,scope,aptitude,c=ctx)=>cat.comparisonMatches(row,c,scope,aptitude);
+ a.equal(match(r(only),'possible','positive'),true);
+ for(const c of [{...ctx,running_style:3},{...ctx,distance_type:2},{...ctx,ground_type:2}]){
+  a.equal(match(r(only),'outside','all',c),true);a.equal(match(r(only),'all','negative',c),false);
+ }
+ a.equal(match(r(full,target),'possible','negative'),true);
+ a.equal(match(r(full,target),'possible','positive',{...ctx,running_style:3}),true);
+ a.equal(match(r(full,target),'all','undetermined',{...ctx,ground_type:2}),true);
+ a.equal(match(r(full,general),'possible','general'),true);
+ a.equal(match(r(full,general),'possible','negative'),false);
+ a.equal(match(r(full),'possible','undetermined'),true);
+ a.equal(match(r(null),'unknown','all'),true);
+ a.equal(match(r(null),'outside','all'),false);
+ a.equal(match(r(null),'all','negative'),false);
+ a.equal(match(r(full,target),'all','negative',{}),false);
+ a.equal(match(r(null),'all','all',{}),true);
+});

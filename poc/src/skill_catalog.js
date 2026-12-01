@@ -74,6 +74,16 @@ function assessment(row,ctx={}){
  const scopePending=incompleteScope(row,ctx);
  return {applicability,evidence:e,permittedStyles,category,scopePending,matching:!scopePending&&['explicitOnly','general','targeted'].includes(category)};
 }
+// Compare the same skill against the selected deck's training context.
+function comparisonMatches(row,ctx={},scope='all',aptitude='all'){
+ const x=assessment(row,ctx);
+ if(scope!=='all'&&x.applicability!==scope)return false;
+ if(aptitude==='all')return true;
+ if(ctx.running_style==null||x.applicability!=='possible')return false;
+ if(aptitude==='positive')return ['explicitOnly','targeted'].includes(x.category);
+ if(aptitude==='negative')return x.category==='otherTargeted';
+ return ['general','undetermined'].includes(aptitude)&&x.category===aptitude;
+}
 function index(data,labels=new Map()){
  return data.skills.map(skill=>{
   const m=masks(skill.activationProfile);
@@ -171,7 +181,7 @@ async function loadPublicLabels(data,{fetcher=g.fetch}={}){
  }
  return {labels,skipped,decisionId:'D-059'};
 }
-const api={AXES,masks,scopeSummary,evidence,assessment,incompleteScope,index,filter,loadLabels,loadPublicLabels,publicLabels,PUBLIC_URL,PUBLIC_SHA,BUNDLE_HASH,SOURCE_HASH,POLICY_HASH,APPROVED_BUNDLES};
+const api={AXES,masks,scopeSummary,evidence,assessment,comparisonMatches,incompleteScope,index,filter,loadLabels,loadPublicLabels,publicLabels,PUBLIC_URL,PUBLIC_SHA,BUNDLE_HASH,SOURCE_HASH,POLICY_HASH,APPROVED_BUNDLES};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 g.UmaSkillCatalog=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
