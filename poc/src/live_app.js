@@ -81,12 +81,15 @@ function applyHistory(direction){
  const next=editHistory.step(direction,state);if(!next)return;
  const old=state,modal=ui.modal,scroll=window.scrollY||0,modalScroll=document.querySelector?.('.modal-body')?.scrollTop||0;
  state=next;persistSettings();
+ const trainingChanged=JSON.stringify(window.UmaSettings.trainingContext(old))!==JSON.stringify(window.UmaSettings.trainingContext(state));
+ if(trainingChanged){delete ui['trainingSignature-main'];delete ui['trainingSignature-inherit'];}
  // A restored deck/card can invalidate an existing editing dialog.
  if(modal?.kind==='edit'&&(old.activeDecks[modal.deckKey]!==state.activeDecks[modal.deckKey]||
    !activeDeck(modal.deckKey).slots[modal.index]?.cardId||
    old.decks[modal.deckKey].find(d=>d.id===old.activeDecks[modal.deckKey])?.slots[modal.index]?.cardId!==activeDeck(modal.deckKey).slots[modal.index].cardId)){
   ui.modal=null;ui.modalOpener=null;if(ui.page.kind==='card-library')activatePickerContext('library');
  }
+ if(trainingChanged&&ui.modal?.kind==='edit')initDeckPicker(ui.modal.deckKey);
  render();window.scrollTo?.(0,scroll);
  const body=document.querySelector?.('.modal-body');if(body)body.scrollTop=modalScroll;
  const root=ui.modal?document.querySelector?.('.modal'):document.getElementById('app-shell');

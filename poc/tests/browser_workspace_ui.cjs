@@ -48,6 +48,10 @@ async function main(){
    await page.locator('[data-training-axis="running_style"]').selectOption('1');
    await page.locator('[data-training-axis="distance_type"]').selectOption('3');
    assert.match(await page.locator('[data-training-summary="shared"]').innerText(),/逃げ · 中距離/);
+   await page.locator('#app-shell [data-action="undo"]').click();
+   assert.equal(await page.locator('[data-training-axis="distance_type"]').inputValue(),'');
+   await page.locator('#app-shell [data-action="redo"]').click();
+   assert.equal(await page.locator('[data-training-axis="distance_type"]').inputValue(),'3');
    await addCard(page,'main',0,'30001');
    await page.locator('[data-action="pick"][data-deck="inherit"][data-index="0"]').click();
    await page.locator('#picker-search').fill('30001');
