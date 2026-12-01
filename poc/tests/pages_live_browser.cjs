@@ -282,6 +282,14 @@ async function main(){
   await (await control(page,'button[data-action="pick"][data-deck="main"][data-index="0"]')).click();
   await (await control(page,'#picker-search')).fill(actual.candidate.name);
   await (await control(page,'button[data-action="set-card"][data-id="'+cardId+'"]')).click();
+  // D-089: exercise the published edit history, not only the matching asset hashes.
+  const savedHistoryState=()=>page.evaluate(()=>localStorage.getItem('uma-support-lab-runtime-umasim-v1'));
+  const afterAdd=await savedHistoryState();
+  const undo=page.locator('#app-shell [data-action="undo"]'),redo=page.locator('#app-shell [data-action="redo"]');
+  await undo.click();
+  assert.equal(await page.locator('[data-action="pick"][data-deck="main"][data-index="0"]').count(),1);
+  await redo.click();
+  assert.equal(await savedHistoryState(),afterAdd,'redo restores the entire saved card state');
   // Newly introduced Phase 1 F-07: source-derived stage modifiers on the actual Pages card dialog.
   const livePerformance=await page.evaluate(cardId=>{
    const p=window.UmaDemoData.cardById[cardId].hintPerformanceByStage;
@@ -300,6 +308,14 @@ async function main(){
   assert.match(hintDescription,/ヒント関連性能（0凸）/);
   assert.ok(hintDescription.includes('基礎 Lv.'+(1+livePerformance.low.levelBase+livePerformance.low.levelUnique)));
   assert.ok(hintDescription.includes('基本 '+livePerformance.low.frequencyBase+'% / 固有 '+livePerformance.low.frequencyUnique+'%'));
+  const afterStage=await savedHistoryState();
+  await page.locator('.modal [data-action="undo"]').click();
+  assert.equal(await page.locator('#stage-select').inputValue(),'4');
+  assert.equal(await savedHistoryState(),afterAdd);
+  await page.locator('.modal [data-action="redo"]').click();
+  assert.equal(await page.locator('#stage-select').inputValue(),'0');
+  assert.equal(await savedHistoryState(),afterStage);
+  console.log('D089_PAGES_UNDO_REDO=PASS');
   await (await control(page,'select[data-stage]')).selectOption('4');
   await (await control(page,'button[data-action="close"]')).click();
   const row=await control(page,'tr[data-skill="'+skillId+'"]');
