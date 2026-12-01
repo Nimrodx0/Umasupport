@@ -43,10 +43,11 @@ async function main(){
     assert.ok(bounds.y+bounds.height<=nav.y+1&&nav.y+nav.height<=961);
     assert.ok((await bar.locator('button').first().boundingBox()).height>=44);
    }
-   await disclosure(page,'training-main');
-   await page.locator('[data-deck-training-axis="running_style"][data-deck="main"]').selectOption('1');
-   await page.locator('[data-deck-training-axis="distance_type"][data-deck="main"]').selectOption('3');
-   assert.match(await page.locator('[data-training-summary="main"]').innerText(),/逃げ · 中距離/);
+   await disclosure(page,'training');
+   assert.equal(await page.locator('[data-disclosure="training"]').count(),1);
+   await page.locator('[data-training-axis="running_style"]').selectOption('1');
+   await page.locator('[data-training-axis="distance_type"]').selectOption('3');
+   assert.match(await page.locator('[data-training-summary="shared"]').innerText(),/逃げ · 中距離/);
    await addCard(page,'main',0,'30001');
    await page.locator('[data-action="pick"][data-deck="inherit"][data-index="0"]').click();
    await page.locator('#picker-search').fill('30001');
@@ -117,13 +118,12 @@ async function main(){
    assert.equal(partition,fitTotal,'scope filters partition all comparison rows');
    await page.locator('#skill-scope').selectOption('all');
    await page.locator('#skill-aptitude').selectOption('positive');
-   await page.locator('#comparison-deck').selectOption('inherit');
-   assert.equal(await page.locator('#skill-aptitude').isEnabled(),false);
-   assert.equal(await page.locator('#skill-aptitude').inputValue(),'all');
-   assert.equal(await page.locator('#table-region tbody tr').count(),fitTotal);
+   assert.equal(await page.locator('#comparison-deck').count(),0);
    await page.locator('[data-action="skill-filters-reset"]').click();
-   assert.equal(await page.locator('#comparison-deck').inputValue(),'main');
-   assert.equal(await snapshot(),fitSaved,'view filters do not modify decks');
+   assert.equal(await page.locator('#table-region tbody tr').count(),fitTotal);
+   assert.equal(await snapshot(),fitSaved,'view filters do not modify decks or shared conditions');
+   assert.deepEqual(JSON.parse(fitSaved).trainingContext,{running_style:1,distance_type:3});
+   for(const d of [...JSON.parse(fitSaved).decks.main,...JSON.parse(fitSaved).decks.inherit])assert.equal(d.trainingContext,undefined);
    await page.locator('[data-action="view"][data-value="matrix"]').click();
    assert.equal(await page.locator('.matrix-table thead th').count(),13);
    assert.equal(await page.locator('.matrix-cell').count(),12);
