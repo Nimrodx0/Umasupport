@@ -257,9 +257,34 @@ async function main(){
    assert.equal(moved.decks.inherit[0].slots[5].cardId,'30002');
    assert.equal(moved.decks.inherit[0].slots[5].stage,2);
    assert.equal(moved.decks.main[0].slots[0].cardId,null);
+   // D-089: restore complete slot and compare data; redo and fork history.
+   const undo=page.locator('#app-shell [data-action="undo"]'),redo=page.locator('#app-shell [data-action="redo"]');
+   const slotState=async()=>JSON.parse(await snapshot()).decks;
+   await undo.click();let restored=await slotState();
+   assert.equal(restored.main[0].slots[0].cardId,'30002');
+   assert.equal(restored.main[0].slots[0].stage,2);
+   assert.equal(restored.inherit[0].slots[5].cardId,null);
+   await page.keyboard.press('Control+z');restored=await slotState();
+   assert.equal(restored.main[0].slots[0].stage,4);
+   await page.keyboard.press('Control+Shift+z');assert.equal((await slotState()).main[0].slots[0].stage,2);
+   await redo.click();assert.deepEqual(await slotState(),moved.decks);
+   await undo.click();assert.equal(await redo.isEnabled(),true);
+   await page.locator('[data-quick-stage][data-deck="main"][data-index="0"]').selectOption('1');
+   assert.equal(await redo.isDisabled(),true,'new edit discards redo');
+   await page.locator('[data-action="edit-card"][data-deck="main"][data-index="0"]').click();
+   await page.locator('#stage-select').selectOption('3');
+   await page.locator('.modal [data-action="undo"]').click();assert.equal(await page.locator('#stage-select').inputValue(),'1');
+   await page.locator('.modal [data-action="redo"]').click();assert.equal(await page.locator('#stage-select').inputValue(),'3');await close(page);
    await navigate(page,'cards');
+   const beforeSearch=await undo.locator('[data-history-count]').innerText();
+   await page.locator('#picker-search').fill('30003');
+   await page.locator('#picker-search').press('Control+z');
+   assert.equal(await undo.locator('[data-history-count]').innerText(),beforeSearch,'text undo does not touch app history');
+   await page.locator('#picker-search').fill('30003');
    assert.equal(await page.locator('#picker-search').inputValue(),'30003','library independent from deck picker');
    assert.equal(await page.locator('.picker-table').count(),1,'library view retained');
+   const last=await snapshot();await page.reload();await page.locator('#picker-search').waitFor();
+   assert.equal(await snapshot(),last);assert.equal(await undo.isDisabled(),true);assert.equal(await redo.isDisabled(),true);
    assert.deepEqual(errors,[],'no runtime errors at '+width);
    await context.close();
   }

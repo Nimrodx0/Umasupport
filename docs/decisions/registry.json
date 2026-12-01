@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-089",
+      "date": "2026-12-01",
+      "heading": "2026-12-01：編集操作のUndo／Redoを追加する",
+      "status": "current",
+      "relation": [],
+      "note": "編集履歴はセッション内50操作。編成・凸数・イベント・育成条件・保存デッキ・目標・所持・JSON取込・初期化を一操作として復元し自動保存。表示・検索・選択のみ・未確定操作は履歴対象外。新編集でRedo消去、再読込で履歴消去。入力欄の標準Undoを維持。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-089",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-089",
+      "reviewedAt": "2026-12-01"
+    },
+    {
       "id": "D-088",
       "date": "2026-12-01",
       "heading": "2026-12-01：モーダルを一段ずつ閉じる",

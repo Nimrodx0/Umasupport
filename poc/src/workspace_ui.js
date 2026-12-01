@@ -36,7 +36,29 @@ function transferSlot(decks,from,to,copy=false){
  if(copy)b[to.index]=JSON.parse(JSON.stringify(src));else{a[from.index]=dst;b[to.index]=src;}
  return true;
 }
-const api={pageFromHash,matrixCells,choices,toggleChoice,replacementDelta,transferSlot};
+// D-089: session-only bounded snapshots. Navigation/view choices do not create entries.
+function createEditHistory(initial,limit=50){
+ const past=[],future=[];
+ const encode=s=>JSON.stringify(s);
+ const content=s=>{const {view,density,activeDecks,currentGoalSet,...rest}=s;return encode(rest);};
+ let current=encode(initial),currentContent=content(initial);
+ function push(stack,item){stack.push(item);if(stack.length>limit)stack.shift();}
+ function record(next){
+  const key=content(next),changed=key!==currentContent;
+  if(changed){push(past,current);future.length=0;}
+  current=encode(next);currentContent=key;return changed;
+ }
+ function step(direction,live){
+  const from=direction==='undo'?past:future,to=direction==='undo'?future:past;
+  if(!from.length)return null;
+  push(to,current);const next=JSON.parse(from.pop());
+  // Keep current presentation preferences, not the historical view.
+  next.view=live.view;next.density=live.density;
+  current=encode(next);currentContent=content(next);return next;
+ }
+ return {record,step,counts:()=>({undo:past.length,redo:future.length})};
+}
+const api={pageFromHash,matrixCells,choices,toggleChoice,replacementDelta,transferSlot,createEditHistory};
 if(typeof module==='object'&&module.exports)module.exports=api;
 else g.UmaWorkspaceUI=api;
 })(typeof window!=='undefined'?window:globalThis);
