@@ -29,10 +29,19 @@ async function main(){
     assert.equal(new Set(rects.map(r=>r.x)).size,3,'3 columns at '+width);
     assert.equal(new Set(rects.map(r=>r.y)).size,2,'2 rows at '+width);
    }
-   if(width>980)assert.equal(await page.locator('.deck-workspace').evaluate(e=>getComputedStyle(e).position),'sticky');
-   else{
+   const dock=page.locator('.navigation-dock'),bar=page.locator('#app-shell .history-bar');
+   if(width>980){
+    assert.equal(await page.locator('.deck-workspace').evaluate(e=>getComputedStyle(e).position),'sticky');
+    assert.equal(await bar.locator('.history-label').first().isVisible(),false,'D-090 desktop icon only');
+    assert.equal(await bar.evaluate(e=>e.closest('header')!==null),true);
+    assert.ok((await bar.boundingBox()).height<=36);
+   }else{
     assert.equal(await page.locator('.analysis-workspace').isVisible(),false);
-    assert.equal(await page.locator('.primary-nav').evaluate(e=>getComputedStyle(e).position),'fixed');
+    assert.equal(await dock.evaluate(e=>getComputedStyle(e).position),'fixed');
+    assert.equal(await bar.locator('.history-label').first().isVisible(),true);
+    const bounds=await bar.boundingBox(),nav=await page.locator('.primary-nav').boundingBox();
+    assert.ok(bounds.y+bounds.height<=nav.y+1&&nav.y+nav.height<=961);
+    assert.ok((await bar.locator('button').first().boundingBox()).height>=44);
    }
    await disclosure(page,'training-main');
    await page.locator('[data-deck-training-axis="running_style"][data-deck="main"]').selectOption('1');
@@ -260,7 +269,21 @@ async function main(){
    // D-089: restore complete slot and compare data; redo and fork history.
    const undo=page.locator('#app-shell [data-action="undo"]'),redo=page.locator('#app-shell [data-action="redo"]');
    const slotState=async()=>JSON.parse(await snapshot()).decks;
-   await undo.click();let restored=await slotState();
+   if(width<=980){
+    const beforeBounds=await undo.boundingBox();
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    const scrolled=await page.evaluate(()=>scrollY);
+    assert.ok(scrolled>0,'mobile deck scrolls');
+    const afterBounds=await undo.boundingBox();
+    assert.ok(Math.abs(beforeBounds.y-afterBounds.y)<=1,'D-090 history stays in reach when scrolling');
+    const navBounds=await page.locator('.primary-nav').boundingBox();
+    assert.ok(afterBounds.y+afterBounds.height<=navBounds.y+1,'no navigation overlap');
+    const goal=await page.locator('.goals').boundingBox();
+    assert.ok(goal.y+goal.height<=afterBounds.y+1,'last deck content remains reachable');
+    await undo.tap();
+    assert.ok(Math.abs(await page.evaluate(()=>scrollY)-scrolled)<=150,'undo does not jump to top');
+   }else await undo.click();
+   let restored=await slotState();
    assert.equal(restored.main[0].slots[0].cardId,'30002');
    assert.equal(restored.main[0].slots[0].stage,2);
    assert.equal(restored.inherit[0].slots[5].cardId,null);
@@ -273,13 +296,21 @@ async function main(){
    assert.equal(await redo.isDisabled(),true,'new edit discards redo');
    await page.locator('[data-action="edit-card"][data-deck="main"][data-index="0"]').click();
    await page.locator('#stage-select').selectOption('3');
+   if(width<=680){
+    const modalUndo=page.locator('.modal [data-action="undo"]');
+    const box=await modalUndo.boundingBox(),dismiss=await page.locator('.modal [data-action="close-bottom"]').boundingBox();
+    assert.ok(box.height>=44&&box.y+box.height<=dismiss.y+1&&dismiss.y+ dismiss.height<=961,'D-090 modal history stays above thumb dismiss');
+    assert.equal(await page.locator('#app-shell').getAttribute('inert'),'');
+   }
    await page.locator('.modal [data-action="undo"]').click();assert.equal(await page.locator('#stage-select').inputValue(),'1');
    await page.locator('.modal [data-action="redo"]').click();assert.equal(await page.locator('#stage-select').inputValue(),'3');await close(page);
    await navigate(page,'cards');
-   const beforeSearch=await undo.locator('[data-history-count]').innerText();
+   assert.equal(await dock.getAttribute('data-docked'),'false');
+   if(width<=980)assert.equal(await page.locator('.primary-nav').evaluate(e=>getComputedStyle(e).position),'fixed');
+   const beforeSearch=await undo.locator('[data-history-count]').textContent();
    await page.locator('#picker-search').fill('30003');
    await page.locator('#picker-search').press('Control+z');
-   assert.equal(await undo.locator('[data-history-count]').innerText(),beforeSearch,'text undo does not touch app history');
+   assert.equal(await undo.locator('[data-history-count]').textContent(),beforeSearch,'text undo does not touch app history');
    await page.locator('#picker-search').fill('30003');
    assert.equal(await page.locator('#picker-search').inputValue(),'30003','library independent from deck picker');
    assert.equal(await page.locator('.picker-table').count(),1,'library view retained');

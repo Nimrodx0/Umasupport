@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-090",
+      "date": "2026-12-01",
+      "heading": "2026-12-01：Undo／Redoの配置を端末幅に応じて変更する",
+      "status": "current",
+      "relation": [],
+      "note": "狭幅の編成画面は下部ナビ直上に44px以上の履歴ボタンを常時固定。PCは上部ヘッダー内の小アイコンとショートカット。狭幅編集モーダルも下端閉鎖直上、他ページは従来通り非固定。履歴・保存・集計不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-090",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-090",
+      "reviewedAt": "2026-12-01"
+    },
+    {
       "id": "D-089",
       "date": "2026-12-01",
       "heading": "2026-12-01：編集操作のUndo／Redoを追加する",

@@ -286,10 +286,21 @@ async function main(){
   const savedHistoryState=()=>page.evaluate(()=>localStorage.getItem('uma-support-lab-runtime-umasim-v1'));
   const afterAdd=await savedHistoryState();
   const undo=page.locator('#app-shell [data-action="undo"]'),redo=page.locator('#app-shell [data-action="redo"]');
+  assert.equal(await undo.locator('.history-label').isVisible(),false,'D-090 desktop icon-only');
+  await page.setViewportSize({width:390,height:844});
+  const oldHistoryBox=await undo.boundingBox();
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  const scrolledHistoryBox=await undo.boundingBox(),navHistoryBox=await page.locator('.primary-nav').boundingBox();
+  assert.ok(scrolledHistoryBox.height>=44&&Math.abs(oldHistoryBox.y-scrolledHistoryBox.y)<=1);
+  assert.ok(scrolledHistoryBox.y+scrolledHistoryBox.height<=navHistoryBox.y+1);
+  assert.equal(await undo.locator('.history-label').isVisible(),true);
   await undo.click();
   assert.equal(await page.locator('[data-action="pick"][data-deck="main"][data-index="0"]').count(),1);
   await redo.click();
   assert.equal(await savedHistoryState(),afterAdd,'redo restores the entire saved card state');
+  await page.setViewportSize({width:1280,height:900});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  console.log('D090_PAGES_HISTORY_LAYOUT=PASS');
   // Newly introduced Phase 1 F-07: source-derived stage modifiers on the actual Pages card dialog.
   const livePerformance=await page.evaluate(cardId=>{
    const p=window.UmaDemoData.cardById[cardId].hintPerformanceByStage;

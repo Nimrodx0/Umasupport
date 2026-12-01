@@ -32,7 +32,9 @@
 
 ### 公開アプリ
 
-D-089（2026-12-01）：Undo／Redo公開版 `20261201-ui-history-1`。[#619](https://github.com/Nimrodx0/Umasupport/pull/619) の全6CI、[Core回帰・1440/390/320px](https://github.com/Nimrodx0/Umasupport/actions/runs/46541217685)成功。50操作のセッション履歴・自動保存・入力欄標準Undo・分岐と再読込を検証。公開29資産一致と既存機能受入は上表。Undo／Redoの公開直接操作試験を追加したが、その追加試験の結果は未確認。
+D-090（2026-12-01）：狭幅編成の履歴固定・PC小アイコン・狭幅編集モーダルの下端操作。候補版 `20261201-ui-history-2`。固定位置・タップ寸法・ナビとの分離・履歴操作の回帰を追加。CI・公開受入未確認。
+
+D-089（2026-12-01）：Undo／Redo公開版 `20261201-ui-history-1`。[#619](https://github.com/Nimrodx0/Umasupport/pull/619) の全6CI、[Core回帰・1440/390/320px](https://github.com/Nimrodx0/Umasupport/actions/runs/46541217685)成功。50操作のセッション履歴・自動保存・入力欄標準Undo・分岐と再読込を検証。公開29資産一致と既存機能受入は上表。[#620](https://github.com/Nimrodx0/Umasupport/pull/620) を統合し、[公開直接操作試験](https://github.com/Nimrodx0/Umasupport/actions/runs/46545501256) 成功（D089_PAGES_UNDO_REDO=PASS）。
 
 D-088（2026-12-01）：モーダルを一段ずつ閉じる。`20261201-ui-modal-1`、[#618](https://github.com/Nimrodx0/Umasupport/pull/618) 全6CI・[公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46540901301)成功。多段遷移・親状態復帰・閉鎖手段・保存不変の固定Chromium回帰成功。
 
