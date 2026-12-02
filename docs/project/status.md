@@ -90,4 +90,4 @@ D-080：4カード20件と安心沢刺々美の現行特殊イベント1410（�
 
 ### 新カード取得障害の改修候補（2026-12-02 UTC）
 
-[#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625)、[初回実新カード日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/46754509685)：568/572カード、10150が原因未分類で停止、30325/30326/30327は未試行。固定診断メタデータ、カード局所異常の隔離、日次結果区分を追加する候補。実際の原因・再取得・増分公開・実ブラウザ受入は未確認。
+[#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625)、[初回実新カード日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/46754509685)：568/572カード、10150が原因未分類で停止、30325/30326/30327は未試行。固定診断メタデータ、カード局所異常の隔離、日次結果区分を追加し、旧10150行のSHAに限定した一度の診断再試行を設定する候補。実際の原因・再取得・増分公開・実ブラウザ受入は未確認。

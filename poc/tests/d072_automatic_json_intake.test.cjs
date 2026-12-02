@@ -166,3 +166,18 @@ test('card-local failure is durable and later cards continue without weakening g
  a.equal(h.outcome,'action-required');a.match(h.alerts[0],/card-json-parse/);
  a.equal(health({ledger:f.ledger(),queue,auto:r,report:{branchWritten:true,selectedIds:['39996']}}).outcome,'partial-publication');
 });
+
+test('diagnostic retry is restricted to exact old unknown row and is not generic retry permission',()=>{
+ const {diagnosticRetry,due}=require('../src/d077_intake_recovery.cjs'),{digest}=require('../src/event_release_gate.cjs');
+ const row={cardId:'39995',sourcePin:{commit:'a'.repeat(40),cardBlob:'b'.repeat(40),skillBlob:'c'.repeat(40)},status:'uncertain',packetSha256:null,failureCode:'unclassified',attempt:{count:1,startedAt:'2026-11-28T00:00:00.000Z',firstAt:'2026-11-28T00:00:00.000Z',nextAt:null}};
+ const now='2026-11-29T00:00:00.000Z',config={schemaVersion:1,approvals:[{cardId:row.cardId,rowSha256:digest(row),notBefore:now,reason:'bounded diagnosis after instrumenting'}]};
+ a.equal(diagnosticRetry(row,now,config),true);
+ a.equal(diagnosticRetry(row,'2026-11-28T23:59:59.000Z',config),false);
+ a.equal(diagnosticRetry({...row,failureCode:'source-refused'},now,config),false);
+ a.equal(diagnosticRetry({...row,attempt:{...row.attempt,count:2}},now,config),false);
+ a.equal(diagnosticRetry({...row,diagnostic:{stage:'unknown',scope:'source',httpStatus:null}},now,config),false);
+ a.equal(due(row,now),false);
+ const actual={cardId:'10150',sourcePin:{commit:'38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc',cardBlob:'d74f056e56f196ed0fa2b4aa3dc4990343f70cf3',skillBlob:'0395cf1bc3bfc00c5ffe0764aea4e0fc502b0138'},status:'uncertain',packetSha256:null,attempt:{count:1,startedAt:'2026-12-01T21:57:30.757Z',nextAt:null,firstAt:'2026-12-01T21:57:30.757Z'},failureCode:'unclassified'};
+ a.equal(due(actual,'2026-12-02T16:05:00.000Z'),true);
+ a.equal(due({...actual,attempt:{...actual.attempt,count:2}},'2026-12-02T16:05:00.000Z'),false);
+});

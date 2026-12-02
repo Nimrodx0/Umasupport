@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "approvals": [
+    {
+      "cardId": "10150",
+      "rowSha256": "055cfba0153dd123316056d86d0184a7a9cbd6a9bc067abe431176b648069222",
+      "notBefore": "2026-12-02T16:04:13.000Z",
+      "reason": "User requested repair after #624/#625; one bounded diagnostic attempt after instrumentation, not a claim that the unknown failure has resolved. No explicit access refusal recorded; existing robots, HTTP stop and publication gates apply."
+    }
+  ]
+}
