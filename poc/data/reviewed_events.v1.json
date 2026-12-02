@@ -116904,6 +116904,261 @@
           ]
         }
       ]
+    },
+    {
+      "cardId": "30325",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30325:205",
+          "name": "いつものわたしは",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:202472",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "食らいつき"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30325:206",
+          "name": "いつかのわたしは",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30325:1359",
+          "name": "働き者、ダンツフレーム",
+          "type": "auto",
+          "rewards": []
+        },
+        {
+          "id": "gt-json:30325:1360",
+          "name": "思い出と指切りげんまん",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30325:1359"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:204002",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "意地っ張り"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30325:1361",
+          "name": "大胆ふんわり計画",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30325:1360"
+              }
+            ]
+          },
+          "rewards": [
+            {
+              "skillId": "skill:203221",
+              "kind": "hint",
+              "level": 1,
+              "verifiedSkillName": "影従打破"
+            },
+            {
+              "skillId": "skill:204821",
+              "kind": "hint",
+              "level": 2,
+              "verifiedSkillName": "好循環"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "30326",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30326:69",
+          "name": "//要検証",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30326:70",
+          "name": "//絶対欲しい",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:200472",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "ペースキープ"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30326:1362",
+          "name": "unknownの追跡",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30326:1363",
+          "name": "iterationの共鳴",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30326:1362"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:203252",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "急襲"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30326:1364",
+          "name": "observerの憧憬",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30326:1363"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:202421",
+                  "kind": "hint",
+                  "level": 2,
+                  "verifiedSkillName": "無我夢中"
+                },
+                {
+                  "skillId": "skill:204781",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "最適解"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:202561",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "一発必中"
+                },
+                {
+                  "skillId": "skill:204781",
+                  "kind": "hint",
+                  "level": 2,
+                  "verifiedSkillName": "最適解"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

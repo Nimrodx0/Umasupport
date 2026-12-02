@@ -3129,6 +3129,456 @@
         "kind": "original-factual-description",
         "reason": "Owner approved correct direct GameTora source facts. Source explicitly marks choices immaterial, single unlabeled reward result, special-trigger; skill-path only, no source choice prose, raw JSON or images. No independent game verification or third-party permission asserted."
       }
+    },
+    {
+      "cardId": "30325",
+      "eventId": "gt-json:30325:205",
+      "eventSha256": "bd530bb5d135cd8dfc0219f78016be80ae1c07b60c67fcb61a3666c7bab15fbc",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30325",
+      "eventId": "gt-json:30325:206",
+      "eventSha256": "d42d93c35a43ccf737c06081708b6a52d54b2dbd20ec9ad490eb88185c4c9beb",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30325",
+      "eventId": "gt-json:30325:1359",
+      "eventSha256": "5fa50a6a5d2f10cf2bf8bcce996227f6fa5f9ce8ac830df37993e3f9f0ec7d05",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30325",
+      "eventId": "gt-json:30325:1360",
+      "eventSha256": "84ad7fb034c4f7a002f8b53e63c1bbaf0e726316d686c5979286e50d6aad25ec",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30325",
+      "eventId": "gt-json:30325:1361",
+      "eventSha256": "f0bfa351c3b9aa9e96244441cb1714cc3adbe4f19920de63fee412cd77c356c3",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30326",
+      "eventId": "gt-json:30326:69",
+      "eventSha256": "27c86b59ae608e0553174b47a2aa595cd46c0756fd864e522c3dac8559f2c974",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30326",
+      "eventId": "gt-json:30326:70",
+      "eventSha256": "337e59b76bf30f14b7fe8400ba318cc68105564736d3c3a09bdd051a4fdff266",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30326",
+      "eventId": "gt-json:30326:1362",
+      "eventSha256": "fb2c0216c25b9d37d4f08fb8f5ec164ee9bb2d8a8aaad59df0783bffa7a1ea4d",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30326",
+      "eventId": "gt-json:30326:1363",
+      "eventSha256": "4832126df0c2f2c295c65459a58cb1639b8e7164b112b2f247815a248650d947",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30326",
+      "eventId": "gt-json:30326:1364",
+      "eventSha256": "8fc4a0fff4e3b0a4b5810799aad30f751d3bd3f630039f9628d406f0ff977ec7",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/mee1080/umasim/blob/38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
     }
   ]
 }
