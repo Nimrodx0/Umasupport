@@ -4,6 +4,7 @@
 const crypto=require('node:crypto');
 const {canonicalSupportUrl}=require('./official_gametora_new_card_locator.cjs');
 const fail=s=>{throw Error('GameTora card JSON: '+s);};
+class EventsNotListed extends Error{constructor(){super('GameTora card JSON: empty event collection or event data not listed');}}
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const own=(x,k)=>Object.hasOwn(x,k);
 const positive=x=>Number.isSafeInteger(x)&&x>0;
@@ -147,12 +148,19 @@ function inspectCardJson({body,cardId,sourceUrl,buildId}={}){
  const url=cardJsonUrl({cardId,sourceUrl,buildId});
  if(typeof body!=='string'||Buffer.byteLength(body)>512000)fail('response size/type');
  let root,doc;
- try{root=JSON.parse(body);doc=JSON.parse(root.pageProps.eventData.ja);}catch{fail('invalid nested event JSON');}
- const p=root.pageProps;
- if(!obj(p)||!obj(p.eventData)||typeof p.eventData.ja!=='string'||
-    String(p.sourceData?.support_id)!==cardId||
-    own(p.itemData||{},'support_id')&&String(p.itemData.support_id)!==cardId||
-    !obj(doc)||Object.keys(doc).some(k=>!categories.has(k)))fail('card identity or category drift');
+ try{root=JSON.parse(body);}catch{fail('invalid nested event JSON');}
+ const p=root?.pageProps;
+ if(!obj(p)||!obj(p.sourceData)||String(p.sourceData.support_id)!==cardId||
+    own(p.itemData||{},'support_id')&&String(p.itemData.support_id)!==cardId)fail('card identity or category drift');
+ // Only a successfully decoded, identity-verified card may enter the
+ // unpublished-event wait state. Malformed non-empty data stays anomalous.
+ if(p.eventData==null)throw new EventsNotListed();
+ if(!obj(p.eventData))fail('card identity or category drift');
+ if(p.eventData.ja==null||p.eventData.ja==='')throw new EventsNotListed();
+ if(typeof p.eventData.ja!=='string')fail('card identity or category drift');
+ try{doc=JSON.parse(p.eventData.ja);}catch{fail('invalid nested event JSON');}
+ if(doc===null)throw new EventsNotListed();
+ if(!obj(doc)||Object.keys(doc).some(k=>!categories.has(k)))fail('card identity or category drift');
  const events=[],seen=new Set(),titles=new Set();
  for(const [category,records] of Object.entries(doc)){
   if(!Array.isArray(records)||records.length>60)fail('invalid category');
@@ -176,7 +184,7 @@ function inspectCardJson({body,cardId,sourceUrl,buildId}={}){
     historyCount:e.history?.length||0,eventType:typeof e.type==='string'&&CODE.test(e.type)?e.type:null,meaninglessChoices:e.meaningless_choices===true,groups,blockers});
   }
  }
- if(!events.length)fail('empty event collection is not verified no-events');
+ if(!events.length)throw new EventsNotListed();
  if(events.length>100)fail('event cap');
  return {dataKind:'gametora-card-json-private-observation',schemaVersion:1,
   cardId,buildId,sourceUrl,jsonUrl:url,bodySha256:sha(body),bodyBytes:Buffer.byteLength(body),
@@ -257,4 +265,4 @@ function legacyCompare(observation,card){
   rows,unmatchedOldEventIds:card.events.filter(e=>!used.has(e.id)).map(e=>e.id),
   publicationApproved:false,fullGameSemanticsVerified:false};
 }
-module.exports={cardJsonUrl,extractBuildId,inspectCardJson,comparisonRoutes,legacyCompare};
+module.exports={EventsNotListed,cardJsonUrl,extractBuildId,inspectCardJson,comparisonRoutes,legacyCompare};

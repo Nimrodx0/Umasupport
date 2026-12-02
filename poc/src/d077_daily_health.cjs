@@ -1,5 +1,5 @@
 'use strict';
-const {exhausted,activeRefusal,retryable,hardRefusal}=require('./d077_intake_recovery.cjs');
+const {exhausted,activeRefusal,retryable,hardRefusal,diagnosticApproval}=require('./d077_intake_recovery.cjs');
 const ACCEPTANCE='umasupport/data-acceptance';
 const title='Event data automatic update: action required';
 function health({ledger,queue,auto,report,now=new Date().toISOString()}){
@@ -11,7 +11,7 @@ function health({ledger,queue,auto,report,now=new Date().toISOString()}){
   if(r?.status==='reserved')alerts.push(q.cardId+': interrupted reservation; inspect prior run');
   else if(r&&retryable(r)&&exhausted(r,now))alerts.push(q.cardId+': retry exhausted or legacy/manual retry required');
   else if(r&&hardRefusal(r)&&!activeRefusal({rows:[r]})&&exhausted(r,now))alerts.push(q.cardId+': cleared refusal; individual recovery required');
-  else if(r?.status==='uncertain'&&!retryable(r)&&!hardRefusal(r))alerts.push(q.cardId+': '+(r.failureCode??'unknown failure')+(r.diagnostic?' / '+r.diagnostic.stage+' / '+r.diagnostic.scope+(r.diagnostic.httpStatus===null?'':' / HTTP '+r.diagnostic.httpStatus):''));
+  else if(r?.status==='uncertain'&&!retryable(r)&&!hardRefusal(r)&&!(diagnosticApproval(r)&&!exhausted(r,now)))alerts.push(q.cardId+': '+(r.failureCode??'unknown failure')+(r.diagnostic?' / '+r.diagnostic.stage+' / '+r.diagnostic.scope+(r.diagnostic.httpStatus===null?'':' / HTTP '+r.diagnostic.httpStatus):''));
   else if(['held','candidate-validation-held','catalog-drift','packet-unavailable-or-invalid','skill-dictionary-unavailable-or-invalid','skill-id-unresolved','ready-for-independent-review'].includes(q.status))alerts.push(q.cardId+': '+q.status);
  }
  for(const id of report?.heldIds??[])alerts.push(id+': candidate release preflight held');

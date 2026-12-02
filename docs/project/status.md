@@ -9,10 +9,10 @@
 | 対象 | 確認日・版・範囲 |
 | --- | --- |
 | 公開アプリ | 2026-12-01、D-089、main `b51c0fef`、版 `20261201-ui-history-1`。[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46543835579)、通常入口・29資産SHA一致・[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46543837509)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46543837464)成功。履歴の直接操作はPR段階の1440/390/320px Chromiumで確認済み。 |
-| 公開イベント | 2026-11-30、D-080で専用DB revision 4（568カード・2,542件）、[公開Raw・Chromium受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46337644823)成功。 |
-| 実行時辞書・名簿 | 2026-11-30の[公開適性受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46343958653)で572カード・894スキル、404比較研究ラベル採用・照合保留0。金白は新系列1件を保留。イベントDBの568カードとは別。 |
+| 公開イベント | 2026-12-03 JST、専用DB revision 6（571カード・2,555件）、[公開Raw・Chromium受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)成功。新SSR3枚13件増分。Rビリーヴ10150未収録。 |
+| 実行時辞書・名簿 | 2026-11-30の[公開適性受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46343958653)で572カード・894スキル、404比較研究ラベル採用・照合保留0。金白は新系列1件を保留。イベントDBの571カードとは別。 |
 | 固定スキル研究 | 2026-11-25、D-052～D-059。固定881スキル・566カード、GlobalSim v77等の限定モデル。 [P2](../plans/skill-conditions/p2.md)・[P3](../plans/skill-conditions/p3.md) |
-| 自動更新 | 2026-11-28 D-076～D-078の合成・本番対象0件の検証。11-29の[日次取得監視](https://github.com/Nimrodx0/Umasupport/actions/runs/46263068649)・[上流監視](https://github.com/Nimrodx0/Umasupport/actions/runs/46261199640)は成功。実新カード増分の成功とは別。 |
+| 自動更新 | [PR #626](https://github.com/Nimrodx0/Umasupport/pull/626)・[#627](https://github.com/Nimrodx0/Umasupport/pull/627)統合、[実新カード取得・増分公開・公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)でSSR3枚成功。10150はカードJSON解析保留。D-091の未掲載日次再試行とGameTora単独出典の改修候補は検証待ち。汎用動的一覧発見は未完成。 |
 
 ## 現在の到達点と残る課題
 
@@ -93,3 +93,5 @@ D-080：4カード20件と安心沢刺々美の現行特殊イベント1410（�
 [#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625)、[初回実新カード日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/46754509685)：568/572カード、10150が原因未分類で停止、30325/30326/30327は未試行。固定診断メタデータ、カード局所異常の隔離、日次結果区分を追加し、旧10150行のSHAに限定した一度の診断再試行を設定する候補。実際の原因・再取得・増分公開・実ブラウザ受入は未確認。
 
 2026-12-02 UTC：PR #626 の[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46923237582)・[文書CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46923237244)成功、main `1a009cc4` に統合。[実新カードrun](https://github.com/Nimrodx0/Umasupport/actions/runs/46986971210) は10150 `listing-parse / source` で失敗、異常を失敗表示できた。4枚のGameTora正規ページを個別確認し、対象リンク陽性の独立採用と確認済みURLによる限定復旧を改修候補とした。公開DB revision 4、568カード・2542イベントは未更新。汎用動的一覧の解決と実収録は未確認。
+
+2026-12-03 JST：#627のCI・main統合・公開受入成功。DB revision 6（571枚、2555件）。D-091利用者再確認：Rビリーヴのイベント未掲載は初回個別JSON取得日12月3日から12月10日まで日次再試行、以後異常保留。他サイト参照・補完廃止。新しい未掲載判定と旧行の限定再試行設定は改修候補、CI・実再取得は未確認。

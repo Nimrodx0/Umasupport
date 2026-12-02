@@ -244,7 +244,7 @@ jobs:
             const rows=require('./poc/src/direct_pending_review.cjs').describePending(next,require('./poc/config/direct-event-pending-review.v1.json'));
             const attempts=new Map(eventPlan.attemptStates.map(r=>[r.cardId,r]));
             const recovery=require('./poc/src/d077_intake_recovery.cjs');
-            for(const row of rows){const a=attempts.get(row.cardId);if(a){row.currentStatus='json-attempt-'+a.status;row.reasonCodes=[...row.reasonCodes,'see-attempt-recovery-state'];if(a.diagnostic)row.reasonCodes.push(a.diagnostic.stage+' / '+a.diagnostic.scope+(a.diagnostic.httpStatus===null?'':' / HTTP '+a.diagnostic.httpStatus));if(a.attempt){row.reasonCodes.push('attempt '+a.attempt.count+'/'+recovery.limit(a));if(a.attempt.nextAt&&!recovery.exhausted(a,new Date().toISOString()))row.reasonCodes.push('next '+a.attempt.nextAt);}}}
+            for(const row of rows){const a=attempts.get(row.cardId);if(a){row.currentStatus='json-attempt-'+a.status;row.reasonCodes=[...row.reasonCodes,'see-attempt-recovery-state'];if(a.absenceReason)row.reasonCodes.push(a.absenceReason);if(a.diagnostic)row.reasonCodes.push(a.diagnostic.stage+' / '+a.diagnostic.scope+(a.diagnostic.httpStatus===null?'':' / HTTP '+a.diagnostic.httpStatus));if(a.attempt){row.reasonCodes.push('attempt '+a.attempt.count+'/'+recovery.limit(a));if(a.attempt.nextAt&&!recovery.exhausted(a,new Date().toISOString()))row.reasonCodes.push('next '+a.attempt.nextAt);}}}
             const reviews=new Map(reviewQueue.rows.map(r=>[r.cardId,r]));
             for(const row of rows){const v=reviews.get(row.cardId);if(v&&v.packetSha256){row.currentStatus='json-review-'+v.status;row.observedEvents=v.eventCount;row.reasonCodes=[...new Set([...row.reasonCodes,...v.reasonCodes])];}}
             core.info('DIRECT_PENDING_REVIEW='+JSON.stringify(rows));
@@ -260,7 +260,7 @@ jobs:
             const lines=[
               'This is an automated, **metadata-only** pending ledger for newly added UmaSim support cards.',
               'Event text, choice descriptions, source JSON, private drafts and copyrighted prose are not stored here.',
-              'D067: GameTora original site is the new-card source. GameWith is consulted only for specific flagged facts. Historical ledger repository and existing rows retain old observations, not current availability.',
+              'D091: GameTora original site is the sole event-content source, including exceptions. Other sites are not used. Historical ledger repository and existing rows retain old observations, not current availability.',
               'A successfully converted card stays pending until actually appended under the separate approval gate.',
               ...(direct?['**Direct source review pending. This job attempts only new, unattempted IDs. Current review status is separate from historical GitHub observations. Observed event counts are not game coverage or publication.**']:[]),
               'D069 preflight: '+eventPlan.status+'; planned sequential batches: '+(eventPlan.batches.map(b=>b.join(', ')).join(' / ')||'none')+

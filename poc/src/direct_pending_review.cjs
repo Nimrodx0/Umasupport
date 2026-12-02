@@ -41,7 +41,7 @@ function planEventDrivenIntake({previous,next,review,sourcePin,policy}={}){
  assert(sourcePin&&Object.keys(sourcePin).sort().join(',')==='cardBlob,commit'&&
   [sourcePin.commit,sourcePin.cardBlob].every(x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x)),
   'Invalid immutable UmaSim roster coordinates');
- assert(policy?.decision==='D-067'&&policy.sourceVisitLimitPerInvocation===2&&
+ assert(policy?.decision==='D-067'&&policy.manualExceptionSource==='GameTora-original-site'&&policy.sourceVisitLimitPerInvocation===2&&
   policy.automaticScheduledSiteAccessAllowed===true&&policy.automaticPublicationAllowed===false,
   'D072 intake/publication policy gate mismatch');
  const priorIds=new Set(previous.cards.map(x=>x.cardId));

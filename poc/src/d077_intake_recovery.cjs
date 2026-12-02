@@ -14,14 +14,16 @@ const hardRefusal=r=>r.failureCode==='source-refused'||r.failureCode==='rate-lim
 // Individual, one-shot diagnostic retry for an exact legacy unknown row.
 // No generic unknown retry or refusal clearance. The old row digest changes
 // on reservation; a second unknown failure cannot consume this again.
-function diagnosticRetry(r,now,config=require('../config/d077-diagnostic-retries.v1.json')){
+function diagnosticApproval(r,config=require('../config/d077-diagnostic-retries.v1.json')){
  if(config?.schemaVersion!==1||!Array.isArray(config.approvals)||config.approvals.some(x=>!x||
  Object.keys(x).sort().join(',')!=='cardId,notBefore,reason,rowSha256'||
  !/^[1-9]\d{4}$/.test(x.cardId)||!/^[a-f0-9]{64}$/.test(x.rowSha256)||!date(x.notBefore)||
  typeof x.reason!=='string'||!x.reason.trim()||x.reason.length>1000)||
  new Set(config.approvals.map(x=>x.rowSha256)).size!==config.approvals.length)throw Error('D077 invalid diagnostic retry approval');
- return r.status==='uncertain'&&r.failureCode==='unclassified'&&!r.retry&&(!r.diagnostic||r.diagnostic.stage==='listing-parse'&&r.diagnostic.scope==='source'&&r.diagnostic.httpStatus===null)&&
- config.approvals.some(x=>x.cardId===r.cardId&&x.rowSha256===digest(r)&&Date.parse(now)>=Date.parse(x.notBefore));
+ return r.status==='uncertain'&&r.failureCode==='unclassified'&&!r.retry&&(!r.diagnostic||r.diagnostic.stage==='listing-parse'&&r.diagnostic.scope==='source'&&r.diagnostic.httpStatus===null||r.diagnostic.stage==='card-json-parse'&&r.diagnostic.scope==='card'&&r.diagnostic.httpStatus===null)?
+ config.approvals.find(x=>x.cardId===r.cardId&&x.rowSha256===digest(r))??null:null;
+}
+function diagnosticRetry(r,now,config){const a=diagnosticApproval(r,config);return !!a&&Date.parse(now)>=Date.parse(a.notBefore);
 }
 const due=(r,now,clearances)=>r.attempt&&!exhausted(r,now)&&(retryable(r)&&Date.parse(r.attempt.nextAt)<=Date.parse(now)||hardRefusal(r)&&!activeRefusal({rows:[r]},clearances)||diagnosticRetry(r,now));
 function validAttempt(r){
@@ -32,6 +34,9 @@ function validAttempt(r){
 }
 function reserve(old,now){
  if(!date(now)||old&&!due(old,now))throw Error('D077 retry not due');
+ // Row-bound migration: exclude earlier listing failures from the daily
+ // absence window. The exact prior row remains in Git state history.
+ if(old?.diagnostic?.stage==='card-json-parse'&&diagnosticRetry(old,now))return {count:2,startedAt:now,nextAt:null,firstAt:old.attempt.startedAt};
  return {count:(old?.attempt.count??0)+1,startedAt:now,nextAt:null,...(!old?{firstAt:now}:old.attempt.firstAt?{firstAt:old.attempt.firstAt}:{})};
 }
 function finish(row,result,now,retryAfter=null){
@@ -49,4 +54,4 @@ function activeRefusal(ledger,clearances=require('../config/d077-source-resume.v
 function cooldown(ledger,now){
  return ledger.rows.some(r=>r.failureCode==='rate-limited'&&r.attempt&&Date.parse(r.attempt.nextAt)>Date.parse(now));
 }
-module.exports={MAX,UNLISTED_MAX,limit,exhausted,date,retryable,diagnosticRetry,due,validAttempt,reserve,finish,activeRefusal,cooldown,hardRefusal};
+module.exports={MAX,UNLISTED_MAX,limit,exhausted,date,retryable,diagnosticApproval,diagnosticRetry,due,validAttempt,reserve,finish,activeRefusal,cooldown,hardRefusal};

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-03",
   "description": "Editorial status classification for historic owner decisions. Only primary records are authoritative; not a substitute for requirements or formal approval.",
   "source": "docs/decisions/log.md",
   "allowedStatuses": [
@@ -10,6 +10,18 @@
     "review-required"
   ],
   "entries": [
+    {
+      "id": "D-091",
+      "date": "2026-12-03",
+      "heading": "2026-12-03：イベント出典をGameToraのみに統一し、イベント未掲載も7日間再試行する",
+      "status": "current",
+      "relation": [],
+      "note": "GameTora掲載事実のみをイベント採用・疑義裁定の対象とする。他サイト参照・補完なし。イベント未掲載もD-078の7日間日次再試行、期限後は異常保留。既存公開履歴・UmaSim名簿/スキル辞書・安全/公開ゲート不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-091",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-091",
+      "reviewedAt": "2026-12-03"
+    },
     {
       "id": "D-090",
       "date": "2026-12-01",
@@ -160,13 +172,15 @@
       "id": "D-078",
       "date": "2026-11-28",
       "heading": "2026-11-28：未掲載カードは初回から7日後まで毎日再試行する",
-      "status": "current",
-      "relation": [],
-      "note": "未掲載のみ初回＋最大7回、日本時間の翌日から7日後まで日次再試行。一時障害・429の既存待機・停止条件を維持。",
+      "status": "qualified",
+      "relation": [
+        "D-091"
+      ],
+      "note": "未掲載のみ初回＋最大7回、日本時間の翌日から7日後まで日次再試行。一時障害・429の既存待機・停止条件を維持。 D-091でGameToraのみのイベント採用方針を一般化し、イベント未掲載もD-078の再試行対象とする。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-078",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-078",
-      "reviewedAt": "2026-11-28"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-091",
+      "reviewedAt": "2026-12-03"
     },
     {
       "id": "D-077",
@@ -228,13 +242,15 @@
       "id": "D-073",
       "date": "2026-11-28",
       "heading": "2026-11-28：正常なJSONの機械検証による採用と疑義の個別裁定",
-      "status": "current",
-      "relation": [],
-      "note": "正常なGameTora JSONの明示事実は機械検証で採用し、他サイト・HTMLとの一律照合を不要とする。未解釈の内部到達・欠損・矛盾は個別裁定。内容SHA・取得条件・公開根拠・非破壊・回帰を維持し、無審査公開とはしない。",
+      "status": "qualified",
+      "relation": [
+        "D-091"
+      ],
+      "note": "正常なGameTora JSONの明示事実は機械検証で採用し、他サイト・HTMLとの一律照合を不要とする。未解釈の内部到達・欠損・矛盾は個別裁定。内容SHA・取得条件・公開根拠・非破壊・回帰を維持し、無審査公開とはしない。 D-091でGameToraのみのイベント採用方針を一般化し、イベント未掲載もD-078の再試行対象とする。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-073",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-073",
-      "reviewedAt": "2026-11-28"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-091",
+      "reviewedAt": "2026-12-03"
     },
     {
       "id": "D-072",
@@ -266,13 +282,15 @@
       "id": "D-070",
       "date": "2026-11-27",
       "heading": "2026-11-27：吾妻R・SSRの掲載事実はGameToraを採用する",
-      "status": "current",
-      "relation": [],
-      "note": "10149・30323に限りGameTora掲載事実を編集上の採用基準とする。他サイトとの差異のみで保留しない。未掲載の追加・未解釈の進行条件・実ゲーム全件性・取得条件・D-068公開審査は別。",
+      "status": "qualified",
+      "relation": [
+        "D-091"
+      ],
+      "note": "10149・30323に限りGameTora掲載事実を編集上の採用基準とする。他サイトとの差異のみで保留しない。未掲載の追加・未解釈の進行条件・実ゲーム全件性・取得条件・D-068公開審査は別。 D-091でGameToraのみのイベント採用方針を一般化し、イベント未掲載もD-078の再試行対象とする。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-070",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-070",
-      "reviewedAt": "2026-11-27"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-091",
+      "reviewedAt": "2026-12-03"
     },
     {
       "id": "D-069",
@@ -310,13 +328,14 @@
       "relation": [
         "D-068",
         "D-069",
-        "D-070"
+        "D-070",
+        "D-091"
       ],
-      "note": "新カードだけをGameTora本体から直接取得・独自構造へ変換する方針を再採用。派生GitHubは既存固定版の履歴・照合に限定。UmaSim名簿と独立スキル辞書、GameWith個別疑義裁定、非破壊増分、取得条件・公開審査を維持する。 公開承認の単位はD-068で条件付き包括承認へ変更。 D-069はイベント駆動型の運用目標を追加し、現行の取得・公開ゲートは維持。 D-070は吾妻2枚のみGameTora掲載事実を採用基準とする。",
+      "note": "新カードだけをGameTora本体から直接取得・独自構造へ変換する方針を再採用。派生GitHubは既存固定版の履歴・照合に限定。UmaSim名簿と独立スキル辞書、GameWith個別疑義裁定、非破壊増分、取得条件・公開審査を維持する。 公開承認の単位はD-068で条件付き包括承認へ変更。 D-069はイベント駆動型の運用目標を追加し、現行の取得・公開ゲートは維持。 D-070は吾妻2枚のみGameTora掲載事実を採用基準とする。 D-091でGameToraのみのイベント採用方針を一般化し、イベント未掲載もD-078の再試行対象とする。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-067",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-070",
-      "reviewedAt": "2026-11-27"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-091",
+      "reviewedAt": "2026-12-03"
     },
     {
       "id": "D-066",
@@ -1082,25 +1101,29 @@
       "id": "D-035",
       "date": "2026-10-21",
       "heading": "2026-10-21：GameToraをDB基礎、GameWithを疑義裁定に使用（旧GameWith全面正本化を訂正）",
-      "status": "current",
-      "relation": [],
-      "note": "GT由来を基準としGameWithは個別疑義の補助裁定",
+      "status": "qualified",
+      "relation": [
+        "D-091"
+      ],
+      "note": "GT由来を基準としGameWithは個別疑義の補助裁定 D-091でGameToraのみのイベント採用方針を一般化し、イベント未掲載もD-078の再試行対象とする。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-035",
-      "assessmentBasis": "docs/decisions/log.md#decision-d-035",
-      "reviewedAt": "2026-11-10"
+      "assessmentBasis": "docs/decisions/log.md#decision-d-091",
+      "reviewedAt": "2026-12-03"
     },
     {
       "id": "D-036",
       "date": "2026-10-23",
       "heading": "2026-10-23：GameTora／GameWithを正とし、実ゲーム再現検証を収録条件にしない（ユーザー確定）",
-      "status": "review-required",
-      "relation": [],
-      "note": "原文と後続判断を照合するまで現行仕様と断定しない",
+      "status": "qualified",
+      "relation": [
+        "D-091"
+      ],
+      "note": "原文と後続判断を照合するまで現行仕様と断定しない D-091でGameToraのみのイベント採用方針を一般化し、イベント未掲載もD-078の再試行対象とする。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-036",
-      "assessmentBasis": null,
-      "reviewedAt": null
+      "assessmentBasis": "docs/decisions/log.md#decision-d-091",
+      "reviewedAt": "2026-12-03"
     },
     {
       "id": "D-037",
