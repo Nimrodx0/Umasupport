@@ -68,7 +68,7 @@ jobs:
           node-version: '22'
       - name: Verify metadata-only ledger and replay logic
         run: |
-          node --test poc/tests/derived_github_pending_ledger.test.cjs poc/tests/direct_pending_review.test.cjs poc/tests/d069_json_attempt_ledger.test.cjs poc/tests/d069_github_attempt_store.test.cjs poc/tests/d073_daily_proposal.test.cjs poc/tests/d074_daily_data.test.cjs poc/tests/d074_event_data_branch.test.cjs
+          node --test poc/tests/derived_github_pending_ledger.test.cjs poc/tests/direct_pending_review.test.cjs poc/tests/d069_json_attempt_ledger.test.cjs poc/tests/d069_github_attempt_store.test.cjs poc/tests/d069_card_json_transport.test.cjs poc/tests/d072_automatic_json_intake.test.cjs poc/tests/d073_daily_proposal.test.cjs poc/tests/d074_daily_data.test.cjs poc/tests/d074_event_data_branch.test.cjs
       - name: Read verified authoritative event snapshot
         uses: actions/github-script@v7
         with:
@@ -242,7 +242,7 @@ jobs:
             const rows=require('./poc/src/direct_pending_review.cjs').describePending(next,require('./poc/config/direct-event-pending-review.v1.json'));
             const attempts=new Map(eventPlan.attemptStates.map(r=>[r.cardId,r]));
             const recovery=require('./poc/src/d077_intake_recovery.cjs');
-            for(const row of rows){const a=attempts.get(row.cardId);if(a){row.currentStatus='json-attempt-'+a.status;row.reasonCodes=[...row.reasonCodes,'see-attempt-recovery-state'];if(a.attempt){row.reasonCodes.push('attempt '+a.attempt.count+'/'+recovery.limit(a));if(a.attempt.nextAt&&!recovery.exhausted(a,new Date().toISOString()))row.reasonCodes.push('next '+a.attempt.nextAt);}}}
+            for(const row of rows){const a=attempts.get(row.cardId);if(a){row.currentStatus='json-attempt-'+a.status;row.reasonCodes=[...row.reasonCodes,'see-attempt-recovery-state'];if(a.diagnostic)row.reasonCodes.push(a.diagnostic.stage+' / '+a.diagnostic.scope+(a.diagnostic.httpStatus===null?'':' / HTTP '+a.diagnostic.httpStatus));if(a.attempt){row.reasonCodes.push('attempt '+a.attempt.count+'/'+recovery.limit(a));if(a.attempt.nextAt&&!recovery.exhausted(a,new Date().toISOString()))row.reasonCodes.push('next '+a.attempt.nextAt);}}}
             const reviews=new Map(reviewQueue.rows.map(r=>[r.cardId,r]));
             for(const row of rows){const v=reviews.get(row.cardId);if(v&&v.packetSha256){row.currentStatus='json-review-'+v.status;row.observedEvents=v.eventCount;row.reasonCodes=[...new Set([...row.reasonCodes,...v.reasonCodes])];}}
             core.info('DIRECT_PENDING_REVIEW='+JSON.stringify(rows));
@@ -314,9 +314,11 @@ jobs:
             await health.reconcileIssue({github,...context.repo,alerts:state.alerts});
             if(state.alerts.length)core.warning(state.alerts.join('; '));
             if(state.temporary)core.notice('Temporary acquisition pause: '+auto.stopReason);
-            if(state.blocked)core.setFailed('Active source restriction; see actionable health Issue');
+            // Do not prevent browser acceptance of a successfully published subset.
+            // The summary and issue explicitly distinguish partial publication.
+            if(state.blocked||state.alerts.length&&!report.branchWritten)core.setFailed('Event update requires action; see health Issue');
             await core.summary.addHeading('Routine data handoff')
-              .addRaw('Status: '+report.status+'; selected: '+(report.selectedIds.join(', ')||'none')+
+              .addRaw('Outcome: '+state.outcome+'; status: '+report.status+'; selected: '+(report.selectedIds.join(', ')||'none')+
                 '; data ref written: '+report.branchWritten+'; public Raw verified: '+report.publicRawVerified+
                 '; no main write or Pages deployment. Pending Issue reconciles on next run.').write();
 

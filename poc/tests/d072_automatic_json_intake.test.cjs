@@ -147,3 +147,22 @@ test('network failures retain 24/48/96-hour intervals and four total attempts',a
  a.equal(f.ledger().rows[0].attempt.count,4);
  f.advance(1000);a.equal((await runAutomatic(args)).sourceRequestsPerformed,false);
 });
+
+test('card-local failure is durable and later cards continue without weakening global stop',async()=>{
+ const f=fixture(['39995','39996','39997']);
+ const {annotate}=require('../src/d069_card_json_transport.cjs');
+ const r=await runAutomatic({...f.args,observerFactory:()=>async ([id])=>{
+  if(id==='39995')throw annotate(Error('private raw content'),'card-json-parse','card');
+  return [{cardId:id,status:'not-listed'}];
+ }});
+ a.deepEqual(r.attemptedIds,['39995','39996','39997']);a.equal(r.stopReason,null);
+ a.deepEqual(r.cardFailures,[{cardId:'39995',failureCode:'unclassified',diagnostic:{stage:'card-json-parse',scope:'card',httpStatus:null}}]);
+ a.deepEqual(f.ledger().rows[0].diagnostic,r.cardFailures[0].diagnostic);
+ a.equal(f.ledger().rows[0].attempt.nextAt,null);
+ a.doesNotMatch(JSON.stringify(f.ledger()),/private raw content/);
+ const {health}=require('../src/d077_daily_health.cjs');
+ const queue={rows:[{cardId:'39995',status:'uncertain'}]};
+ const h=health({ledger:f.ledger(),queue,auto:r});
+ a.equal(h.outcome,'action-required');a.match(h.alerts[0],/card-json-parse/);
+ a.equal(health({ledger:f.ledger(),queue,auto:r,report:{branchWritten:true,selectedIds:['39996']}}).outcome,'partial-publication');
+});

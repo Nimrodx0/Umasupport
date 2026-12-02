@@ -10,6 +10,27 @@ class TransportFailure extends Error{
 function failureCode(e){
  return e instanceof TransportFailure&&['network-transient','source-refused','rate-limited'].includes(e.code)?e.code:'unclassified';
 }
+// Only fixed stage names and numeric HTTP status are retained. Never expose
+// exception text, URL, response content, build ID or identifying titles.
+const stages=new Set(['robots','listing-fetch','listing-parse','card-locator','bootstrap-fetch','bootstrap-parse','card-json-fetch','card-json-parse','packet-conversion','response-contract','unknown']);
+const details=new WeakMap();
+function annotate(e,stage,scope='source',httpStatus=null){
+ if(!(e instanceof Error))e=new Error('Observation failed');
+ if(!details.has(e))details.set(e,{stage,scope,httpStatus});
+ return e;
+}
+function diagnostic(e){
+ const d=details.get(e);
+ return d?{...d}:{stage:'unknown',scope:'source',httpStatus:null};
+}
+function validDiagnostic(d){
+ return !!d&&Object.keys(d).sort().join(',')==='httpStatus,scope,stage'&&stages.has(d.stage)&&
+ ['source','card'].includes(d.scope)&&(d.httpStatus===null||Number.isInteger(d.httpStatus)&&d.httpStatus>=100&&d.httpStatus<=599)&&
+ (d.scope!=='card'||['card-json-parse','packet-conversion'].includes(d.stage));
+}
+function phase(stage,fn,scope='source'){
+ try{return fn();}catch(e){throw annotate(e,stage,scope);}
+}
 function retryAfter(e){return e instanceof TransportFailure?e.notBefore:null;}
 function parseRetryAfter(value,now=Date.now()){
  if(typeof value!=='string'||!value.trim())return null;
@@ -74,7 +95,9 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
   if(!Array.isArray(ids)||ids.length>2||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!ID.test(id)))fail('target scope');
   if(!ids.length)return [];
   let robots=automaticAuthorized?session?.robots??null:null,requests=0;
-  async function read(url,type,cap){
+  async function read(url,type,cap,stage){
+   let status=null;
+   try{
    const u=new URL(url);
    if(u.origin!==ORIGIN||u.search||u.hash||u.username||u.password||++requests>5)fail('request scope');
    if(url!==ROBOTS)checkRobots(robots,u.pathname);
@@ -83,6 +106,7 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
    let r;
    try{r=await fetchImpl(url,{method:'GET',redirect:'manual',credentials:'omit',signal:AbortSignal.timeout(20000),headers:{'User-Agent':PRODUCT+'/0.1'}});}
    catch(e){if(e instanceof TypeError||e?.name==='TimeoutError')throw new TransportFailure('network-transient');throw e;}
+   status=r.status;
    if(r.status===429)throw new TransportFailure('rate-limited',parseRetryAfter(r.headers.get('retry-after')));
    if([401,403,451].includes(r.status))throw new TransportFailure('source-refused');
    if(r.status>=500&&r.status<=599)throw new TransportFailure('network-transient',parseRetryAfter(r.headers.get('retry-after')));
@@ -93,23 +117,31 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
    catch(e){if(e instanceof TypeError||['TimeoutError','AbortError'].includes(e?.name))throw new TransportFailure('network-transient');throw e;}
    finally{await rd.cancel().catch(()=>{});}
    return Buffer.concat(chunks).toString('utf8');
+   }catch(e){throw annotate(e,stage,'source',Number.isInteger(status)&&status>=100&&status<=599?status:null);}
   }
-  if(robots===null)robots=await read(ROBOTS,'text/plain',100000);
-  const hrefs=automaticAuthorized&&session?session.hrefs:listingLinks(await read(LISTING,'text/html',3000000),knownIds);
+  if(robots===null)robots=await read(ROBOTS,'text/plain',100000,'robots');
+  const listingHtml=automaticAuthorized&&session?null:await read(LISTING,'text/html',3000000,'listing-fetch');
+  const hrefs=automaticAuthorized&&session?session.hrefs:phase('listing-parse',()=>listingLinks(listingHtml,knownIds));
   if(automaticAuthorized&&!session)session={robots,hrefs,buildId:null};
-  const pages=resolveListedPages({targetCardIds:ids,hrefs});
+  const pages=phase('card-locator',()=>resolveListedPages({targetCardIds:ids,hrefs}));
   let buildId=automaticAuthorized?session.buildId:null;
   const result=[];
   for(const p of pages){
    if(p.status!=='listed'){result.push({cardId:p.cardId,status:'not-listed'});continue;}
-   if(buildId===null)buildId=extractBuildId({html:await read(p.url,'text/html',512000),cardId:p.cardId,sourceUrl:p.url});
+   if(buildId===null){
+    const html=await read(p.url,'text/html',512000,'bootstrap-fetch');
+    buildId=phase('bootstrap-parse',()=>extractBuildId({html,cardId:p.cardId,sourceUrl:p.url}));
+   }
    if(automaticAuthorized)session.buildId=buildId;
-   const body=await read(cardJsonUrl({cardId:p.cardId,sourceUrl:p.url,buildId}),'application/json',512000);
+   const jsonUrl=phase('card-locator',()=>cardJsonUrl({cardId:p.cardId,sourceUrl:p.url,buildId}));
+   const body=await read(jsonUrl,'application/json',512000,'card-json-fetch');
    // Validate immediately before even considering the next card.
-   inspectCardJson({body,cardId:p.cardId,sourceUrl:p.url,buildId});
+   // A successful, scoped HTTP read with a card-specific invalid JSON is
+   // isolated. Shared listing/bootstrap, HTTP and access failures stop.
+   phase('card-json-parse',()=>inspectCardJson({body,cardId:p.cardId,sourceUrl:p.url,buildId}),'card');
    result.push({cardId:p.cardId,status:'json',sourceUrl:p.url,buildId,body});
   }
   return result;
  };
 }
-module.exports={checkRobots,listingLinks,createObserver,failureCode,retryAfter,parseRetryAfter};
+module.exports={checkRobots,listingLinks,createObserver,failureCode,retryAfter,parseRetryAfter,annotate,diagnostic,validDiagnostic};

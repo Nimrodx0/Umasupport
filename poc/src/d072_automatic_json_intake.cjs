@@ -15,14 +15,23 @@ async function runAutomatic({plan,sourcePin,policy,existingCatalog,store,loadSki
  const skillText=await loadSkillText();
  if(gitBlobSha(skillText)!==sourcePin.skillBlob)throw Error('UmaSim skill blob mismatch');
  const observer=observerFactory({automaticAuthorized:true,knownIds:existingCatalog.cards.map(c=>c.cardId)});
- const attemptedIds=[];let stopReason=null;
+ const attemptedIds=[],cardFailures=[];let stopReason=null;
+ const finish=(failureCode)=>({...report(attemptedIds,stopReason),...(failureCode?{failureCode}:{}),...(cardFailures.length?{cardFailures}: {})});
  for(const cardId of ids){
   // Yield before runner timeout, without reserving the remaining cards.
   if(Date.parse(clock())-Date.parse(now)>8*60000){stopReason='time-budget-deferred';break;}
   const result=await runBatch({plan,sourcePin,policy,existingCatalog,skillText,store,targetIds:[cardId],observeBatch:observer,automatic:true,now:clock()});
   attemptedIds.push(...result.selectedIds);
-  if(result.stopReason){stopReason=result.stopReason;const code=result.results[0]?.failureCode;if(code!=='source-refused')return {...report(attemptedIds,stopReason),failureCode:code};break;}
+  if(result.stopReason){
+   const row=result.results[0],code=row?.failureCode;
+   // Only a specifically classified card-local parse/conversion failure
+   // can be isolated. All HTTP, access, shared and unknown failures stop.
+   if(code==='unclassified'&&row?.diagnostic?.scope==='card'){
+    cardFailures.push({cardId,failureCode:code,diagnostic:row.diagnostic});continue;
+   }
+   stopReason=result.stopReason;if(code!=='source-refused')return finish(code);break;
+  }
  }
- return report(attemptedIds,stopReason);
+ return finish();
 }
 module.exports={runAutomatic};

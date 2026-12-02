@@ -57,3 +57,21 @@ test('robots only applies matching product group, longest rule and Allow tie',()
  a.doesNotThrow(()=>checkRobots('User-agent: *\nDisallow: /public\nAllow: /public','/public'));
  a.throws(()=>checkRobots('User-agent: *\nDisallow: /%7Euser','/~user'));
 });
+
+test('diagnostics isolate only validated card JSON parse and never expose response text',async()=>{
+ const {diagnostic,failureCode}=require('../src/d069_card_json_transport.cjs');
+ const bad=fixture({[jsonUrl('39999')]:['application/json','private-source-text']});
+ await a.rejects(bad.observe(['39999']),e=>{
+  a.deepEqual(diagnostic(e),{stage:'card-json-parse',scope:'card',httpStatus:null});
+  a.equal(failureCode(e),'unclassified');a.doesNotMatch(JSON.stringify(diagnostic(e)),/private-source/);return true;
+ });
+ const refused=fixture({[jsonUrl('39999')]:['application/json','private',403]});
+ await a.rejects(refused.observe(['39999']),e=>{
+  a.deepEqual(diagnostic(e),{stage:'card-json-fetch',scope:'source',httpStatus:403});
+  a.equal(failureCode(e),'source-refused');return true;
+ });
+ const listingFailure=fixture({[list]:['text/html','<html>private</html>']});
+ await a.rejects(listingFailure.observe(['39999']),e=>{
+  a.deepEqual(diagnostic(e),{stage:'listing-parse',scope:'source',httpStatus:null});return true;
+ });
+});
