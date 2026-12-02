@@ -117159,6 +117159,62 @@
           ]
         }
       ]
+    },
+    {
+      "cardId": "30327",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30327:1365",
+          "name": "語るよりも雄弁に",
+          "type": "auto",
+          "rewards": []
+        },
+        {
+          "id": "gt-json:30327:1366",
+          "name": "譲れないものはなんですか",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30327:1365"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30327:1367",
+          "name": "職人が腕を振るう時",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30327:1366"
+              }
+            ]
+          },
+          "rewards": [
+            {
+              "skillId": "skill:200973",
+              "kind": "hint",
+              "level": 1,
+              "verifiedSkillName": "紫電円刃"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
