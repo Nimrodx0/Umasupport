@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "cards": [
+    {
+      "cardId": "10150",
+      "url": "https://gametora.com/ja/umamusume/supports/10150-believe",
+      "evidence": "https://github.com/Nimrodx0/Umasupport/issues/625"
+    },
+    {
+      "cardId": "30325",
+      "url": "https://gametora.com/ja/umamusume/supports/30325-dantsu-flame",
+      "evidence": "https://github.com/Nimrodx0/Umasupport/issues/625"
+    },
+    {
+      "cardId": "30326",
+      "url": "https://gametora.com/ja/umamusume/supports/30326-air-shakur",
+      "evidence": "https://github.com/Nimrodx0/Umasupport/issues/625"
+    },
+    {
+      "cardId": "30327",
+      "url": "https://gametora.com/ja/umamusume/supports/30327-believe",
+      "evidence": "https://github.com/Nimrodx0/Umasupport/issues/625"
+    }
+  ]
+}

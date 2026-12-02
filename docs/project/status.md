@@ -91,3 +91,5 @@ D-080：4カード20件と安心沢刺々美の現行特殊イベント1410（�
 ### 新カード取得障害の改修候補（2026-12-02 UTC）
 
 [#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625)、[初回実新カード日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/46754509685)：568/572カード、10150が原因未分類で停止、30325/30326/30327は未試行。固定診断メタデータ、カード局所異常の隔離、日次結果区分を追加し、旧10150行のSHAに限定した一度の診断再試行を設定する候補。実際の原因・再取得・増分公開・実ブラウザ受入は未確認。
+
+2026-12-02 UTC：PR #626 の[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46923237582)・[文書CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46923237244)成功、main `1a009cc4` に統合。[実新カードrun](https://github.com/Nimrodx0/Umasupport/actions/runs/46986971210) は10150 `listing-parse / source` で失敗、異常を失敗表示できた。4枚のGameTora正規ページを個別確認し、対象リンク陽性の独立採用と確認済みURLによる限定復旧を改修候補とした。公開DB revision 4、568カード・2542イベントは未更新。汎用動的一覧の解決と実収録は未確認。

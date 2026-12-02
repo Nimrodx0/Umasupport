@@ -7,10 +7,10 @@ const listing=known.concat(['39999','39998']).map(id=>'<a href="'+url(id)+'">x</
 const boot=id=>'<script id="__NEXT_DATA__">'+JSON.stringify({page:'/ja/umamusume/supports/[id]',buildId:'example',props:{pageProps:{sourceData:{support_id:Number(id)}}}})+'</script>';
 const json=id=>JSON.stringify({pageProps:{sourceData:{support_id:Number(id)},eventData:{ja:JSON.stringify({random:[{i:1,n:'架空',c:[{o:'',r:[{t:'pt',v:'+5'}]}]}]})}}});
 const jsonUrl=id=>base+'/_next/data/example/ja/umamusume/supports/'+id+'-example.json';
-function fixture(overrides={}){
+function fixture(overrides={},reviewedUrlConfig={schemaVersion:1,cards:[]}){
  const calls=[],delays=[];
  const rows={[base+'/robots.txt']:['text/plain','User-agent: *\nDisallow:'],[list]:['text/html',listing],[url('39999')]:['text/html',boot('39999')],[jsonUrl('39999')]:['application/json',json('39999')],[jsonUrl('39998')]:['application/json',json('39998')],...overrides};
- const observe=createObserver({manualAuthorized:true,knownIds:known,sleep:async ms=>delays.push(ms),fetchImpl:async(u,opt)=>{
+ const observe=createObserver({manualAuthorized:true,knownIds:known,reviewedUrlConfig,sleep:async ms=>delays.push(ms),fetchImpl:async(u,opt)=>{
   calls.push(u);a.equal(opt.redirect,'manual');a.equal(opt.credentials,'omit');a.equal(opt.method,'GET');
   const [type,body,status=200,actual=u]=rows[u]||['text/plain','bad',404];
   const r=new Response(body,{status,headers:{'content-type':type}});Object.defineProperty(r,'url',{value:actual});return r;
@@ -31,7 +31,7 @@ test('fail closed on partial listing, robots wildcard, redirects, refusal and wr
  a.throws(()=>listingLinks('<script>'+listing+'</script>',known),/incomplete/);
  a.throws(()=>checkRobots('User-agent: *\nDisallow: /_next/*/supports/','/_next/data/x/supports/'),e=>require('../src/d069_card_json_transport.cjs').failureCode(e)==='source-refused');
  const tests=[
-  {[list]:['text/html','<a href="'+url('39999')+'">x</a>']},
+  {[list]:['text/html','<a href="'+url('39998')+'">x</a>']},
   {[base+'/robots.txt']:['text/plain','User-agent: *\nDisallow: /_next/']},
   {[jsonUrl('39999')]:['application/json','{}',429]},
   {[jsonUrl('39999')]:['application/json','{}',302]},
@@ -79,4 +79,19 @@ test('diagnostics isolate only validated card JSON parse and never expose respon
 test('unexpected card parser exception cannot authorize card-local continuation',()=>{
  const {annotate,validDiagnostic,diagnostic}=require('../src/d069_card_json_transport.cjs');
  a.equal(validDiagnostic(diagnostic(annotate(Error('unexpected'),'packet-conversion','card'))),false);
+});
+
+test('positive link in partial static list is usable but missing link is not absence',async()=>{
+ const f=fixture({[list]:['text/html','<a href="'+url('39999')+'">x</a>']});
+ a.equal((await f.observe(['39999']))[0].status,'json');
+ await a.rejects(f.observe(['39997']),e=>require('../src/d069_card_json_transport.cjs').diagnostic(e).stage==='listing-parse');
+});
+test('reviewed exact URL bypasses listing only, not robots or card identity',async()=>{
+ const config={schemaVersion:1,cards:[{cardId:'39999',url:url('39999'),evidence:'https://github.com/Nimrodx0/Umasupport/issues/625'}]};
+ const f=fixture({},config);a.equal((await f.observe(['39999']))[0].status,'json');
+ a.deepEqual(f.calls,[base+'/robots.txt',url('39999'),jsonUrl('39999')]);
+ const refused=fixture({[base+'/robots.txt']:['text/plain','User-agent: *\nDisallow: /ja/umamusume/supports/39999']},config);
+ await a.rejects(refused.observe(['39999']),e=>require('../src/d069_card_json_transport.cjs').failureCode(e)==='source-refused');
+ const wrong=fixture({[jsonUrl('39999')]:['application/json',json('39998')]},config);await a.rejects(wrong.observe(['39999']));
+ a.throws(()=>fixture({}, {...config,cards:[{...config.cards[0],cardId:'39998'}]}),/reviewed URL entry/);
 });

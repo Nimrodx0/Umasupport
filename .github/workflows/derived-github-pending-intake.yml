@@ -29,6 +29,7 @@ on:
       - 'poc/src/d077_daily_health.cjs'
       - 'poc/config/d077-source-resume.v1.json'
       - 'poc/config/d077-diagnostic-retries.v1.json'
+      - 'poc/config/d069-reviewed-card-urls.v1.json'
       - 'poc/src/d074_event_data_branch.cjs'
       - 'poc/config/d074-daily-data.v1.json'
       - 'poc/config/d074-publication-policy.v1.json'

@@ -188,3 +188,11 @@ test('legacy diagnostic approval cannot be used to authorize a refusal',()=>{
  const now='2026-12-02T16:05:00.000Z';
  a.equal(diagnosticRetry(r,now,{schemaVersion:1,approvals:[{cardId:r.cardId,rowSha256:digest(r),notBefore:now,reason:'synthetic'}]}),false);
 });
+
+test('second diagnostic retry is tied to exact observed listing failure, not other stages',()=>{
+ const {due}=require('../src/d077_intake_recovery.cjs');
+ const r={cardId:'10150',sourcePin:{commit:'38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc',cardBlob:'d74f056e56f196ed0fa2b4aa3dc4990343f70cf3',skillBlob:'0395cf1bc3bfc00c5ffe0764aea4e0fc502b0138'},status:'uncertain',packetSha256:null,attempt:{count:2,startedAt:'2026-12-02T22:38:38.997Z',nextAt:null,firstAt:'2026-12-01T21:57:30.757Z'},failureCode:'unclassified',diagnostic:{stage:'listing-parse',scope:'source',httpStatus:null}};
+ const now='2026-12-02T22:40:00.000Z';a.equal(due(r,now),true);
+ a.equal(due({...r,diagnostic:{...r.diagnostic,stage:'bootstrap-parse'}},now),false);
+ a.equal(due({...r,attempt:{...r.attempt,count:3}},now),false);
+});

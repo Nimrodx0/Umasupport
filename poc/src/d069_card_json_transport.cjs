@@ -80,7 +80,7 @@ function checkRobots(text,path){
  }
  if(best&&!best.allow)throw new TransportFailure('source-refused');
 }
-function listingLinks(html,knownIds){
+function listingCoverage(html,knownIds){
  if(typeof html!=='string'||!Array.isArray(knownIds)||knownIds.length<100)fail('listing baseline');
  // Only actual anchor start tags, not URLs found in script JSON. Require
  // substantial overlap with known catalog cards; no arbitrary slug guess.
@@ -89,11 +89,30 @@ function listingLinks(html,knownIds){
  if(links.length>10000)fail('listing cap');
  const known=new Set(knownIds),seen=new Set();
  for(const x of links){const p=canonicalSupportUrl(x);if(p&&known.has(p.cardId))seen.add(p.cardId);}
- if(seen.size<100||seen.size<Math.floor(known.size*0.8))fail('listing incomplete or client-rendered');
+ return {links,complete:seen.size>=100&&seen.size>=Math.floor(known.size*0.8)};
+}
+function listingLinks(html,knownIds){
+ const {links,complete}=listingCoverage(html,knownIds);
+ if(!complete)fail('listing incomplete or client-rendered');
  return links;
 }
-function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=false,automaticAuthorized=false}={}){
+// Positive canonical links are sufficient for discovery; a partial list is
+// never evidence of absence. Individually reviewed direct URLs are a bounded
+// repair path, not guessed slugs or a replacement for the card identity gate.
+function reviewedUrls(config){
+ if(config?.schemaVersion!==1||!Array.isArray(config.cards)||config.cards.length>1000)fail('reviewed URL config');
+ const m=new Map();
+ for(const x of config.cards){
+  const p=canonicalSupportUrl(x?.url);
+  if(!x||Object.keys(x).sort().join(',')!=='cardId,evidence,url'||!p||p.url!==x.url||p.cardId!==x.cardId||m.has(x.cardId)||
+    typeof x.evidence!=='string'||!/^https:\/\/github\.com\/Nimrodx0\/Umasupport\/issues\/[1-9]\d*$/.test(x.evidence))fail('reviewed URL entry');
+  m.set(x.cardId,x.url);
+ }
+ return m;
+}
+function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=false,automaticAuthorized=false,reviewedUrlConfig=require('../config/d069-reviewed-card-urls.v1.json')}={}){
  if((manualAuthorized!==true&&automaticAuthorized!==true)||typeof fetchImpl!=='function'||typeof sleep!=='function')fail('manual or automatic scope required');
+ const reviewed=reviewedUrls(reviewedUrlConfig);
  let session=null,lastRequest=false;
  return async ids=>{
   if(!Array.isArray(ids)||ids.length>2||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!ID.test(id)))fail('target scope');
@@ -124,10 +143,19 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
    }catch(e){throw annotate(e,stage,'source',Number.isInteger(status)&&status>=100&&status<=599?status:null);}
   }
   if(robots===null)robots=await read(ROBOTS,'text/plain',100000,'robots');
-  const listingHtml=automaticAuthorized&&session?null:await read(LISTING,'text/html',3000000,'listing-fetch');
-  const hrefs=automaticAuthorized&&session?session.hrefs:phase('listing-parse',()=>listingLinks(listingHtml,knownIds));
-  if(automaticAuthorized&&!session)session={robots,hrefs,buildId:null};
-  const pages=phase('card-locator',()=>resolveListedPages({targetCardIds:ids,hrefs}));
+  if(automaticAuthorized&&!session)session={robots,coverage:null,buildId:null};
+  const unresolved=ids.filter(id=>!reviewed.has(id));
+  let coverage=automaticAuthorized?session.coverage:null;
+  if(unresolved.length&&!coverage){
+   const html=await read(LISTING,'text/html',3000000,'listing-fetch');
+   coverage=phase('listing-parse',()=>listingCoverage(html,knownIds));
+   if(automaticAuthorized)session.coverage=coverage;
+  }
+  const discovered=phase('card-locator',()=>resolveListedPages({targetCardIds:unresolved,hrefs:coverage?.links??[]}));
+  // Do not let an incomplete list imply a card is not listed; continue with
+  // positive links only in the automatic single-card acquisition contract.
+  if(discovered.some(p=>p.status!=='listed')&&!coverage?.complete)phase('listing-parse',()=>fail('listing incomplete or client-rendered'));
+  const pages=ids.map(id=>reviewed.has(id)?{cardId:id,status:'listed',url:reviewed.get(id)}:discovered.find(p=>p.cardId===id));
   let buildId=automaticAuthorized?session.buildId:null;
   const result=[];
   for(const p of pages){
@@ -148,4 +176,4 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
   return result;
  };
 }
-module.exports={checkRobots,listingLinks,createObserver,failureCode,retryAfter,parseRetryAfter,annotate,diagnostic,validDiagnostic};
+module.exports={checkRobots,listingLinks,listingCoverage,reviewedUrls,createObserver,failureCode,retryAfter,parseRetryAfter,annotate,diagnostic,validDiagnostic};

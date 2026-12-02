@@ -20,7 +20,7 @@ function diagnosticRetry(r,now,config=require('../config/d077-diagnostic-retries
  !/^[1-9]\d{4}$/.test(x.cardId)||!/^[a-f0-9]{64}$/.test(x.rowSha256)||!date(x.notBefore)||
  typeof x.reason!=='string'||!x.reason.trim()||x.reason.length>1000)||
  new Set(config.approvals.map(x=>x.rowSha256)).size!==config.approvals.length)throw Error('D077 invalid diagnostic retry approval');
- return r.status==='uncertain'&&r.failureCode==='unclassified'&&!r.retry&&!r.diagnostic&&
+ return r.status==='uncertain'&&r.failureCode==='unclassified'&&!r.retry&&(!r.diagnostic||r.diagnostic.stage==='listing-parse'&&r.diagnostic.scope==='source'&&r.diagnostic.httpStatus===null)&&
  config.approvals.some(x=>x.cardId===r.cardId&&x.rowSha256===digest(r)&&Date.parse(now)>=Date.parse(x.notBefore));
 }
 const due=(r,now,clearances)=>r.attempt&&!exhausted(r,now)&&(retryable(r)&&Date.parse(r.attempt.nextAt)<=Date.parse(now)||hardRefusal(r)&&!activeRefusal({rows:[r]},clearances)||diagnosticRetry(r,now));
