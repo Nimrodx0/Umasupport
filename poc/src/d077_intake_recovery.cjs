@@ -11,7 +11,19 @@ const exhausted=(r,now)=>!r.attempt||r.attempt.count>=limit(r)||r.status==='not-
 const date=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
 const retryable=r=>!r.retry&&(r.status==='not-listed'||r.status==='uncertain'&&['network-transient','rate-limited'].includes(r.failureCode));
 const hardRefusal=r=>r.failureCode==='source-refused'||r.failureCode==='rate-limited'&&!r.attempt;
-const due=(r,now,clearances)=>r.attempt&&!exhausted(r,now)&&(retryable(r)&&Date.parse(r.attempt.nextAt)<=Date.parse(now)||hardRefusal(r)&&!activeRefusal({rows:[r]},clearances));
+// Individual, one-shot diagnostic retry for an exact legacy unknown row.
+// No generic unknown retry or refusal clearance. The old row digest changes
+// on reservation; a second unknown failure cannot consume this again.
+function diagnosticRetry(r,now,config=require('../config/d077-diagnostic-retries.v1.json')){
+ if(config?.schemaVersion!==1||!Array.isArray(config.approvals)||config.approvals.some(x=>!x||
+ Object.keys(x).sort().join(',')!=='cardId,notBefore,reason,rowSha256'||
+ !/^[1-9]\d{4}$/.test(x.cardId)||!/^[a-f0-9]{64}$/.test(x.rowSha256)||!date(x.notBefore)||
+ typeof x.reason!=='string'||!x.reason.trim()||x.reason.length>1000)||
+ new Set(config.approvals.map(x=>x.rowSha256)).size!==config.approvals.length)throw Error('D077 invalid diagnostic retry approval');
+ return r.status==='uncertain'&&r.failureCode==='unclassified'&&!r.retry&&!r.diagnostic&&
+ config.approvals.some(x=>x.cardId===r.cardId&&x.rowSha256===digest(r)&&Date.parse(now)>=Date.parse(x.notBefore));
+}
+const due=(r,now,clearances)=>r.attempt&&!exhausted(r,now)&&(retryable(r)&&Date.parse(r.attempt.nextAt)<=Date.parse(now)||hardRefusal(r)&&!activeRefusal({rows:[r]},clearances)||diagnosticRetry(r,now));
 function validAttempt(r){
  const a=r.attempt;
  return a===undefined||a&&['count,nextAt,startedAt','count,firstAt,nextAt,startedAt'].includes(Object.keys(a).sort().join(','))&&Number.isInteger(a.count)&&a.count>=1&&a.count<=(a.firstAt===undefined?MAX:UNLISTED_MAX)&&date(a.startedAt)&&
@@ -37,4 +49,4 @@ function activeRefusal(ledger,clearances=require('../config/d077-source-resume.v
 function cooldown(ledger,now){
  return ledger.rows.some(r=>r.failureCode==='rate-limited'&&r.attempt&&Date.parse(r.attempt.nextAt)>Date.parse(now));
 }
-module.exports={MAX,UNLISTED_MAX,limit,exhausted,date,retryable,due,validAttempt,reserve,finish,activeRefusal,cooldown,hardRefusal};
+module.exports={MAX,UNLISTED_MAX,limit,exhausted,date,retryable,diagnosticRetry,due,validAttempt,reserve,finish,activeRefusal,cooldown,hardRefusal};

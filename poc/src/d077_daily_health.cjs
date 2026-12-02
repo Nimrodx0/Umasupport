@@ -11,12 +11,14 @@ function health({ledger,queue,auto,report,now=new Date().toISOString()}){
   if(r?.status==='reserved')alerts.push(q.cardId+': interrupted reservation; inspect prior run');
   else if(r&&retryable(r)&&exhausted(r,now))alerts.push(q.cardId+': retry exhausted or legacy/manual retry required');
   else if(r&&hardRefusal(r)&&!activeRefusal({rows:[r]})&&exhausted(r,now))alerts.push(q.cardId+': cleared refusal; individual recovery required');
-  else if(r?.status==='uncertain'&&!retryable(r)&&!hardRefusal(r))alerts.push(q.cardId+': '+(r.failureCode??'unknown failure'));
+  else if(r?.status==='uncertain'&&!retryable(r)&&!hardRefusal(r))alerts.push(q.cardId+': '+(r.failureCode??'unknown failure')+(r.diagnostic?' / '+r.diagnostic.stage+' / '+r.diagnostic.scope+(r.diagnostic.httpStatus===null?'':' / HTTP '+r.diagnostic.httpStatus):''));
   else if(['held','candidate-validation-held','catalog-drift','packet-unavailable-or-invalid','skill-dictionary-unavailable-or-invalid','skill-id-unresolved','ready-for-independent-review'].includes(q.status))alerts.push(q.cardId+': '+q.status);
  }
  for(const id of report?.heldIds??[])alerts.push(id+': candidate release preflight held');
  if(report?.status==='legacy-proposal-open')alerts.push('obsolete release proposal remains open');
- return {alerts:[...new Set(alerts)].sort(),blocked:activeRefusal(ledger),temporary:!!auto.stopReason&&!activeRefusal(ledger)};
+ const blocked=activeRefusal(ledger),temporary=!!auto.stopReason&&!blocked&&!alerts.length;
+ const outcome=report?.branchWritten?(alerts.length||auto.stopReason?'partial-publication':'published'):alerts.length||blocked?'action-required':temporary?'deferred':queue.rows.length?'pending':'no-update-needed';
+ return {alerts:[...new Set(alerts)].sort(),blocked,temporary,outcome};
 }
 async function reconcileIssue({github,owner,repo,alerts}){
  const coord={owner,repo},issues=await github.paginate(github.rest.issues.listForRepo,{...coord,state:'open',per_page:100});

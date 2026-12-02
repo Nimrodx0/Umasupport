@@ -19,9 +19,10 @@ function verify(x){
     Object.keys(x).sort().join(',')!=='dataKind,revision,rows,schemaVersion')fail('ledger shape');
  const seen=new Set();
  for(const r of x.rows){
-  if(!r||!['cardId,packetSha256,sourcePin,status','cardId,packetSha256,retry,sourcePin,status','cardId,failureCode,packetSha256,sourcePin,status','cardId,failureCode,packetSha256,retry,sourcePin,status'].includes(Object.keys(r).filter(k=>k!=='attempt').sort().join(','))||
+  if(!r||!['cardId,packetSha256,sourcePin,status','cardId,packetSha256,retry,sourcePin,status','cardId,failureCode,packetSha256,sourcePin,status','cardId,failureCode,packetSha256,retry,sourcePin,status'].includes(Object.keys(r).filter(k=>k!=='attempt'&&k!=='diagnostic').sort().join(','))||
      Object.hasOwn(r,'failureCode')&&(r.status!=='uncertain'||!['network-transient','source-refused','rate-limited','unclassified'].includes(r.failureCode))||
      r.retry!==undefined&&(!r.retry||Object.keys(r.retry).sort().join(',')!=='approvalSha256,priorRowSha256,priorStatus'||!SHA.test(r.retry.approvalSha256||'')||!SHA.test(r.retry.priorRowSha256||'')||!['not-listed','uncertain'].includes(r.retry.priorStatus))||
+     (r.diagnostic!==undefined&&(r.status!=='uncertain'||!require('./d069_card_json_transport.cjs').validDiagnostic(r.diagnostic)))||
      !recovery.validAttempt(r)||!ID.test(r.cardId||'')||seen.has(r.cardId)||!states.has(r.status)||
      Object.keys(r.sourcePin||{}).sort().join(',')!=='cardBlob,commit,skillBlob'||
      !Object.values(r.sourcePin).every(z=>typeof z==='string'&&GIT.test(z))||
@@ -79,29 +80,33 @@ async function runBatch({plan,targetIds,sourcePin,policy,existingCatalog,skillTe
  try{
   // The caller is responsible for a separately reviewed transport.
   // Only in-memory raw responses enter this callback contract.
+  const transport=require('./d069_card_json_transport.cjs');
   const raw=await observeBatch(ids.slice());
-  if(!Array.isArray(raw)||raw.length!==ids.length||raw.some((r,i)=>r?.cardId!==ids[i]))fail('response scope');
+  if(!Array.isArray(raw)||raw.length!==ids.length||raw.some((r,i)=>r?.cardId!==ids[i]))throw transport.annotate(new Error('Response contract'),'response-contract');
   results=raw.map(r=>{
    if(r.status==='not-listed'){
     if(Object.keys(r).sort().join(',')!=='cardId,status')fail('not-listed shape');
     return {cardId:r.cardId,status:'not-listed',packetSha256:null};
    }
    if(r.status!=='json'||Object.keys(r).sort().join(',')!=='body,buildId,cardId,sourceUrl,status')fail('response shape');
-   const packet=inspect({body:r.body,buildId:r.buildId,cardId:r.cardId,sourceUrl:r.sourceUrl,sourcePin,skillText,existingCatalog,retainIdentifyingTitles:true});
+   let packet;
+   try{packet=inspect({body:r.body,buildId:r.buildId,cardId:r.cardId,sourceUrl:r.sourceUrl,sourcePin,skillText,existingCatalog,retainIdentifyingTitles:true});}
+   catch(e){throw transport.annotate(e,'packet-conversion','source');}
    reviewPackets.push(packet);
    return {cardId:r.cardId,status:packet.status==='held'?'held':'awaiting-fact-review',packetSha256:digest(packet)};
   });
  }catch(error){
   // Failure after any partial access means the whole reserved batch is
   // uncertain. No source strings or exception messages are persisted.
-  const failureCode=require('./d069_card_json_transport.cjs').failureCode(error);
-  retryAfter=require('./d069_card_json_transport.cjs').retryAfter(error);
-  results=ids.map(cardId=>({cardId,status:'uncertain',packetSha256:null,failureCode}));
+  const transport=require('./d069_card_json_transport.cjs');
+  const failureCode=transport.failureCode(error),diagnostic=transport.diagnostic(error);
+  retryAfter=transport.retryAfter(error);
+  results=ids.map(cardId=>({cardId,status:'uncertain',packetSha256:null,failureCode,diagnostic}));
   stopReason='observation-failed';reviewPackets=[];
  }
  const finished={...reservation,revision:reservation.revision+1,rows:reservation.rows.map(r=>{
   const x=results.find(z=>z.cardId===r.cardId);
-  return x?{...r,status:x.status,packetSha256:x.packetSha256,...(x.failureCode?{failureCode:x.failureCode}:{}),...recovery.finish(r,x,now,retryAfter)}:r;
+  return x?{...r,status:x.status,packetSha256:x.packetSha256,...(x.failureCode?{failureCode:x.failureCode}:{}),...(x.diagnostic?{diagnostic:x.diagnostic}:{}),...recovery.finish(r,x,now,retryAfter)}:r;
  })};
  verify(finished);
  if(await store.compareAndSet(structuredClone(reservation),structuredClone(finished),structuredClone(reviewPackets))!==true)fail('completion conflict; reservation remains non-retryable');
@@ -120,6 +125,6 @@ function excludeAttempted(plan,ledger){
  return {...plan,eligibleIds,batches:partitionBatches(eligibleIds,2),nextBatchIds:eligibleIds.slice(0,2),
   remainingIds:eligibleIds.slice(2),heldIds:[...new Set([...plan.heldIds,...attemptedIds])].sort(),
   status:eligibleIds.length?'ready-new-card-intake':'no-eligible-cards',
-  attemptedIds,attemptStates:attempts.map(r=>({cardId:r.cardId,status:r.status,packetSha256:r.packetSha256,...(r.failureCode?{failureCode:r.failureCode}:{}),...(r.attempt?{attempt:r.attempt}:{})}))};
+  attemptedIds,attemptStates:attempts.map(r=>({cardId:r.cardId,status:r.status,packetSha256:r.packetSha256,...(r.failureCode?{failureCode:r.failureCode}:{}),...(r.diagnostic?{diagnostic:r.diagnostic}:{}),...(r.attempt?{attempt:r.attempt}:{})}))};
 }
 module.exports={empty,verify,planBatch,runBatch,excludeAttempted};

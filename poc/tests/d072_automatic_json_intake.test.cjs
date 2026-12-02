@@ -147,3 +147,44 @@ test('network failures retain 24/48/96-hour intervals and four total attempts',a
  a.equal(f.ledger().rows[0].attempt.count,4);
  f.advance(1000);a.equal((await runAutomatic(args)).sourceRequestsPerformed,false);
 });
+
+test('card-local failure is durable and later cards continue without weakening global stop',async()=>{
+ const f=fixture(['39995','39996','39997']);
+ const {annotate}=require('../src/d069_card_json_transport.cjs');
+ const r=await runAutomatic({...f.args,observerFactory:()=>async ([id])=>{
+  if(id==='39995')throw annotate(Error('private raw content'),'card-json-parse','card');
+  return [{cardId:id,status:'not-listed'}];
+ }});
+ a.deepEqual(r.attemptedIds,['39995','39996','39997']);a.equal(r.stopReason,null);
+ a.deepEqual(r.cardFailures,[{cardId:'39995',failureCode:'unclassified',diagnostic:{stage:'card-json-parse',scope:'card',httpStatus:null}}]);
+ a.deepEqual(f.ledger().rows[0].diagnostic,r.cardFailures[0].diagnostic);
+ a.equal(f.ledger().rows[0].attempt.nextAt,null);
+ a.doesNotMatch(JSON.stringify(f.ledger()),/private raw content/);
+ const {health}=require('../src/d077_daily_health.cjs');
+ const queue={rows:[{cardId:'39995',status:'uncertain'}]};
+ const h=health({ledger:f.ledger(),queue,auto:r});
+ a.equal(h.outcome,'action-required');a.match(h.alerts[0],/card-json-parse/);
+ a.equal(health({ledger:f.ledger(),queue,auto:r,report:{branchWritten:true,selectedIds:['39996']}}).outcome,'partial-publication');
+});
+
+test('diagnostic retry is restricted to exact old unknown row and is not generic retry permission',()=>{
+ const {diagnosticRetry,due}=require('../src/d077_intake_recovery.cjs'),{digest}=require('../src/event_release_gate.cjs');
+ const row={cardId:'39995',sourcePin:{commit:'a'.repeat(40),cardBlob:'b'.repeat(40),skillBlob:'c'.repeat(40)},status:'uncertain',packetSha256:null,failureCode:'unclassified',attempt:{count:1,startedAt:'2026-11-28T00:00:00.000Z',firstAt:'2026-11-28T00:00:00.000Z',nextAt:null}};
+ const now='2026-11-29T00:00:00.000Z',config={schemaVersion:1,approvals:[{cardId:row.cardId,rowSha256:digest(row),notBefore:now,reason:'bounded diagnosis after instrumenting'}]};
+ a.equal(diagnosticRetry(row,now,config),true);
+ a.equal(diagnosticRetry(row,'2026-11-28T23:59:59.000Z',config),false);
+ a.equal(diagnosticRetry({...row,failureCode:'source-refused'},now,config),false);
+ a.equal(diagnosticRetry({...row,attempt:{...row.attempt,count:2}},now,config),false);
+ a.equal(diagnosticRetry({...row,diagnostic:{stage:'unknown',scope:'source',httpStatus:null}},now,config),false);
+ a.equal(due(row,now),false);
+ const actual={cardId:'10150',sourcePin:{commit:'38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc',cardBlob:'d74f056e56f196ed0fa2b4aa3dc4990343f70cf3',skillBlob:'0395cf1bc3bfc00c5ffe0764aea4e0fc502b0138'},status:'uncertain',packetSha256:null,attempt:{count:1,startedAt:'2026-12-01T21:57:30.757Z',nextAt:null,firstAt:'2026-12-01T21:57:30.757Z'},failureCode:'unclassified'};
+ a.equal(due(actual,'2026-12-02T16:05:00.000Z'),true);
+ a.equal(due({...actual,attempt:{...actual.attempt,count:2}},'2026-12-02T16:05:00.000Z'),false);
+});
+
+test('legacy diagnostic approval cannot be used to authorize a refusal',()=>{
+ const {diagnosticRetry}=require('../src/d077_intake_recovery.cjs'),{digest}=require('../src/event_release_gate.cjs');
+ const r={cardId:'39995',status:'uncertain',failureCode:'source-refused',packetSha256:null};
+ const now='2026-12-02T16:05:00.000Z';
+ a.equal(diagnosticRetry(r,now,{schemaVersion:1,approvals:[{cardId:r.cardId,rowSha256:digest(r),notBefore:now,reason:'synthetic'}]}),false);
+});

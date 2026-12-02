@@ -48,3 +48,7 @@ D-072の事前問い合わせ不要の判断を維持するが、第三者の包
 - 対応が必要な問題だけを専用Issueに集約し、同じ内容は再投稿しない。明示拒否は失敗表示。一時待機はnotice。GitHubの通知設定は別。日次は revision>1 の現在headに `umasupport/data-acceptance` 成功statusがなければ先にRaw／ブラウザの読取専用受入を再開し、新規取得／増分はその回では行わない。
 - [明示訂正workflow](../../.github/workflows/d077-reviewed-data-correction.yml) は main 手動dispatchのみ。expected_head、mode（plan/publish）、bundle（cardId、expectedCardSha256、reason、evidenceUrls、events：訂正後の全イベント、approvals：変更・追加イベントのみの既存v1承認entry配列）を入力。未変更イベントの証跡を保持し、コホートから外す対象だけを再計算、削除イベントは承認なしでよいが明示理由・根拠を必須とする。全イベント削除でもカードIDを保持して再取得を防止。固定版・最新辞書・全公開ゲートを照合し、新revisionとして非強制更新。旧公開履歴・既に配布されたキャッシュの消去は保証しない。権利上の完全削除は別対応。
 - 既存カードの巡回・5文書監視はしない。旧手動JSON取得も専用DBの現行版を基準にする。古い運用例は履歴であり、この節を優先する。
+
+### 取得障害の診断と隔離（2026-12-02 UTC、改修候補）
+
+Issue [#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625) の初回実新カード取得で 10150 が `unclassified` となり後続3枚が未試行となった。取得の固定工程名・障害範囲・HTTPステータスだけを試行台帳と監視Issueに保存する。外部本文、URL、例外メッセージ、build ID は診断に含めない。取得成功後の明示的なカードJSON検証エラーに限ってカード単位で保留し、後続を処理する。HTTP異常・共有一覧／bootstrap・変換器の予期しない例外・未知障害・拒否・429は従来通り停止。未知障害は自動再試行しない。更新なし、待機、要対応、部分公開、公開を区別し、公開なしの要対応は日次失敗とする。部分公開時はブラウザ受入を妨げない。旧10150行には診断情報がないため、ユーザーの改修依頼に基づき `d077-diagnostic-retries.v1.json` に旧行SHA・カードID・開始可能日時を固定した1回限りの診断再試行を設定する。一般の原因未分類行は再試行しない。元行はGit履歴に保持し、予約後の行SHAが変わるため同じ承認は再利用できない。拒否・429・robots・既存DB・公開ゲートは従来通り。実取得・公開の成否は未確認。
