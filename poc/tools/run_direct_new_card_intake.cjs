@@ -12,7 +12,7 @@ const reviewEvidence=require('../config/direct-event-fact-review-evidence.v1.jso
 const reviewManifest=require('../config/direct-event-fact-review.v1.json');
 function validatePolicy(){
  if(policy.schemaVersion!==1||policy.decision!=='D-067'||policy.origin!=='https://gametora.com'||
-    policy.sourceType!=='GameTora-original-site'||policy.sourceVisitLimitPerInvocation!==2||
+    policy.sourceType!=='GameTora-original-site'||policy.manualExceptionSource!=='GameTora-original-site'||policy.sourceVisitLimitPerInvocation!==2||
     policy.routineLegacySourceRequests!==false||policy.automaticPublicationAllowed!==false||
     policy.automaticScheduledSiteAccessAllowed!==true)throw Error('Direct intake policy boundary invalid');
 }

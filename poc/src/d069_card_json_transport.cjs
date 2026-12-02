@@ -2,7 +2,7 @@
 // D072: bounded observation of new unattempted cards only.
 // No redirect following, credentials, retries, raw disk output or fallback.
 const {LISTING,canonicalSupportUrl,resolveListedPages}=require('./official_gametora_new_card_locator.cjs');
-const {extractBuildId,cardJsonUrl,inspectCardJson}=require('./official_gametora_card_json.cjs');
+const {extractBuildId,cardJsonUrl,inspectCardJson,EventsNotListed}=require('./official_gametora_card_json.cjs');
 const fail=s=>{throw Error('D069 JSON transport: '+s);};
 class TransportFailure extends Error{
  constructor(code,notBefore=null){super('D069 JSON transport: '+code);this.code=code;this.notBefore=notBefore;}
@@ -170,7 +170,9 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
    // Validate immediately before even considering the next card.
    // A successful, scoped HTTP read with a card-specific invalid JSON is
    // isolated. Shared listing/bootstrap, HTTP and access failures stop.
-   phase('card-json-parse',()=>inspectCardJson({body,cardId:p.cardId,sourceUrl:p.url,buildId}),'card');
+   try{phase('card-json-parse',()=>inspectCardJson({body,cardId:p.cardId,sourceUrl:p.url,buildId}),'card');}
+   catch(e){if(!(e instanceof EventsNotListed))throw e;
+    result.push({cardId:p.cardId,status:'not-listed',absenceReason:'events-not-listed'});continue;}
    result.push({cardId:p.cardId,status:'json',sourceUrl:p.url,buildId,body});
   }
   return result;

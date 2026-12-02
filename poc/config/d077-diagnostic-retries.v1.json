@@ -12,6 +12,12 @@
       "rowSha256": "ccfece60d6483511d70e8b520fad365c6fbe674c66546e2a9f28dc181524fee6",
       "notBefore": "2026-12-02T22:39:02.000Z",
       "reason": "Run 46986971210 confirmed listing-parse; exact canonical GameTora card URL independently verified. One bounded retry using reviewed URL, existing access and publication gates unchanged."
+    },
+    {
+      "cardId": "10150",
+      "rowSha256": "399e22fd8ec2fc97893e9758fb6c8102fa869c7daaa4e310dfa57236a9b09439",
+      "notBefore": "2026-12-03T15:00:00.000Z",
+      "reason": "D-091 user confirmed event-not-listed daily retry policy. Reobserve identity-verified card JSON from next JST day; first actual JSON attempt 2026-12-03 JST anchors seven-day window; earlier listing failures retained in Git history. Generic malformed JSON stays abnormal."
     }
   ]
 }

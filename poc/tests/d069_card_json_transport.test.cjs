@@ -95,3 +95,15 @@ test('reviewed exact URL bypasses listing only, not robots or card identity',asy
  const wrong=fixture({[jsonUrl('39999')]:['application/json',json('39998')]},config);await a.rejects(wrong.observe(['39999']));
  a.throws(()=>fixture({}, {...config,cards:[{...config.cards[0],cardId:'39998'}]}),/reviewed URL entry/);
 });
+
+test('identity-verified absence is pending, not a zero-event publication or malformed data',async()=>{
+ const body=(id,eventData)=>JSON.stringify({pageProps:{sourceData:{support_id:Number(id)},eventData}});
+ for(const value of [undefined,null,{}, {ja:null},{ja:''},{ja:'null'},{ja:'{}'},{ja:'{"random":[]}'}]){
+  const f=fixture({[jsonUrl('39999')]:['application/json',body('39999',value)]});
+  a.deepEqual(await f.observe(['39999','39998']),[{cardId:'39999',status:'not-listed',absenceReason:'events-not-listed'},{cardId:'39998',status:'json',sourceUrl:url('39998'),buildId:'example',body:json('39998')}]);
+ }
+ for(const value of [{ja:'broken'},{ja:'{"unknown":[]}'},{ja:'{"random":[{}]}'},{ja:[]}]){
+  const f=fixture({[jsonUrl('39999')]:['application/json',body('39999',value)]});await a.rejects(f.observe(['39999']));
+ }
+ await a.rejects(fixture({[jsonUrl('39999')]:['application/json',body('39998',null)]}).observe(['39999']));
+});

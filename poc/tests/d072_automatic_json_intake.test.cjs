@@ -196,3 +196,22 @@ test('second diagnostic retry is tied to exact observed listing failure, not oth
  a.equal(due({...r,diagnostic:{...r.diagnostic,stage:'bootstrap-parse'}},now),false);
  a.equal(due({...r,attempt:{...r.attempt,count:3}},now),false);
 });
+
+test('unpublished events follow the same daily seven-day window and never publish',async()=>{
+ const f=fixture(['39995']);const args={...f.args,observerFactory:()=>async ([cardId])=>[{cardId,status:'not-listed',absenceReason:'events-not-listed'}]};
+ const {health}=require('../src/d077_daily_health.cjs');
+ for(let i=0;i<8;i++){
+  if(i)f.advance(24);a.deepEqual((await runAutomatic(args)).attemptedIds,['39995']);
+  const r=f.ledger().rows[0];a.equal(r.absenceReason,'events-not-listed');a.equal(r.packetSha256,null);
+  a.equal(health({ledger:f.ledger(),queue:{rows:[{cardId:'39995',status:'not-listed'}]},auto:{stopReason:null},now:f.args.clock()}).alerts.length,i===7?1:0);
+  a.equal((await runAutomatic(args)).sourceRequestsPerformed,false);
+ }
+});
+test('R Believe exact legacy row starts daily retry from actual JSON date, not listing failures',()=>{
+ const {due,reserve,diagnosticApproval}=require('../src/d077_intake_recovery.cjs');
+ const r={cardId:'10150',sourcePin:{commit:'38c8759a5d4a24f9485d6c36d15eb5edbf7b66bc',cardBlob:'d74f056e56f196ed0fa2b4aa3dc4990343f70cf3',skillBlob:'0395cf1bc3bfc00c5ffe0764aea4e0fc502b0138'},status:'uncertain',packetSha256:null,attempt:{count:3,startedAt:'2026-12-02T22:45:25.556Z',nextAt:null,firstAt:'2026-12-01T21:57:30.757Z'},failureCode:'unclassified',diagnostic:{stage:'card-json-parse',scope:'card',httpStatus:null}};
+ const now='2026-12-03T15:00:00.000Z';a.ok(diagnosticApproval(r));a.equal(due(r,'2026-12-03T14:59:59.999Z'),false);
+ a.equal(due(r,now),true);a.deepEqual(reserve(r,now),{count:2,startedAt:now,nextAt:null,firstAt:r.attempt.startedAt});
+ a.equal(due({...r,cardId:'39995'},now),false);
+ a.equal(due({...r,attempt:{...r.attempt,count:4}},now),false);
+});

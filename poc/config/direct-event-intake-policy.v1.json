@@ -10,7 +10,7 @@
   "routineLegacySourceRequests": false,
   "sourceVisitLimitPerInvocation": 2,
   "missingCardPolicy": "persist-pending-and-continue-other-cards",
-  "manualExceptionSource": "GameWith",
+  "manualExceptionSource": "GameTora-original-site",
   "automaticScheduledSiteAccessAllowed": true,
   "automaticPublicationAllowed": false
 }
