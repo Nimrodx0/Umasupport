@@ -26,10 +26,14 @@ function diagnostic(e){
 function validDiagnostic(d){
  return !!d&&Object.keys(d).sort().join(',')==='httpStatus,scope,stage'&&stages.has(d.stage)&&
  ['source','card'].includes(d.scope)&&(d.httpStatus===null||Number.isInteger(d.httpStatus)&&d.httpStatus>=100&&d.httpStatus<=599)&&
- (d.scope!=='card'||['card-json-parse','packet-conversion'].includes(d.stage));
+ (d.scope!=='card'||d.stage==='card-json-parse');
 }
 function phase(stage,fn,scope='source'){
- try{return fn();}catch(e){throw annotate(e,stage,scope);}
+ try{return fn();}catch(e){
+  // Unexpected program exceptions are not evidence of a card-local schema issue.
+  const local=scope==='card'&&e instanceof Error&&e.message.startsWith('GameTora card JSON: ');
+  throw annotate(e,stage,local?'card':'source');
+ }
 }
 function retryAfter(e){return e instanceof TransportFailure?e.notBefore:null;}
 function parseRetryAfter(value,now=Date.now()){

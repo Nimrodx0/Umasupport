@@ -181,3 +181,10 @@ test('diagnostic retry is restricted to exact old unknown row and is not generic
  a.equal(due(actual,'2026-12-02T16:05:00.000Z'),true);
  a.equal(due({...actual,attempt:{...actual.attempt,count:2}},'2026-12-02T16:05:00.000Z'),false);
 });
+
+test('legacy diagnostic approval cannot be used to authorize a refusal',()=>{
+ const {diagnosticRetry}=require('../src/d077_intake_recovery.cjs'),{digest}=require('../src/event_release_gate.cjs');
+ const r={cardId:'39995',status:'uncertain',failureCode:'source-refused',packetSha256:null};
+ const now='2026-12-02T16:05:00.000Z';
+ a.equal(diagnosticRetry(r,now,{schemaVersion:1,approvals:[{cardId:r.cardId,rowSha256:digest(r),notBefore:now,reason:'synthetic'}]}),false);
+});

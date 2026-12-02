@@ -75,3 +75,8 @@ test('diagnostics isolate only validated card JSON parse and never expose respon
   a.deepEqual(diagnostic(e),{stage:'listing-parse',scope:'source',httpStatus:null});return true;
  });
 });
+
+test('unexpected card parser exception cannot authorize card-local continuation',()=>{
+ const {annotate,validDiagnostic,diagnostic}=require('../src/d069_card_json_transport.cjs');
+ a.equal(validDiagnostic(diagnostic(annotate(Error('unexpected'),'packet-conversion','card'))),false);
+});

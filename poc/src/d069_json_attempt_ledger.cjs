@@ -91,7 +91,7 @@ async function runBatch({plan,targetIds,sourcePin,policy,existingCatalog,skillTe
    if(r.status!=='json'||Object.keys(r).sort().join(',')!=='body,buildId,cardId,sourceUrl,status')fail('response shape');
    let packet;
    try{packet=inspect({body:r.body,buildId:r.buildId,cardId:r.cardId,sourceUrl:r.sourceUrl,sourcePin,skillText,existingCatalog,retainIdentifyingTitles:true});}
-   catch(e){throw transport.annotate(e,'packet-conversion','card');}
+   catch(e){throw transport.annotate(e,'packet-conversion','source');}
    reviewPackets.push(packet);
    return {cardId:r.cardId,status:packet.status==='held'?'held':'awaiting-fact-review',packetSha256:digest(packet)};
   });
