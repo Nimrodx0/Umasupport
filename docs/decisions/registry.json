@@ -11,6 +11,18 @@
   ],
   "entries": [
     {
+      "id": "D-093",
+      "date": "2026-12-07",
+      "heading": "2026-12-07：人気・相手構成・体力等・先頭リード26件の定性判定方針を採用する",
+      "status": "current",
+      "relation": [],
+      "note": "人気4・相手脚質構成7を汎用、先頭リード5を逃げ向け。他馬スキル2・体力等8は汎用を基本とし前回の留保と個別確認を維持。公開検証は別。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-093",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-093",
+      "reviewedAt": "2026-12-07"
+    },
+    {
       "id": "D-092",
       "date": "2026-12-07",
       "heading": "2026-12-07：発動回数・装備依存の13スキルを脚質汎用とする",
