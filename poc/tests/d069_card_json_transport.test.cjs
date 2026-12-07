@@ -7,10 +7,10 @@ const listing=known.concat(['39999','39998']).map(id=>'<a href="'+url(id)+'">x</
 const boot=id=>'<script id="__NEXT_DATA__">'+JSON.stringify({page:'/ja/umamusume/supports/[id]',buildId:'example',props:{pageProps:{sourceData:{support_id:Number(id)}}}})+'</script>';
 const json=id=>JSON.stringify({pageProps:{sourceData:{support_id:Number(id)},eventData:{ja:JSON.stringify({random:[{i:1,n:'架空',c:[{o:'',r:[{t:'pt',v:'+5'}]}]}]})}}});
 const jsonUrl=id=>base+'/_next/data/example/ja/umamusume/supports/'+id+'-example.json';
-function fixture(overrides={},reviewedUrlConfig={schemaVersion:1,cards:[]}){
+function fixture(overrides={},reviewedUrlConfig={schemaVersion:1,cards:[]},options={}){
  const calls=[],delays=[];
  const rows={[base+'/robots.txt']:['text/plain','User-agent: *\nDisallow:'],[list]:['text/html',listing],[url('39999')]:['text/html',boot('39999')],[jsonUrl('39999')]:['application/json',json('39999')],[jsonUrl('39998')]:['application/json',json('39998')],...overrides};
- const observe=createObserver({manualAuthorized:true,knownIds:known,reviewedUrlConfig,sleep:async ms=>delays.push(ms),fetchImpl:async(u,opt)=>{
+ const observe=createObserver({manualAuthorized:true,knownIds:known,reviewedUrlConfig,...options,sleep:async ms=>delays.push(ms),fetchImpl:async(u,opt)=>{
   calls.push(u);a.equal(opt.redirect,'manual');a.equal(opt.credentials,'omit');a.equal(opt.method,'GET');
   const [type,body,status=200,actual=u]=rows[u]||['text/plain','bad',404];
   const r=new Response(body,{status,headers:{'content-type':type}});Object.defineProperty(r,'url',{value:actual});return r;
@@ -106,4 +106,59 @@ test('identity-verified absence is pending, not a zero-event publication or malf
   const f=fixture({[jsonUrl('39999')]:['application/json',body('39999',value)]});await a.rejects(f.observe(['39999']));
  }
  await a.rejects(fixture({[jsonUrl('39999')]:['application/json',body('39998',null)]}).observe(['39999']));
+});
+
+const sitemap=base+'/sitemap.xml',child=base+'/sitemap-0.xml';
+const advertised='User-agent: *\nDisallow:\nSitemap: '+sitemap;
+const xml=(kind,urls)=>'<?xml version="1.0" encoding="UTF-8"?><'+kind+' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<'+(kind==='urlset'?'url':'sitemap')+'><loc>'+u+'</loc></'+(kind==='urlset'?'url':'sitemap')+'>').join('')+'</'+kind+'>';
+const sitemapFixture=(overrides={},options={})=>fixture({
+ [base+'/robots.txt']:['text/plain',advertised],
+ [list]:['text/html','<a href="'+url('39998')+'">latest</a>'],
+ [sitemap]:['application/xml',xml('sitemapindex',[child])],
+ [child]:['application/xml',xml('urlset',known.concat(['39999','39998']).map(url))],
+ ...overrides
+},{schemaVersion:1,cards:[]},options);
+test('unregistered ID in a client-rendered listing is found by advertised sitemap, never slug guess',async()=>{
+ const f=sitemapFixture(),res=await f.observe(['39999','39998']);
+ a.equal(res.length,2);a.ok(res.every(x=>x.status==='json'));
+ a.deepEqual(f.calls,[base+'/robots.txt',list,sitemap,child,url('39999'),jsonUrl('39999'),jsonUrl('39998')]);
+ a.deepEqual(f.delays,Array(6).fill(6000));
+});
+test('advertised sitemap is fetched only when needed and cached for sequential automatic targets',async()=>{
+ const f=sitemapFixture({}, {automaticAuthorized:true});
+ a.deepEqual(await f.observe([]),[]);a.deepEqual(f.calls,[]);
+ a.equal((await f.observe(['39999']))[0].status,'json');
+ a.equal((await f.observe(['39998']))[0].status,'json');
+ a.equal(f.calls.filter(x=>x===sitemap).length,1);a.equal(f.calls.filter(x=>x===child).length,1);
+ const positive=fixture({[base+'/robots.txt']:['text/plain',advertised]});
+ a.equal((await positive.observe(['39999']))[0].status,'json');
+ a.ok(!positive.calls.includes(sitemap));
+});
+test('only sufficiently covered source index can classify missing URL, not an incomplete sitemap',async()=>{
+ const f=sitemapFixture();a.deepEqual(await f.observe(['39997']),[{cardId:'39997',status:'not-listed'}]);
+ a.deepEqual(f.calls,[base+'/robots.txt',list,sitemap,child]);
+ const partial=sitemapFixture({[child]:['application/xml',xml('urlset',[url('39998')])]});
+ await a.rejects(partial.observe(['39997']),/incomplete/);
+ a.equal(partial.calls.length,4);
+});
+test('sitemap refusal, malformed XML, external child, unadvertised path and conflicting links fail closed',async()=>{
+ const {failureCode}=require('../src/d069_card_json_transport.cjs');
+ const blocked=sitemapFixture({[base+'/robots.txt']:['text/plain',advertised+'\nDisallow: /sitemap-0.xml']});
+ await a.rejects(blocked.observe(['39999']),e=>failureCode(e)==='source-refused');a.ok(!blocked.calls.includes(child));
+ const limited=sitemapFixture({[sitemap]:['application/xml','',429]});
+ await a.rejects(limited.observe(['39999']),e=>failureCode(e)==='rate-limited');a.ok(!limited.calls.includes(child));
+ for(const overrides of [
+  {[sitemap]:['application/xml',xml('sitemapindex',['https://evil.invalid/sitemap-0.xml'])]},
+  {[sitemap]:['application/xml',xml('sitemapindex',[child,base+'/sitemap-1.xml',base+'/sitemap-2.xml'])]},
+  {[sitemap]:['application/xml','<!DOCTYPE urlset><urlset></urlset>']},
+  {[child]:['application/xml',xml('sitemapindex',[child])]},
+  {[child]:['application/xml',xml('urlset',[url('39999'),list+'/39999-conflicting'])]},
+  {[child]:['text/html',xml('urlset',[url('39999')])]},
+  {[child]:['application/xml',xml('urlset',[url('39999')]),302]},
+  {[base+'/robots.txt']:['text/plain','User-agent: *\nDisallow:']}
+ ]){const f=sitemapFixture(overrides);await a.rejects(f.observe(['39999']));a.ok(f.calls.every(u=>u.startsWith(base+'/')&&!u.includes('39999-')));}
+});
+test('direct urlset and sitemap positive URL work without complete index',async()=>{
+ const f=sitemapFixture({[sitemap]:['application/xml',xml('urlset',[url('39999')])]});
+ a.equal((await f.observe(['39999']))[0].status,'json');a.ok(!f.calls.includes(child));
 });
