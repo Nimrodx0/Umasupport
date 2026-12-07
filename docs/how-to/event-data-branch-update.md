@@ -14,7 +14,7 @@
 
 ## 移行の境界
 
-初回移行時の公開版は固定snapshot `12618f01a2e317311f28e768d5fca7a0b757386f`、564カード・2521イベント。日次監視は専用DBを固定headとSHAで検証して使用し、手動増分と同一排他群。旧PR生成workflowは退役、旧日次設定はdisabled必須。新日次設定 `poc/config/d074-daily-data.v1.json` はD-076でpublish・無期限方針設定済み、[独立の公開許可設定](../../poc/config/d074-publication-policy.v1.json) の `automaticPublicationAllowed:true` を設定。キューのreceiptSha256・eventDigestsSha256を増分前に再照合し、Raw検証まで実施。保留Issueは次の日次runで再照合。公開ブラウザ受入はmoving manifestと公開headの固定manifest、固定snapshotのカタログ・台帳のSHAと承認、実ロードID・件数、キャッシュ復旧を照合する。mainの固定旧版は復旧専用で、manifestの途中変更は失敗とする。最新の専用DB版・実ブラウザ受入は[status](../project/status.md)を参照。実新カードの日次自動増分の実測とは区別する。D-068/D-072/D-073の公開条件は変えない。GitHubの標準トークンを利用し、追加の秘密鍵・PATは不要。
+初回移行時の公開版は固定snapshot `12618f01a2e317311f28e768d5fca7a0b757386f`、564カード・2521イベント。日次監視は専用DBを固定headとSHAで検証して使用し、手動増分と同一排他群。旧PR生成workflowは退役、旧日次設定はdisabled必須。新日次設定 `poc/config/d074-daily-data.v1.json` はD-076でpublish・無期限方針設定済み、[独立の公開許可設定](../../poc/config/d074-publication-policy.v1.json) の `automaticPublicationAllowed:true` を設定。キューのreceiptSha256・eventDigestsSha256を増分前に再照合し、Raw検証まで実施。保留Issueは次の日次runで再照合。公開ブラウザ受入はmoving manifestと公開headの固定manifest、固定snapshotのカタログ・台帳のSHAと承認、実ロードID・件数、キャッシュ復旧を照合する。mainの固定旧版は復旧専用で、manifestの途中変更は失敗とする。最新の専用DB版・実ブラウザ受入は[status](../project/status.md)を参照。初期移行の実績と後続の実新カードの日次自動増分を区別し、現行実績はstatusを参照する。D-068/D-072/D-073の公開条件は変えない。GitHubの標準トークンを利用し、追加の秘密鍵・PATは不要。
 
 ## 共通公開方針の有効化手順（2026-11-28）
 
@@ -35,7 +35,7 @@ D-068/D-072/D-073/D-074の既存判断に沿い、新規未試行カードの通
 - [文化庁・他人の著作物を利用したい場合など](https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/chosakukensha_fumei/)：単なる事実・データ等と創作的表現を区別する一般原則。個別名称・編集著作物・データベースの構成や利用条件の評価を代替しない。
 - [Cygames・ウマ娘二次創作ガイドライン](https://umamusume.jp/derivativework_guidelines/)：第三者の権利侵害や同人活動の範囲を超える営利利用等を避ける。独自事実DBの個別許諾を意味しない。非公式・非営利での範囲を維持。
 
-D-072の事前問い合わせ不要の判断を維持するが、第三者の包括許諾や合法性の保証は主張しない。実際の新規カードの事実・表現・権利疑義は未観測。方針は利用者採用済み。D-076で外部文書の指紋監視・初回基準審査を廃止し、mode publish、専用公開許可true。文書の一律監視を行わないため未通知の規約変更を完全に検出する保証はない。
+D-072の事前問い合わせ不要の判断を維持するが、第三者の包括許諾や合法性の保証は主張しない。実際の新規カードでは個別の事実・表現・権利疑義を確認する。方針は利用者採用済み。D-076で外部文書の指紋監視・初回基準審査を廃止し、mode publish、専用公開許可true。文書の一律監視を行わないため未通知の規約変更を完全に検出する保証はない。
 
 ### D-076 実質的な取得制限と例外保留
 
@@ -49,13 +49,13 @@ D-072の事前問い合わせ不要の判断を維持するが、第三者の包
 - [明示訂正workflow](../../.github/workflows/d077-reviewed-data-correction.yml) は main 手動dispatchのみ。expected_head、mode（plan/publish）、bundle（cardId、expectedCardSha256、reason、evidenceUrls、events：訂正後の全イベント、approvals：変更・追加イベントのみの既存v1承認entry配列）を入力。未変更イベントの証跡を保持し、コホートから外す対象だけを再計算、削除イベントは承認なしでよいが明示理由・根拠を必須とする。全イベント削除でもカードIDを保持して再取得を防止。固定版・最新辞書・全公開ゲートを照合し、新revisionとして非強制更新。旧公開履歴・既に配布されたキャッシュの消去は保証しない。権利上の完全削除は別対応。
 - 既存カードの巡回・5文書監視はしない。旧手動JSON取得も専用DBの現行版を基準にする。古い運用例は履歴であり、この節を優先する。
 
-### 取得障害の診断と隔離（2026-12-02 UTC、改修候補）
+### 取得障害の診断と隔離（2026-12-02 UTC、実装済み）
 
-Issue [#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625) の初回実新カード取得で 10150 が `unclassified` となり後続3枚が未試行となった。取得の固定工程名・障害範囲・HTTPステータスだけを試行台帳と監視Issueに保存する。外部本文、URL、例外メッセージ、build ID は診断に含めない。取得成功後の明示的なカードJSON検証エラーに限ってカード単位で保留し、後続を処理する。HTTP異常・共有一覧／bootstrap・変換器の予期しない例外・未知障害・拒否・429は従来通り停止。未知障害は自動再試行しない。更新なし、待機、要対応、部分公開、公開を区別し、公開なしの要対応は日次失敗とする。部分公開時はブラウザ受入を妨げない。旧10150行には診断情報がないため、ユーザーの改修依頼に基づき `d077-diagnostic-retries.v1.json` に旧行SHA・カードID・開始可能日時を固定した1回限りの診断再試行を設定する。一般の原因未分類行は再試行しない。元行はGit履歴に保持し、予約後の行SHAが変わるため同じ承認は再利用できない。拒否・429・robots・既存DB・公開ゲートは従来通り。実取得・公開の成否は未確認。
+Issue [#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625) の初回実新カード取得で 10150 が `unclassified` となり後続3枚が未試行となった。取得の固定工程名・障害範囲・HTTPステータスだけを試行台帳と監視Issueに保存する。外部本文、URL、例外メッセージ、build ID は診断に含めない。取得成功後の明示的なカードJSON検証エラーに限ってカード単位で保留し、後続を処理する。HTTP異常・共有一覧／bootstrap・変換器の予期しない例外・未知障害・拒否・429は従来通り停止。未知障害は自動再試行しない。更新なし、待機、要対応、部分公開、公開を区別し、公開なしの要対応は日次失敗とする。部分公開時はブラウザ受入を妨げない。旧10150行には診断情報がないため、ユーザーの改修依頼に基づき `d077-diagnostic-retries.v1.json` に旧行SHA・カードID・開始可能日時を固定した1回限りの診断再試行を設定する。一般の原因未分類行は再試行しない。元行はGit履歴に保持し、予約後の行SHAが変わるため同じ承認は再利用できない。拒否・429・robots・既存DB・公開ゲートは従来通り。実取得・公開の後続実績は[status](../project/status.md)を参照。
 
 ### 一覧解析障害の個別復旧（2026-12-02 UTC）
 
-[本番run 46986971210](https://github.com/Nimrodx0/Umasupport/actions/runs/46986971210) で10150の再試行は `listing-parse / source` と判明。静的HTMLの既知IDリンク80%要件が陽性の対象リンクまで妨げていた。対象の正規リンクが静的HTMLに実在すれば全体の収録率に関係なく取得し、リンクがない場合は従来の完全性確認を維持する。個別に実ページを確認した4枚（10150、30325、30326、30327）は `d069-reviewed-card-urls.v1.json` に正規URLとIssue根拠だけ登録、一覧取得を省略するがrobots、URL、build ID、カードID、JSON、辞書、公開ゲートは維持。10150は新たに記録された行SHAに限り1回再試行。元行は履歴保持。全体の動的一覧発見ができない将来の未掲載／未発見カードの汎用解決は別途必要。実カード取得・公開は未検証。
+[本番run 46986971210](https://github.com/Nimrodx0/Umasupport/actions/runs/46986971210) で10150の再試行は `listing-parse / source` と判明。静的HTMLの既知IDリンク80%要件が陽性の対象リンクまで妨げていた。対象の正規リンクが静的HTMLに実在すれば全体の収録率に関係なく取得し、リンクがない場合は従来の完全性確認を維持する。個別に実ページを確認した4枚（10150、30325、30326、30327）は `d069-reviewed-card-urls.v1.json` に正規URLとIssue根拠だけ登録、一覧取得を省略するがrobots、URL、build ID、カードID、JSON、辞書、公開ゲートは維持。10150は新たに記録された行SHAに限り1回再試行。元行は履歴保持。全体の動的一覧発見ができない将来の未発見カードの汎用解決は別途必要。確認済みURLによる実新カード取得・公開・受入は成功（[status](../project/status.md)）。
 
 ### D-091 イベント未掲載と出典（2026-12-03 JST）
 

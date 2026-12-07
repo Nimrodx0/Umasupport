@@ -140,3 +140,13 @@ test('terminology governance keeps one canonical definition entry, agent instruc
  assert.match(index,/<a id="d-044"><\/a>/);
  assert.match(read('docs/project/roadmap.md'),/D\.3：専門用語と定義の正本/);
 });
+
+// Regression for the concrete stale current-state claims discovered 2026-12-07.
+test('D091 source rule and verified automatic append are not superseded by stale current claims',()=>{
+ const readme=read('README.md'),status=read('docs/project/status.md'),roadmap=read('docs/project/roadmap.md'),plan=read('docs/plans/product.md');
+ assert.match(readme,/D-091以降、疑義・欠損でもGameWith等の他サイトによる裁定・補完を行いません/);
+ assert.doesNotMatch(readme,/GameWithは具体的な疑義・欠損の個別裁定に用います/);
+ assert.doesNotMatch(status,/実新カードの自動増分後受入は未実施|実際の原因・再取得・増分公開・実ブラウザ受入は未確認/);
+ assert.doesNotMatch(roadmap,/次のゲートは実新カードの取得から公開・公開受入までの本番確認/);
+ assert.doesNotMatch(plan,/実新カードでの自動更新・公開受入検証は新ID出現時に行う/);
+});

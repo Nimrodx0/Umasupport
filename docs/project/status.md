@@ -1,6 +1,6 @@
 # 開発状況（現行スナップショット）
 
-**スナップショット更新日：2026-12-01。** アプリmain `b51c0fef`・専用DB revision 4・公開Chromium受入を照合した更新日。**測定日：2026-11-06。** 旧Pages実ブラウザ確認の基準日。以後の対象別の検証日は下表に示す。
+**スナップショット更新日：2026-12-07。** main `83deb302`、公開アプリ、専用DBおよび日次実行を照合した更新日。**測定日：2026-11-06。** 旧Pages実ブラウザ確認の基準日。以後の対象別の検証日は下表に示す。
 
 ここは現在の到達点・確認範囲・未検証の正本。作業順は[ロードマップ](roadmap.md)、終了条件と小工程は[詳細計画](../plans/index.md)、実験の版・数値・反例は[証拠索引](../evidence/catalog.md)、有効な判断は[決定索引](../decisions/index.md)を参照する。
 
@@ -8,19 +8,19 @@
 
 | 対象 | 確認日・版・範囲 |
 | --- | --- |
-| 公開アプリ | 2026-12-01、D-089、main `b51c0fef`、版 `20261201-ui-history-1`。[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46543835579)、通常入口・29資産SHA一致・[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46543837509)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46543837464)成功。履歴の直接操作はPR段階の1440/390/320px Chromiumで確認済み。 |
+| 公開アプリ | 2026-12-01、版 `20261201-comparison-fit-1`、main `5b38ce71` の[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46618903060)・[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46618906131)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46618906030)成功。最新main `83deb302` の[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46998818675)・[Pages配信](https://github.com/Nimrodx0/Umasupport/actions/runs/46998816657)成功。比較フィルターの実機操作は未確認。 |
 | 公開イベント | 2026-12-03 JST、専用DB revision 6（571カード・2,555件）、[公開Raw・Chromium受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)成功。新SSR3枚13件増分。Rビリーヴ10150未収録。 |
 | 実行時辞書・名簿 | 2026-11-30の[公開適性受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46343958653)で572カード・894スキル、404比較研究ラベル採用・照合保留0。金白は新系列1件を保留。イベントDBの571カードとは別。 |
 | 固定スキル研究 | 2026-11-25、D-052～D-059。固定881スキル・566カード、GlobalSim v77等の限定モデル。 [P2](../plans/skill-conditions/p2.md)・[P3](../plans/skill-conditions/p3.md) |
-| 自動更新 | [PR #626](https://github.com/Nimrodx0/Umasupport/pull/626)・[#627](https://github.com/Nimrodx0/Umasupport/pull/627)統合、[実新カード取得・増分公開・公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)でSSR3枚成功。10150はカードJSON解析保留。D-091の未掲載日次再試行とGameTora単独出典の改修候補は検証待ち。汎用動的一覧発見は未完成。 |
+| 自動更新 | 2026-12-03 JST、[#626](https://github.com/Nimrodx0/Umasupport/pull/626)・[#627](https://github.com/Nimrodx0/Umasupport/pull/627)・[#628](https://github.com/Nimrodx0/Umasupport/pull/628)統合。[実新カード取得・増分公開・公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)でSSR3枚13件成功（確認済みURLを使用）。[12月6日の日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/47650342866)成功、増分受入はスキップ。10150はイベント未掲載・有限再試行中（[#624](https://github.com/Nimrodx0/Umasupport/issues/624)）。未知IDの汎用URL発見と実障害からの公開受入再開は未検証。 |
 
 ## 現在の到達点と残る課題
 
 | 工程・領域 | 確認済みの到達点 | 残る課題・保留 |
 | --- | --- | --- |
-| W1：公開アプリ・操作性 | 本育成／継承育成、通常ヒント・公開イベント候補、選択・分岐・重複・目標カバー、所持・検索・保存／JSON復元。D-079新UI公開受入済み。D-081/082でデッキ内・両デッキ通算の最多獲得候補数を区別し、排他・打ち切り・到達条件を考慮した最大数別ソートを公開（#610、公開Chromiumで568枚中141枚が全分岐和集合より少ない最大値）。D060公開回帰の旧全分岐期待値不整合を修正し公開再検証成功。D-083で比較表の提供サポカ枠順を公開受入済み。D-084の入替差分・独立フィルター・枠操作はmain統合済み（#614/615、r6の公開適性回帰成功）。D-085〜088の閉鎖・詳細3列・フォーカス・階層復帰、D-089の編集履歴をmain統合・公開済み。比較画面の育成条件別適用範囲・脚質適性フィルターを追加（2026-12-01、[#622](https://github.com/Nimrodx0/Umasupport/pull/622)をmain統合、[コア・ブラウザCI](https://github.com/Nimrodx0/Umasupport/actions/runs/46618532249)、[通常入口の公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46618906131)、[D060公開回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46618906030)成功。新フィルター操作はモックデータのブラウザ試験で確認、実機操作は未確認。関連P3研究再実行は確認時点で進行中）。 | Windows／Android物理端末は利用者指示により保留。実際の利用で判明する操作上の問題を改善。 |
+| W1：公開アプリ・操作性 | 本育成／継承育成、通常ヒント・公開イベント候補、選択・分岐・重複・目標カバー、所持・検索・保存／JSON復元。D-079新UI公開受入済み。D-081/082でデッキ内・両デッキ通算の最多獲得候補数を区別し、排他・打ち切り・到達条件を考慮した最大数別ソートを公開（#610、公開Chromiumで568枚中141枚が全分岐和集合より少ない最大値）。D060公開回帰の旧全分岐期待値不整合を修正し公開再検証成功。D-083で比較表の提供サポカ枠順を公開受入済み。D-084の入替差分・独立フィルター・枠操作はmain統合済み（#614/615、r6の公開適性回帰成功）。D-085〜088の閉鎖・詳細3列・フォーカス・階層復帰、D-089の編集履歴をmain統合・公開済み。比較画面の育成条件別適用範囲・脚質適性フィルターを追加（2026-12-01、[#622](https://github.com/Nimrodx0/Umasupport/pull/622)をmain統合、[コア・ブラウザCI](https://github.com/Nimrodx0/Umasupport/actions/runs/46618532249)、[通常入口の公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46618906131)、[D060公開回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46618906030)成功。新フィルター操作はモックデータのブラウザ試験で確認、実機操作は未確認。関連P3研究再実行の最終結果はこのレビューの確認範囲外）。 | Windows／Android物理端末は利用者指示により保留。実際の利用で判明する操作上の問題を改善。 |
 | W2：データの公開条件 | 承認済みのイベントを通常入口で提供し、試用・未承認候補を分離。 | 旧固定25件中21件を公開・受入済み、4件はGameTora未掲載。公開条件の継続管理。 |
-| W3／W3.5：新カード更新 | 新ID検知、限定取得、事実変換、審査、専用DB増分公開を接続し自動公開を有効化。D-077/078の有限再試行・訂正機構を実装。D-080で承認済みの実データ増分・個別訂正の公開受入成功。 | 実新カードの自動取得から増分配信・公開受入まで、本番の再試行・公開後の失敗復帰は未検証。 |
+| W3／W3.5：新カード更新 | 新ID検知、限定取得、事実変換、審査、専用DB増分公開を接続し自動公開を有効化。D-077/078の有限再試行・訂正機構を実装。D-080で承認済みの実データ増分・個別訂正の公開受入成功。 | 確認済みURLによる実新カード自動取得・増分配信・公開受入は成功。未知IDの汎用URL発見、未掲載から収録への復帰、公開後の失敗復帰は未検証。 |
 | W4：個別データ差異 | 旧固定コホートと直接取得の審査経路を分離。 | SSR30240等、Checkerの残差、金白322組の独立マスター照合および新系列20494（閃脚気鋭・序／破／急）の上下関係保留（[#28](https://github.com/Nimrodx0/Umasupport/issues/28#issuecomment-7267518174)）。具体的根拠のある例外を扱う。 |
 | W5：運用品質 | キャッシュ・取得遮断・設定保護・固定旧版へのロールバック予行、自動ブラウザ回帰を実施。 | 物理端末・実運用の障害復帰とロールバック受入。 |
 | P0／P1 | 固定元条件監査・内部モデル実装済み。 | 出典更新時の回帰。 |
@@ -32,7 +32,7 @@
 
 ### 公開アプリ
 
-D-090（2026-12-01）：狭幅編成の履歴固定・PC小アイコン・狭幅編集モーダルの下端操作。候補版 `20261201-ui-history-2`。固定位置・タップ寸法・ナビとの分離・履歴操作の回帰を追加。CI・公開受入未確認。
+D-090（2026-12-01）：狭幅編成の履歴固定・PC小アイコン・狭幅編集モーダル下端操作。版 `20261201-ui-history-2`、[#621](https://github.com/Nimrodx0/Umasupport/pull/621) main統合、[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232050)・[公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232041)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232140)成功。物理端末は未確認。
 
 D-089（2026-12-01）：Undo／Redo公開版 `20261201-ui-history-1`。[#619](https://github.com/Nimrodx0/Umasupport/pull/619) の全6CI、[Core回帰・1440/390/320px](https://github.com/Nimrodx0/Umasupport/actions/runs/46541217685)成功。50操作のセッション履歴・自動保存・入力欄標準Undo・分岐と再読込を検証。公開29資産一致と既存機能受入は上表。[#620](https://github.com/Nimrodx0/Umasupport/pull/620) を統合し、[公開直接操作試験](https://github.com/Nimrodx0/Umasupport/actions/runs/46545501256) 成功（D089_PAGES_UNDO_REDO=PASS）。
 
@@ -51,7 +51,7 @@ D-079（[#597](https://github.com/Nimrodx0/Umasupport/pull/597)）はmain統合�
 - D-067/D-072/D-073：UmaSimの新規ID差分を起点にGameTora本体を限定直接取得。正常random・機械検証可能な2～3段の通常連続を独自事実へ変換し、未知構造・矛盾・具体的疑義は個別保留。旧派生GitHubは固定履歴用。
 - D-074/D-076：本番正本は専用 `data/events` の固定snapshotとmanifest。mainの旧DBは復旧用。日次設定はpublish、独立公開許可true、無期限共通方針。外部5文書の指紋監視・初回基準審査は廃止。新規対象0ならGameTora通信なし。robots・拒否・内容SHA・非破壊追加・公開Raw／ブラウザ受入を維持。
 - D-077/D-078：未掲載は初回JST日から7日後まで日次1回（最大8試行）。通信一時障害は24/48/96時間以上、総試行上限4回、429はRetry-Afterを尊重。明示拒否は停止し根拠付き明示解除を要求。カード単位の確定・保留、受入再開、審査付き個別訂正を実装。
-- 本番専用DBはD-080の手動承認済み増分・個別訂正でrevision 4、公開Raw／Chromium受入済み。合成連結試験（[#598](https://github.com/Nimrodx0/Umasupport/pull/598)）と対象0件の動作を実新カードの完全自動収録の実績と混同しない。D-077/078の詳細・制限は[現行更新運用](../how-to/event-data-branch-update.md)を参照。第三者の包括許諾・合法性の保証ではない。
+- D-091：GameToraのみを採用。10150はカードID確認済みJSONのイベント未掲載としてD-078の再試行中。実増分の現行実績は上表。確認済みURLによる収録成功と未知IDの汎用発見の成立は区別する。詳細・制限は[現行更新運用](../how-to/event-data-branch-update.md)を参照。第三者の包括許諾・合法性の保証ではない。
 
 ### スキル適性と集約
 
@@ -64,13 +64,13 @@ D-080：4カード20件と安心沢刺々美の現行特殊イベント1410（�
 
 - 公開イベント（公開JSON実測）：**2,521件**／**564カード**。この機械検査対象はmainの[承認済みJSON](../../poc/data/reviewed_events.v1.json)（固定復旧版）。現在の専用配信DBの件数は上表を参照。今後の専用DB増分時には配信版と固定復旧版を区別し、固定版用の検査値を配信版の件数で上書きしない。現行ゲーム全体の網羅率ではない。
 - 固定技術変換2,512件中、旧公開保留25件（GameWith補正1、別出典編集追加24）の当時の根拠は履歴。現在の扱いはD-080を優先。[公開承認監査](../evidence/events/phase2-no-inquiry-publication-assessment-20261102.md)・[出典例外分類](../evidence/events/phase2-source-lineage-exception-map-20261102.md)。
-- 吾妻R/SSR（10149/30323）の22イベントをD-070で正式追加（[#561](https://github.com/Nimrodx0/Umasupport/pull/561)）。スキル経路の部分収録で、非スキル数値・状態／シナリオ効果は未収録。以後の新規自動増分は未検証。
+- 吾妻R/SSR（10149/30323）の22イベントをD-070で正式追加（[#561](https://github.com/Nimrodx0/Umasupport/pull/561)）。スキル経路の部分収録で、非スキル数値・状態／シナリオ効果は未収録。後続の新規自動増分実績は冒頭の表を参照。
 
 ## 実装と検証の境界
 
 - **A 機構**：Node、固定・公開Chromium、異常系の自動回帰を実施。[Core CI](../../.github/workflows/ci.yml)。D-079のローカル全Node試験でWindows権限制限によるsymlink試験1件は未完。
 - **B データ**：固定出典・ID・公開承認・SHA等の検査済み範囲と、現行ゲーム全体の正確性・網羅性、第三者の利用条件の確認を区別する。
-- **C 実環境**：D-079公開Chromium受入済み、Windows／Android物理端末・Safari／Firefoxは未確認。公開320pxは未確認（ローカル320pxは確認済み）。D-080の手動承認済み実データ増分・訂正後の公開Chromium受入済み。実新カードの自動増分後受入は未実施。
+- **C 実環境**：D-079公開Chromium受入済み、Windows／Android物理端末・Safari／Firefoxは未確認。公開320pxは未確認（ローカル320pxは確認済み）。D-080の手動承認済み実データ増分・訂正後の公開Chromium受入済み。実新カードの自動増分後の公開Chromium受入も上表の範囲で成功。物理端末・実障害復帰は未確認。
 
 ## 更新同期の必須ルール
 
@@ -88,10 +88,4 @@ D-080：4カード20件と安心沢刺々美の現行特殊イベント1410（�
 - <a id="pトラックの直近の根拠"></a>[Pトラックの直近の根拠](../archive/status-before-snapshot-rework-20261130.md#pトラックの直近の根拠)
 - <a id="d-060公開承認等価集計現行方針"></a>[D-060：公開承認・等価集計（現行方針）](../archive/status-before-snapshot-rework-20261130.md#d-060公開承認等価集計現行方針)
 
-### 新カード取得障害の改修候補（2026-12-02 UTC）
-
-[#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https://github.com/Nimrodx0/Umasupport/issues/625)、[初回実新カード日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/46754509685)：568/572カード、10150が原因未分類で停止、30325/30326/30327は未試行。固定診断メタデータ、カード局所異常の隔離、日次結果区分を追加し、旧10150行のSHAに限定した一度の診断再試行を設定する候補。実際の原因・再取得・増分公開・実ブラウザ受入は未確認。
-
-2026-12-02 UTC：PR #626 の[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46923237582)・[文書CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46923237244)成功、main `1a009cc4` に統合。[実新カードrun](https://github.com/Nimrodx0/Umasupport/actions/runs/46986971210) は10150 `listing-parse / source` で失敗、異常を失敗表示できた。4枚のGameTora正規ページを個別確認し、対象リンク陽性の独立採用と確認済みURLによる限定復旧を改修候補とした。公開DB revision 4、568カード・2542イベントは未更新。汎用動的一覧の解決と実収録は未確認。
-
-2026-12-03 JST：#627のCI・main統合・公開受入成功。DB revision 6（571枚、2555件）。D-091利用者再確認：Rビリーヴのイベント未掲載は初回個別JSON取得日12月3日から12月10日まで日次再試行、以後異常保留。他サイト参照・補完廃止。新しい未掲載判定と旧行の限定再試行設定は改修候補、CI・実再取得は未確認。
+- [12月3日までの取得障害・改修経過を含む固定スナップショット](https://github.com/Nimrodx0/Umasupport/blob/83deb302716a64801815def6537af0b745193477/docs/project/status.md)。当時の未完記述は履歴であり、冒頭の現状を優先する。
