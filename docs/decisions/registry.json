@@ -11,12 +11,26 @@
   ],
   "entries": [
     {
+      "id": "D-094",
+      "date": "2026-12-07",
+      "heading": "2026-12-07：他馬スキル・体力・速度状態10件を定性的に汎用確定する",
+      "status": "current",
+      "relation": [],
+      "note": "D-093の10件の判定留保を解除し汎用確定。累計34汎用・5逃げ向けを追加。定性的に明確な条件は追加定量研究を必須にしない。元適用範囲・既存ラベル・公開検証は維持。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-094",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-094",
+      "reviewedAt": "2026-12-07"
+    },
+    {
       "id": "D-093",
       "date": "2026-12-07",
       "heading": "2026-12-07：人気・相手構成・体力等・先頭リード26件の定性判定方針を採用する",
-      "status": "current",
-      "relation": [],
-      "note": "人気4・相手脚質構成7を汎用、先頭リード5を逃げ向け。他馬スキル2・体力等8は汎用を基本とし前回の留保と個別確認を維持。公開検証は別。",
+      "status": "qualified",
+      "relation": [
+        "D-094"
+      ],
+      "note": "人気4・相手脚質構成7を汎用、先頭リード5を逃げ向け。残10件の旧留保はD-094で解除し汎用確定。",
       "sourcePath": "docs/decisions/log.md",
       "sourceAnchor": "decision-d-093",
       "assessmentBasis": "docs/decisions/log.md#decision-d-093",
