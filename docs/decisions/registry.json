@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-07",
   "description": "Editorial status classification for historic owner decisions. Only primary records are authoritative; not a substitute for requirements or formal approval.",
   "source": "docs/decisions/log.md",
   "allowedStatuses": [
@@ -10,6 +10,44 @@
     "review-required"
   ],
   "entries": [
+    {
+      "id": "D-094",
+      "date": "2026-12-07",
+      "heading": "2026-12-07：他馬スキル・体力・速度状態10件を定性的に汎用確定する",
+      "status": "current",
+      "relation": [],
+      "note": "D-093の10件の判定留保を解除し汎用確定。累計34汎用・5逃げ向けを追加。定性的に明確な条件は追加定量研究を必須にしない。元適用範囲・既存ラベル・公開検証は維持。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-094",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-094",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "D-093",
+      "date": "2026-12-07",
+      "heading": "2026-12-07：人気・相手構成・体力等・先頭リード26件の定性判定方針を採用する",
+      "status": "qualified",
+      "relation": [
+        "D-094"
+      ],
+      "note": "人気4・相手脚質構成7を汎用、先頭リード5を逃げ向け。残10件の旧留保はD-094で解除し汎用確定。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-093",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-093",
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "D-092",
+      "date": "2026-12-07",
+      "heading": "2026-12-07：発動回数・装備依存の13スキルを脚質汎用とする",
+      "status": "current",
+      "relation": [],
+      "note": "発動回数8件と個別承認5件を脚質汎用とする。元適用範囲・履歴を維持し、発動率の同値や他の依存条件への自動拡張はしない。公開接続・受入は別。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-092",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-092",
+      "reviewedAt": "2026-12-07"
+    },
     {
       "id": "D-091",
       "date": "2026-12-03",
