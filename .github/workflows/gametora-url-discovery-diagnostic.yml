@@ -1,0 +1,50 @@
+name: One-off GameTora URL discovery diagnostic
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/gametora-url-discovery-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.head_ref == 'fix/gametora-url-discovery-20261207' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inspect listing and robots-advertised sitemap for pending ID only (no card/event visits)
+        run: |
+          node <<'NODE'
+          const {checkRobots,listingCoverage}=require('./poc/src/d069_card_json_transport.cjs');
+          const origin='https://gametora.com', target='10150';
+          const {canonicalSupportUrl}=require('./poc/src/official_gametora_new_card_locator.cjs');
+          const wait=ms=>new Promise(r=>setTimeout(r,ms));
+          let robots=null;
+          async function read(path,cap=3000000){
+            if(robots!==null){checkRobots(robots,path);await wait(6000);}
+            const url=origin+path;
+            const r=await fetch(url,{redirect:'manual',credentials:'omit',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'Umasupport-readonly-card-json-probe/0.1'}});
+            console.log('HTTP '+path+' '+r.status+' '+(r.headers.get('content-type')||'').split(';')[0]);
+            if(r.status!==200||r.url!==url)throw Error('Source response not successful; stop');
+            const reader=r.body.getReader(),chunks=[];let n=0;
+            try {for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>cap)throw Error('Response cap');chunks.push(Buffer.from(value));}}finally{await reader.cancel().catch(()=>{});}
+            return Buffer.concat(chunks).toString('utf8');
+          }
+          (async()=>{
+            robots=await read('/robots.txt',100000);
+            const html=await read('/ja/umamusume/supports');
+            const clean=html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'').replace(/<!--[\s\S]*?-->/g,'');
+            const anchors=[...clean.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])([^"']+)\1[^>]*>/gi)].map(x=>canonicalSupportUrl(x[2])).filter(Boolean);
+            console.log(JSON.stringify({staticCardCount:new Set(anchors.map(p=>p.cardId)).size,targetFound:anchors.some(p=>p.cardId===target)}));
+            const hit=html.match(/<script\b(?=[^>]*\bid=["']__NEXT_DATA__["'])[^>]*>([\s\S]*?)<\/script\s*>/i);
+            if(hit){const p=JSON.parse(hit[1]);console.log(JSON.stringify({page:p.page,propsKeys:Object.keys(p.props?.pageProps||{}),scriptCount:(html.match(/<script\b/gi)||[]).length}));}
+            if(!robots.split(/\r?\n/).some(s=>/^\s*Sitemap:\s*https:\/\/gametora\.com\/sitemap\.xml\s*$/i.test(s)))throw Error('Exact public sitemap not advertised; stop');
+            const xml=await read('/sitemap.xml',5000000);
+            const locs=[...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(x=>x[1].trim());
+            const card=locs.map(canonicalSupportUrl).filter(Boolean);
+            console.log(JSON.stringify({urlset:/<urlset\b/.test(xml),index:/<sitemapindex\b/.test(xml),locations:locs.length,cardLinks:card.length,targetFound:card.some(x=>x.cardId===target),sameOriginSitemaps:locs.filter(x=>/^https:\/\/gametora\.com\/[a-zA-Z0-9_/-]+\.xml$/.test(x)).slice(0,10)}));
+          })().catch(e=>{console.error('Diagnostic stopped: '+e.message);process.exitCode=1;});
+          NODE

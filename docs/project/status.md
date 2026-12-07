@@ -12,7 +12,7 @@
 | 公開イベント | 2026-12-03 JST、専用DB revision 6（571カード・2,555件）、[公開Raw・Chromium受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)成功。新SSR3枚13件増分。Rビリーヴ10150未収録。 |
 | 実行時辞書・名簿 | 2026-11-30の[公開適性受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46343958653)で572カード・894スキル、404比較研究ラベル採用・照合保留0。金白は新系列1件を保留。イベントDBの571カードとは別。 |
 | 固定スキル研究 | 2026-11-25、D-052～D-059。固定881スキル・566カード、GlobalSim v77等の限定モデル。 [P2](../plans/skill-conditions/p2.md)・[P3](../plans/skill-conditions/p3.md) |
-| 自動更新 | 2026-12-03 JST、[#626](https://github.com/Nimrodx0/Umasupport/pull/626)・[#627](https://github.com/Nimrodx0/Umasupport/pull/627)・[#628](https://github.com/Nimrodx0/Umasupport/pull/628)統合。[実新カード取得・増分公開・公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)でSSR3枚13件成功（確認済みURLを使用）。[12月6日の日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/47650342866)成功、増分受入はスキップ。10150はイベント未掲載・有限再試行中（[#624](https://github.com/Nimrodx0/Umasupport/issues/624)）。未知IDの汎用URL発見と実障害からの公開受入再開は未検証。 |
+| 自動更新 | 2026-12-03 JST、[#626](https://github.com/Nimrodx0/Umasupport/pull/626)・[#627](https://github.com/Nimrodx0/Umasupport/pull/627)・[#628](https://github.com/Nimrodx0/Umasupport/pull/628)統合。[実新カード取得・増分公開・公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)でSSR3枚13件成功（確認済みURLを使用）。[12月6日の日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/47650342866)成功、増分受入はスキップ。10150はイベント未掲載・有限再試行中（[#624](https://github.com/Nimrodx0/Umasupport/issues/624)）。未知IDの汎用URL発見と実障害からの公開受入再開は未検証。保留中の10150を対象とした一覧・公式サイトマップの読み取り専用診断を準備（カード個別ページ／イベントの再取得なし、結果未確認）。 |
 
 ## 現在の到達点と残る課題
 
