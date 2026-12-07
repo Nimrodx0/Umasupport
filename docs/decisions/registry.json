@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-07",
   "description": "Editorial status classification for historic owner decisions. Only primary records are authoritative; not a substitute for requirements or formal approval.",
   "source": "docs/decisions/log.md",
   "allowedStatuses": [
@@ -10,6 +10,18 @@
     "review-required"
   ],
   "entries": [
+    {
+      "id": "D-092",
+      "date": "2026-12-07",
+      "heading": "2026-12-07：発動回数・装備依存の13スキルを脚質汎用とする",
+      "status": "current",
+      "relation": [],
+      "note": "発動回数8件と個別承認5件を脚質汎用とする。元適用範囲・履歴を維持し、発動率の同値や他の依存条件への自動拡張はしない。公開接続・受入は別。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-092",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-092",
+      "reviewedAt": "2026-12-07"
+    },
     {
       "id": "D-091",
       "date": "2026-12-03",
