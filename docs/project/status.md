@@ -12,7 +12,7 @@
 | 公開イベント | 2026-12-03 JST、専用DB revision 6（571カード・2,555件）、[公開Raw・Chromium受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)成功。新SSR3枚13件増分。Rビリーヴ10150未収録。 |
 | 実行時辞書・名簿 | 2026-11-30の[公開適性受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46343958653)で572カード・894スキル、404比較研究ラベル採用・照合保留0。金白は新系列1件を保留。イベントDBの571カードとは別。 |
 | 固定スキル研究 | 2026-11-25、D-052～D-059。固定881スキル・566カード、GlobalSim v77等の限定モデル。 [P2](../plans/skill-conditions/p2.md)・[P3](../plans/skill-conditions/p3.md) |
-| 自動更新 | 2026-12-03 JST、[#626](https://github.com/Nimrodx0/Umasupport/pull/626)・[#627](https://github.com/Nimrodx0/Umasupport/pull/627)・[#628](https://github.com/Nimrodx0/Umasupport/pull/628)統合。[実新カード取得・増分公開・公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)でSSR3枚13件成功（確認済みURLを使用）。[12月6日の日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/47650342866)成功、増分受入はスキップ。10150はイベント未掲載・有限再試行中（[#624](https://github.com/Nimrodx0/Umasupport/issues/624)）。未知IDの汎用URL発見と実障害からの公開受入再開は未検証。保留中の10150を対象とした一覧・公式サイトマップの読み取り専用診断を準備（カード個別ページ／イベントの再取得なし、結果未確認）。 |
+| 自動更新 | 2026-12-03 JST、[#626](https://github.com/Nimrodx0/Umasupport/pull/626)・[#627](https://github.com/Nimrodx0/Umasupport/pull/627)・[#628](https://github.com/Nimrodx0/Umasupport/pull/628)統合。[実新カード取得・増分公開・公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46988085866)でSSR3枚13件成功（確認済みURLを使用）。[12月6日の日次run](https://github.com/Nimrodx0/Umasupport/actions/runs/47650342866)成功、増分受入はスキップ。10150はイベント未掲載・有限再試行中（[#624](https://github.com/Nimrodx0/Umasupport/issues/624)）。未知IDの汎用URL発見と実障害からの公開受入再開は未検証。[公式一覧診断](https://github.com/Nimrodx0/Umasupport/actions/runs/47737813457)で静的一覧3リンク・サイトマップ572カードURL、10150の正規URLを確認（個別ページ／イベント再取得なし）。同一オリジン公式サイトマップの限定発見を実装候補とした。統合CI・新規未知IDの本番収録は未確認。 |
 
 ## 現在の到達点と残る課題
 
@@ -37,6 +37,8 @@ D-090（2026-12-01）：狭幅編成の履歴固定・PC小アイコン・狭幅
 D-089（2026-12-01）：Undo／Redo公開版 `20261201-ui-history-1`。[#619](https://github.com/Nimrodx0/Umasupport/pull/619) の全6CI、[Core回帰・1440/390/320px](https://github.com/Nimrodx0/Umasupport/actions/runs/46541217685)成功。50操作のセッション履歴・自動保存・入力欄標準Undo・分岐と再読込を検証。公開29資産一致と既存機能受入は上表。[#620](https://github.com/Nimrodx0/Umasupport/pull/620) を統合し、[公開直接操作試験](https://github.com/Nimrodx0/Umasupport/actions/runs/46545501256) 成功（D089_PAGES_UNDO_REDO=PASS）。
 
 D-088（2026-12-01）：モーダルを一段ずつ閉じる。`20261201-ui-modal-1`、[#618](https://github.com/Nimrodx0/Umasupport/pull/618) 全6CI・[公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46540901301)成功。多段遷移・親状態復帰・閉鎖手段・保存不変の固定Chromium回帰成功。
+
+D-085/086（2026-11-30）：[#613](https://github.com/Nimrodx0/Umasupport/pull/613) のr7は[公開機能受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607916)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46397607860)成功。通常入口、詳細3列、閉鎖、提供枠順、復旧をChromiumで確認。物理端末未検証。旧文書PR [#616](https://github.com/Nimrodx0/Umasupport/pull/616) の証拠を保全する。
 
 D-087（2026-12-01）：候補検索欄の自動フォーカスを廃止し、頻用条件操作／チップ解除後に操作対象へ復帰。`20261201-ui-focus-1`、[#617](https://github.com/Nimrodx0/Umasupport/pull/617) 全CI・[公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46535380908)成功。
 

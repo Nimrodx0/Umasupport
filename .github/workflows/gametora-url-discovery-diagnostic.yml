@@ -35,23 +35,18 @@ jobs:
           }
           (async()=>{
             robots=await read('/robots.txt',100000);
+            const {discoverSitemapCoverage}=require('./poc/src/d069_card_json_transport.cjs');
             const html=await read('/ja/umamusume/supports');
-            const clean=html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'').replace(/<!--[\s\S]*?-->/g,'');
-            const anchors=[...clean.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])([^"']+)\1[^>]*>/gi)].map(x=>canonicalSupportUrl(x[2])).filter(Boolean);
-            console.log(JSON.stringify({staticCardCount:new Set(anchors.map(p=>p.cardId)).size,targetFound:anchors.some(p=>p.cardId===target)}));
-            const hit=html.match(/<script\b(?=[^>]*\bid=["']__NEXT_DATA__["'])[^>]*>([\s\S]*?)<\/script\s*>/i);
-            if(hit){const p=JSON.parse(hit[1]);console.log(JSON.stringify({page:p.page,propsKeys:Object.keys(p.props?.pageProps||{}),scriptCount:(html.match(/<script\b/gi)||[]).length}));}
-            if(!robots.split(/\r?\n/).some(s=>/^\s*Sitemap:\s*https:\/\/gametora\.com\/sitemap\.xml\s*$/i.test(s)))throw Error('Exact public sitemap not advertised; stop');
-            const xml=await read('/sitemap.xml',5000000);
-            const locs=[...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(x=>x[1].trim());
-            const card=locs.map(canonicalSupportUrl).filter(Boolean);
-            console.log(JSON.stringify({urlset:/<urlset\b/.test(xml),index:/<sitemapindex\b/.test(xml),locations:locs.length,cardLinks:card.length,targetFound:card.some(x=>x.cardId===target),sameOriginSitemaps:locs.filter(x=>/^https:\/\/gametora\.com\/[a-zA-Z0-9_/-]+\.xml$/.test(x)).slice(0,10)}));
-            const children=locs.filter(x=>/^https:\/\/gametora\.com\/sitemap-[0-9]{1,3}\.xml$/.test(x));
-            if(!/<sitemapindex\b/.test(xml)||children.length!==1||locs.length!==1)throw Error('Unexpected sitemap index; stop');
-            const child=await read(new URL(children[0]).pathname,5000000);
-            const childLocs=[...child.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(x=>x[1].trim());
-            const links=childLocs.map(canonicalSupportUrl).filter(Boolean);
-            console.log(JSON.stringify({urlset:/<urlset\b/.test(child),locations:childLocs.length,cardLinks:links.length,targetLinks:links.filter(x=>x.cardId===target).map(x=>x.url)}));
-
+            // Use fixed public catalog numeric IDs only as the coverage baseline.
+            const knownIds=require('./poc/data/reviewed_events.v1.json').cards.map(x=>x.cardId);
+            const staticCoverage=listingCoverage(html,knownIds);
+            if(staticCoverage.links.map(canonicalSupportUrl).filter(Boolean).some(x=>x.cardId===target))throw Error('Diagnostic no longer exercises missing static link');
+            const coverage=await discoverSitemapCoverage({robots,knownIds,read:async(url,type,cap)=>{
+              if(type!=='xml'||new URL(url).origin!==origin)throw Error('Unexpected diagnostic scope');
+              return read(new URL(url).pathname,cap);
+            }});
+            const hits=coverage.links.map(canonicalSupportUrl).filter(x=>x?.cardId===target);
+            if(!coverage.complete||hits.length!==1||hits[0].url!==origin+'/ja/umamusume/supports/10150-believe')throw Error('Live discovery verification failed');
+            console.log(JSON.stringify({liveSitemapCoverage:coverage.complete,canonicalCardLinks:coverage.links.length,targetCardId:target,exactMatch:true,cardVisits:0}));
           })().catch(e=>{console.error('Diagnostic stopped: '+e.message);process.exitCode=1;});
           NODE

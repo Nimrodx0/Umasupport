@@ -1,6 +1,7 @@
 'use strict';
 // D072: bounded observation of new unattempted cards only.
-// No redirect following, credentials, retries, raw disk output or fallback.
+// No redirect following, credentials, retries or raw disk output.
+// URL discovery may use the explicitly advertised same-origin sitemap; never guess a slug.
 const {LISTING,canonicalSupportUrl,resolveListedPages}=require('./official_gametora_new_card_locator.cjs');
 const {extractBuildId,cardJsonUrl,inspectCardJson,EventsNotListed}=require('./official_gametora_card_json.cjs');
 const fail=s=>{throw Error('D069 JSON transport: '+s);};
@@ -87,10 +88,71 @@ function listingCoverage(html,knownIds){
  const clean=html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'').replace(/<!--[\s\S]*?-->/g,'');
  const links=[...clean.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])([^"']+)\1[^>]*>/gi)].map(x=>x[2]);
  if(links.length>10000)fail('listing cap');
+ return coverageFromLinks(links,knownIds);
+}
+function coverageFromLinks(links,knownIds){
+ if(!Array.isArray(links)||links.length>10000||!Array.isArray(knownIds)||knownIds.length<100)fail('listing baseline');
  const known=new Set(knownIds),seen=new Set();
  for(const x of links){const p=canonicalSupportUrl(x);if(p&&known.has(p.cardId))seen.add(p.cardId);}
  return {links,complete:seen.size>=100&&seen.size>=Math.floor(known.size*0.8)};
 }
+// Public sitemap metadata only. Fixed observed root URL, at most two
+// explicitly listed same-origin numbered child maps; no recursive crawling,
+// arbitrary external links, guessed child names, card visits or raw storage.
+const SITEMAP=ORIGIN+'/sitemap.xml';
+const CHILD_SITEMAP=/^https:\/\/gametora\.com\/sitemap-[0-9]{1,3}\.xml$/;
+function sitemapAdvertised(robots){
+ return typeof robots==='string'&&robots.split(/\r?\n/).some(line=>
+  /^\s*Sitemap\s*:\s*https:\/\/gametora\.com\/sitemap\.xml\s*$/i.test(line.replace(/#.*/,'')));
+}
+function sitemapLocations(xml){
+ if(typeof xml!=='string'||Buffer.byteLength(xml)>5000000||/<!DOCTYPE|<!ENTITY/i.test(xml))fail('sitemap size or declaration');
+ const clean=xml.replace(/<!--[\s\S]*?-->/g,'').replace(/^\uFEFF/,'');
+ const root=/^\s*(?:<\?xml\s+[^?]*\?>\s*)?<(urlset|sitemapindex)(?:\s[^>]*)?>([\s\S]*?)<\/\1>\s*$/.exec(clean);
+ if(!root)fail('sitemap root');
+ const tag=root[1]==='urlset'?'url':'sitemap';
+ const entry=new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+tag+'>','g');
+ const locations=[];let end=0;
+ for(const hit of root[2].matchAll(entry)){
+  if(root[2].slice(end,hit.index).trim())fail('sitemap entry structure');
+  end=hit.index+hit[0].length;
+  const locs=[...hit[1].matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)];
+  if(locs.length!==1||locations.length>=50000)fail('sitemap location shape or cap');
+  const loc=locs[0][1].trim();
+  if(!loc||loc.length>2048)fail('sitemap location size');
+  locations.push(loc);
+ }
+ if(root[2].slice(end).trim()||!locations.length)fail('sitemap entries');
+ return {kind:root[1],locations};
+}
+async function discoverSitemapCoverage({robots,read,knownIds}){
+ if(!sitemapAdvertised(robots)||typeof read!=='function')fail('sitemap not advertised');
+ const get=async url=>{
+  const xml=await read(url,'xml',5000000,'listing-fetch');
+  return phase('listing-parse',()=>sitemapLocations(xml));
+ };
+ const root=await get(SITEMAP);
+ let locations=root.locations;
+ if(root.kind==='sitemapindex'){
+  if(locations.length>2||new Set(locations).size!==locations.length||
+     locations.some(x=>!CHILD_SITEMAP.test(x)))phase('listing-parse',()=>fail('sitemap index scope'));
+  const children=[];
+  for(const url of locations){
+   const child=await get(url);
+   if(child.kind!=='urlset')phase('listing-parse',()=>fail('nested sitemap index'));
+   children.push(...child.locations);
+  }
+  locations=children;
+ }
+ const links=[];
+ for(const href of locations){
+  if(!href.startsWith(ORIGIN+'/ja/umamusume/supports/'))continue;
+  const page=canonicalSupportUrl(href);
+  if(page&&(href===page.url||href===page.url+'/'))links.push(page.url);
+ }
+ return phase('listing-parse',()=>coverageFromLinks([...new Set(links)],knownIds));
+}
+
 function listingLinks(html,knownIds){
  const {links,complete}=listingCoverage(html,knownIds);
  if(!complete)fail('listing incomplete or client-rendered');
@@ -117,12 +179,14 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
  return async ids=>{
   if(!Array.isArray(ids)||ids.length>2||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!ID.test(id)))fail('target scope');
   if(!ids.length)return [];
-  let robots=automaticAuthorized?session?.robots??null:null,requests=0;
+  let robots=automaticAuthorized?session?.robots??null:null,requests=0,sitemapRequests=0;
   async function read(url,type,cap,stage){
    let status=null;
    try{
    const u=new URL(url);
-   if(u.origin!==ORIGIN||u.search||u.hash||u.username||u.password||++requests>5)fail('request scope');
+   const sitemapRequest=stage==='listing-fetch'&&(url===SITEMAP||CHILD_SITEMAP.test(url));
+   if(u.origin!==ORIGIN||u.search||u.hash||u.username||u.password||++requests>8||
+      (sitemapRequest?++sitemapRequests>3:requests-sitemapRequests>5))fail('request scope');
    if(url!==ROBOTS)checkRobots(robots,u.pathname);
    if(url!==ROBOTS||automaticAuthorized&&lastRequest)await sleep(6000);
    lastRequest=true;
@@ -133,7 +197,9 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
    if(r.status===429)throw new TransportFailure('rate-limited',parseRetryAfter(r.headers.get('retry-after')));
    if([401,403,451].includes(r.status))throw new TransportFailure('source-refused');
    if(r.status>=500&&r.status<=599)throw new TransportFailure('network-transient',parseRetryAfter(r.headers.get('retry-after')));
-   if(r.status!==200||r.url!==url||!String(r.headers.get('content-type')).toLowerCase().includes(type))fail('HTTP or content failure');
+   const contentType=String(r.headers.get('content-type')).toLowerCase();
+   const typeMatches=type==='xml'?/^(?:application|text)\/xml(?:;|$)/.test(contentType):contentType.includes(type);
+   if(r.status!==200||r.url!==url||!typeMatches)fail('HTTP or content failure');
    if(!r.body?.getReader)fail('response body');
    const rd=r.body.getReader(),chunks=[];let n=0;
    try{while(true){const {done,value}=await rd.read();if(done)break;n+=value.length;if(n>cap)fail('response cap');chunks.push(Buffer.from(value));}}
@@ -143,7 +209,7 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
    }catch(e){throw annotate(e,stage,'source',Number.isInteger(status)&&status>=100&&status<=599?status:null);}
   }
   if(robots===null)robots=await read(ROBOTS,'text/plain',100000,'robots');
-  if(automaticAuthorized&&!session)session={robots,coverage:null,buildId:null};
+  if(automaticAuthorized&&!session)session={robots,coverage:null,sitemapCoverage:null,buildId:null};
   const unresolved=ids.filter(id=>!reviewed.has(id));
   let coverage=automaticAuthorized?session.coverage:null;
   if(unresolved.length&&!coverage){
@@ -151,10 +217,22 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
    coverage=phase('listing-parse',()=>listingCoverage(html,knownIds));
    if(automaticAuthorized)session.coverage=coverage;
   }
-  const discovered=phase('card-locator',()=>resolveListedPages({targetCardIds:unresolved,hrefs:coverage?.links??[]}));
-  // Do not let an incomplete list imply a card is not listed; continue with
-  // positive links only in the automatic single-card acquisition contract.
-  if(discovered.some(p=>p.status!=='listed')&&!coverage?.complete)phase('listing-parse',()=>fail('listing incomplete or client-rendered'));
+  let discovered=phase('card-locator',()=>resolveListedPages({targetCardIds:unresolved,hrefs:coverage?.links??[]}));
+  // Only on missing targets, not on a failed/refused HTTP request. Incomplete
+  // static HTML is common; the site's advertised sitemap can provide exact
+  // positive URL evidence and is shared across batches in this execution.
+  let sitemapCoverage=automaticAuthorized?session.sitemapCoverage:null;
+  if(discovered.some(p=>p.status!=='listed')&&sitemapAdvertised(robots)){
+   if(!sitemapCoverage){
+    sitemapCoverage=await discoverSitemapCoverage({robots,read,knownIds});
+    if(automaticAuthorized)session.sitemapCoverage=sitemapCoverage;
+   }
+   const links=[...new Set([...(coverage?.links??[]),...sitemapCoverage.links])];
+   discovered=phase('card-locator',()=>resolveListedPages({targetCardIds:unresolved,hrefs:links}));
+  }
+  // A partial listing or sitemap cannot establish URL absence. Even a
+  // complete index's missing URL is not evidence of zero in-game events.
+  if(discovered.some(p=>p.status!=='listed')&&!coverage?.complete&&!sitemapCoverage?.complete)phase('listing-parse',()=>fail('listing incomplete or client-rendered'));
   const pages=ids.map(id=>reviewed.has(id)?{cardId:id,status:'listed',url:reviewed.get(id)}:discovered.find(p=>p.cardId===id));
   let buildId=automaticAuthorized?session.buildId:null;
   const result=[];
@@ -178,4 +256,4 @@ function createObserver({fetchImpl=fetch,sleep=wait,knownIds,manualAuthorized=fa
   return result;
  };
 }
-module.exports={checkRobots,listingLinks,listingCoverage,reviewedUrls,createObserver,failureCode,retryAfter,parseRetryAfter,annotate,diagnostic,validDiagnostic};
+module.exports={checkRobots,listingLinks,listingCoverage,sitemapAdvertised,sitemapLocations,discoverSitemapCoverage,reviewedUrls,createObserver,failureCode,retryAfter,parseRetryAfter,annotate,diagnostic,validDiagnostic};
