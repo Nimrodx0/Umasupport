@@ -55,7 +55,7 @@ Issue [#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https:/
 
 ### 一覧解析障害の個別復旧（2026-12-02 UTC）
 
-[本番run 46986971210](https://github.com/Nimrodx0/Umasupport/actions/runs/46986971210) で10150の再試行は `listing-parse / source` と判明。静的HTMLの既知IDリンク80%要件が陽性の対象リンクまで妨げていた。対象の正規リンクが静的HTMLに実在すれば全体の収録率に関係なく取得し、リンクがない場合は従来の完全性確認を維持する。個別に実ページを確認した4枚（10150、30325、30326、30327）は `d069-reviewed-card-urls.v1.json` に正規URLとIssue根拠だけ登録、一覧取得を省略するがrobots、URL、build ID、カードID、JSON、辞書、公開ゲートは維持。10150は新たに記録された行SHAに限り1回再試行。元行は履歴保持。全体の動的一覧発見ができない将来の未発見カードの汎用解決は別途必要。確認済みURLによる実新カード取得・公開・受入は成功（[status](../project/status.md)）。
+[本番run 46986971210](https://github.com/Nimrodx0/Umasupport/actions/runs/46986971210) で10150の再試行は `listing-parse / source` と判明。静的HTMLの既知IDリンク80%要件が陽性の対象リンクまで妨げていた。対象の正規リンクが静的HTMLに実在すれば全体の収録率に関係なく取得し、リンクがない場合は従来の完全性確認を維持する。個別に実ページを確認した4枚（10150、30325、30326、30327）は `d069-reviewed-card-urls.v1.json` に正規URLとIssue根拠だけ登録、一覧取得を省略するがrobots、URL、build ID、カードID、JSON、辞書、公開ゲートは維持。10150は新たに記録された行SHAに限り1回再試行。元行は履歴保持。動的一覧の不足に対しては後述の公式サイトマップによる限定発見を用いる。確認済みURLによる実新カード取得・公開・受入は成功（[status](../project/status.md)）。
 
 ### D-091 イベント未掲載と出典（2026-12-03 JST）
 
@@ -63,4 +63,4 @@ Issue [#624](https://github.com/Nimrodx0/Umasupport/issues/624)／[#625](https:/
 
 ### 公式サイトマップによる限定URL発見（2026-12-07）
 
-[読取専用診断](https://github.com/Nimrodx0/Umasupport/actions/runs/47737813457)で静的HTMLに日本語サポカ正規リンク3件、Next.js pageProps空、robotsに明記された `/sitemap.xml` のindexから `/sitemap-0.xml`（4,761 location、サポカ正規URL572件）、保留10150の正規URL一致を確認した。個別カードページ・イベントは再取得していない。一般化候補は既知URL／静的正規リンク優先、欠けた対象IDだけを公式サイトマップで解決。同一オリジンの明示indexと数字付き子map最大2件のみ、最大3追加メタデータ要求（各5MB上限）、従来の最大2カード・6秒間隔・robots・HTTP拒否/429・リダイレクト禁止を維持する。既存カードの個別ページ訪問・全件イベント取得・元データ保存は行わない。URLの推測はしない。不完全一覧・矛盾URL・未知形式は異常、十分な既知ID被覆がある索引上の未掲載はゲーム内イベント不存在を意味しない。公開ゲートは不変。実装候補の回帰・本番未知IDの収録は未確認。
+[読取専用診断](https://github.com/Nimrodx0/Umasupport/actions/runs/47737813457)で静的HTMLに日本語サポカ正規リンク3件、Next.js pageProps空、robotsに明記された `/sitemap.xml` のindexから `/sitemap-0.xml`（4,761 location、サポカ正規URL572件）、保留10150の正規URL一致を確認した。個別カードページ・イベントは再取得していない。実装は既知URL／静的正規リンク優先、欠けた対象IDだけを公式サイトマップで解決。同一オリジンの明示indexと数字付き子map最大2件のみ、最大3追加メタデータ要求（各5MB上限）、従来の最大2カード・6秒間隔・robots・HTTP拒否/429・リダイレクト禁止を維持する。既存カードの個別ページ訪問・全件イベント取得・元データ保存は行わない。URLの推測はしない。不完全一覧・矛盾URL・未知形式は異常、十分な既知ID被覆がある索引上の未掲載はゲーム内イベント不存在を意味しない。公開ゲートは不変。[実装による実サイト発見試験](https://github.com/Nimrodx0/Umasupport/actions/runs/47738180845)で572正規URL、既知ID被覆の基準達成、10150の一致、個別カード訪問0を確認。[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/47738180864)・[文書CI](https://github.com/Nimrodx0/Umasupport/actions/runs/47738180837)成功。単発診断workflowは削除し、通常運用だけに接続する。新規未知IDの本番自動収録は未確認。
