@@ -46,5 +46,12 @@ jobs:
             const locs=[...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(x=>x[1].trim());
             const card=locs.map(canonicalSupportUrl).filter(Boolean);
             console.log(JSON.stringify({urlset:/<urlset\b/.test(xml),index:/<sitemapindex\b/.test(xml),locations:locs.length,cardLinks:card.length,targetFound:card.some(x=>x.cardId===target),sameOriginSitemaps:locs.filter(x=>/^https:\/\/gametora\.com\/[a-zA-Z0-9_/-]+\.xml$/.test(x)).slice(0,10)}));
+            const children=locs.filter(x=>/^https:\/\/gametora\.com\/sitemap-[0-9]{1,3}\.xml$/.test(x));
+            if(!/<sitemapindex\b/.test(xml)||children.length!==1||locs.length!==1)throw Error('Unexpected sitemap index; stop');
+            const child=await read(new URL(children[0]).pathname,5000000);
+            const childLocs=[...child.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(x=>x[1].trim());
+            const links=childLocs.map(canonicalSupportUrl).filter(Boolean);
+            console.log(JSON.stringify({urlset:/<urlset\b/.test(child),locations:childLocs.length,cardLinks:links.length,targetLinks:links.filter(x=>x.cardId===target).map(x=>x.url)}));
+
           })().catch(e=>{console.error('Diagnostic stopped: '+e.message);process.exitCode=1;});
           NODE
