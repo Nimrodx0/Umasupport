@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataKind": "d069-json-attempt-ledger",
-  "revision": 24,
+  "revision": 25,
   "rows": [
     {
       "cardId": "10150",
@@ -66,6 +66,22 @@
         "startedAt": "2026-12-02T22:46:13.103Z",
         "nextAt": null,
         "firstAt": "2026-12-02T22:46:13.103Z"
+      }
+    },
+    {
+      "cardId": "30329",
+      "sourcePin": {
+        "commit": "4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa",
+        "cardBlob": "a9ba30b0d7c7182f969e3bd61cb768fab0d019a3",
+        "skillBlob": "cf8820d4fb4aa7f2fac8dd2f1a385d116b2263ee"
+      },
+      "status": "reserved",
+      "packetSha256": null,
+      "attempt": {
+        "count": 1,
+        "startedAt": "2026-12-28T12:28:03.826Z",
+        "nextAt": null,
+        "firstAt": "2026-12-28T12:28:03.826Z"
       }
     }
   ]
