@@ -117215,6 +117215,524 @@
           ]
         }
       ]
+    },
+    {
+      "cardId": "30329",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30329:169",
+          "name": "エースVSスピーチ！",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30329:170",
+          "name": "エースVSクレーマー！",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:201601",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "地固め"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30329:1368",
+          "name": "不協和音も和音のうち",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30329:1369",
+          "name": "みんなで2位を目指して！",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30329:1368"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:201591",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "ウマ好み"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30329:1370",
+          "name": "信じる者とモノ",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30329:1369"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "outcomes": [
+                {
+                  "id": "r1",
+                  "label": "結果1（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:203381",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "勝負はここから!"
+                    },
+                    {
+                      "skillId": "skill:203382",
+                      "kind": "hint",
+                      "level": 5,
+                      "verifiedSkillName": "逃げ切り体勢"
+                    },
+                    {
+                      "skillId": "skill:204841",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "新風の旗印"
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "label": "結果2（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:203381",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "勝負はここから!"
+                    },
+                    {
+                      "skillId": "skill:203382",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "逃げ切り体勢"
+                    },
+                    {
+                      "skillId": "skill:204841",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "新風の旗印"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "outcomes": [
+                {
+                  "id": "r1",
+                  "label": "結果1（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:203391",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "英姿颯爽"
+                    },
+                    {
+                      "skillId": "skill:203392",
+                      "kind": "hint",
+                      "level": 5,
+                      "verifiedSkillName": "破天荒"
+                    },
+                    {
+                      "skillId": "skill:204841",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "新風の旗印"
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "label": "結果2（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:203391",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "英姿颯爽"
+                    },
+                    {
+                      "skillId": "skill:203392",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "破天荒"
+                    },
+                    {
+                      "skillId": "skill:204841",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "新風の旗印"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "c3",
+              "label": "選択肢3（仮）",
+              "outcomes": [
+                {
+                  "id": "r1",
+                  "label": "結果1（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:203141",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "怜悧清澄"
+                    },
+                    {
+                      "skillId": "skill:203142",
+                      "kind": "hint",
+                      "level": 5,
+                      "verifiedSkillName": "克己心"
+                    },
+                    {
+                      "skillId": "skill:204841",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "新風の旗印"
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "label": "結果2（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:203141",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "怜悧清澄"
+                    },
+                    {
+                      "skillId": "skill:203142",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "克己心"
+                    },
+                    {
+                      "skillId": "skill:204841",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "新風の旗印"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "30330",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30330:143",
+          "name": "のんびり、ゆったり。",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30330:144",
+          "name": "しっかり、じっくり。",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:200742",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "深呼吸"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30330:1371",
+          "name": "好きだから、届けたくて",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30330:1372",
+          "name": "夕日のなかの、はじめまして",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30330:1371"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:202662",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "込み上げる熱"
+                }
+              ]
+            },
+            {
+              "id": "c3",
+              "label": "選択肢3（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:204222",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "もう一踏ん張り"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30330:1373",
+          "name": "まだ知らない、わたくしたち",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30330:1372"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "outcomes": [
+                {
+                  "id": "r1",
+                  "label": "結果1（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:202721",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "ネバーギブアップ"
+                    },
+                    {
+                      "skillId": "skill:203511",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "睥睨"
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "label": "結果2（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:202721",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "ネバーギブアップ"
+                    },
+                    {
+                      "skillId": "skill:203511",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "睥睨"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "outcomes": [
+                {
+                  "id": "r1",
+                  "label": "結果1（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:202721",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "ネバーギブアップ"
+                    },
+                    {
+                      "skillId": "skill:203661",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "悠久走破"
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "label": "結果2（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:202721",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "ネバーギブアップ"
+                    },
+                    {
+                      "skillId": "skill:203661",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "悠久走破"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "c3",
+              "label": "選択肢3（仮）",
+              "outcomes": [
+                {
+                  "id": "r1",
+                  "label": "結果1（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:202721",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "ネバーギブアップ"
+                    },
+                    {
+                      "skillId": "skill:204901",
+                      "kind": "hint",
+                      "level": 2,
+                      "verifiedSkillName": "万事快調"
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "label": "結果2（仮）",
+                  "rewards": [
+                    {
+                      "skillId": "skill:202721",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "ネバーギブアップ"
+                    },
+                    {
+                      "skillId": "skill:204901",
+                      "kind": "hint",
+                      "level": 1,
+                      "verifiedSkillName": "万事快調"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

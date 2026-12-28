@@ -3714,6 +3714,456 @@
         "kind": "original-factual-description",
         "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
       }
+    },
+    {
+      "cardId": "30329",
+      "eventId": "gt-json:30329:169",
+      "eventSha256": "da77195b18de69efcc9ebfd464fb4e380b8e26f792d92adff8df3a2623999535",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30329",
+      "eventId": "gt-json:30329:170",
+      "eventSha256": "f097d1cfc7f22ea8a0a039308d1605e3319bb0600cd737505840a18c43532825",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30329",
+      "eventId": "gt-json:30329:1368",
+      "eventSha256": "7e3ad08dbaf23837d8b00e8bc30116e8d52f4d9fed18c7fbd55165914cb39ea3",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30329",
+      "eventId": "gt-json:30329:1369",
+      "eventSha256": "9a051b6236e92752cae481c514450d5ff6b9ba02ff3752bf389c6f14d45cf5cd",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30329",
+      "eventId": "gt-json:30329:1370",
+      "eventSha256": "482b32c843cfe8667029be2794c5fbc9ef5e77f7a6b1c48feb3cfe6d0794bfbf",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30329-katsuragi-ace",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30330",
+      "eventId": "gt-json:30330:143",
+      "eventSha256": "066ec090c54e0729dabb179663deb0dcb92d832e1e8bd6b42949687333296bf4",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30330",
+      "eventId": "gt-json:30330:144",
+      "eventSha256": "54f97f4e31125dbb3c0d3cd540afca202fd090fa2f8324db9ff736c601764227",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30330",
+      "eventId": "gt-json:30330:1371",
+      "eventSha256": "49e879bc3da348459ebda92eb0b3cdda22acb86bfc6d1c6078b3e71d0fd8b843",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30330",
+      "eventId": "gt-json:30330:1372",
+      "eventSha256": "0207f53856376671db15f505b4632d7c455829f08fcc0c1bd702409909e4dace",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30330",
+      "eventId": "gt-json:30330:1373",
+      "eventSha256": "a0b53c47802c02dcc9a1a9cd47eecb508a71ea96d9459f1846864f0f44d10bd5",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30330-mejiro-bright",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
     }
   ]
 }
