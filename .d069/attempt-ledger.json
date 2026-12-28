@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataKind": "d069-json-attempt-ledger",
-  "revision": 25,
+  "revision": 26,
   "rows": [
     {
       "cardId": "10150",
@@ -75,8 +75,8 @@
         "cardBlob": "a9ba30b0d7c7182f969e3bd61cb768fab0d019a3",
         "skillBlob": "cf8820d4fb4aa7f2fac8dd2f1a385d116b2263ee"
       },
-      "status": "reserved",
-      "packetSha256": null,
+      "status": "awaiting-fact-review",
+      "packetSha256": "8df8c8523dffe1acf92c43f86aa3b1a8debb779f759ad6b5b9bc548f80c4fe03",
       "attempt": {
         "count": 1,
         "startedAt": "2026-12-28T12:28:03.826Z",
