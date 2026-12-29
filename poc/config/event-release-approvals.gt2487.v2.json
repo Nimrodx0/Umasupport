@@ -4164,6 +4164,231 @@
         "kind": "original-factual-description",
         "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
       }
+    },
+    {
+      "cardId": "30331",
+      "eventId": "gt-json:30331:149",
+      "eventSha256": "8e9ab37e89786bec46d5e6ef2f38c3f0bb8068e1774147fa415ce7c03b5265cf",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30331",
+      "eventId": "gt-json:30331:150",
+      "eventSha256": "c3048b52b7a4a0ce2ab1c921da0b65c98f9cf71358af3c9f3213274dcceadfc9",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30331",
+      "eventId": "gt-json:30331:1374",
+      "eventSha256": "f8e65da5de8b77eb5fb75de8af6f475551e4771e5a8beadc643f5fd53bc1ab07",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30331",
+      "eventId": "gt-json:30331:1375",
+      "eventSha256": "efb6db31b3019b23baf30044748f7319cfa0bbb3b072916b24c544752d142f2c",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
+    },
+    {
+      "cardId": "30331",
+      "eventId": "gt-json:30331:1376",
+      "eventSha256": "9e8d218c647fd2bfb8c6b6599d126fe1a76e6610e5f35e16e160e0492a6088d6",
+      "reviewer": "D073 mechanical facts; access/publication: Project owner D-068/D-072/D-073/D-075/D-076; editorial review by development assistant",
+      "reviewedAt": "2026-11-28",
+      "checks": {
+        "card": true,
+        "event": true,
+        "choices": true,
+        "outcomes": true,
+        "dependencies": true,
+        "publication": true
+      },
+      "evidence": {
+        "card": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/support_card.txt"
+        ],
+        "event": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "choices": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi"
+        ],
+        "outcomes": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/mee1080/umasim/blob/4a7806bf144a4e4057dbe2d7a1f81d91a9fdc4fa/data/skill_data.txt"
+        ],
+        "dependencies": [
+          "https://gametora.com/ja/umamusume/supports/30331-tsurumaru-tsuyoshi",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-035",
+          "https://github.com/Nimrodx0/Umasupport/blob/f21466075f8333f73937123adc4f5500ec4da100/docs/decisions/log.md#decision-d-038"
+        ],
+        "publication": [
+          "https://gametora.com/robots.txt",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-072",
+          "https://github.com/Nimrodx0/Umasupport/blob/main/docs/decisions/log.md#decision-d-076"
+        ]
+      },
+      "publicationBasis": {
+        "kind": "original-factual-description",
+        "reason": "D068/D072/D073/D075/D076 limited original skill-path facts and short necessary identifying titles only; no source JSON, article or choice text, images or creative database replication. No third-party blanket permission asserted. Existing live GameTora robots and refusal checks at new-card acquisition; unresolved facts, access restrictions and concrete rights concerns held. No independent policy-document fingerprint or initial baseline gate. [D073 common policy SHA-256: ba8277c6ddf0ad72d51b29e7d25ff9304e7a4320fc93df92b7b2dc67eb852d95]"
+      }
     }
   ]
 }

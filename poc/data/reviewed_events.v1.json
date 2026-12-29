@@ -117733,6 +117733,114 @@
           ]
         }
       ]
+    },
+    {
+      "cardId": "30331",
+      "coverageStatus": "partial",
+      "events": [
+        {
+          "id": "gt-json:30331:149",
+          "name": "精いっぱい準備するぞー！",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30331:150",
+          "name": "精いっぱいお手伝いするぞー！",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": [
+                {
+                  "skillId": "skill:201402",
+                  "kind": "hint",
+                  "level": 1,
+                  "verifiedSkillName": "がんばり屋"
+                }
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30331:1374",
+          "name": "健やかなる同期たち",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30331:1375",
+          "name": "のんびり、一生懸命に",
+          "type": "choice",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30331:1374"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "選択肢1（仮）",
+              "rewards": []
+            },
+            {
+              "id": "c2",
+              "label": "選択肢2（仮）",
+              "rewards": []
+            }
+          ]
+        },
+        {
+          "id": "gt-json:30331:1376",
+          "name": "いつまでも、精いっぱいの元気で",
+          "type": "auto",
+          "requires": {
+            "all": [
+              {
+                "eventId": "gt-json:30331:1375"
+              }
+            ]
+          },
+          "rewards": [
+            {
+              "skillId": "skill:203031",
+              "kind": "hint",
+              "level": 1,
+              "verifiedSkillName": "正攻法"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
