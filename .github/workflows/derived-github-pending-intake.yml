@@ -321,8 +321,11 @@ jobs:
             if(state.blocked||state.alerts.length&&!report.branchWritten)core.setFailed('Event update requires action; see health Issue');
             await core.summary.addHeading('Routine data handoff')
               .addRaw('Outcome: '+state.outcome+'; status: '+report.status+'; selected: '+(report.selectedIds.join(', ')||'none')+
+                '; batches: '+((report.batches??[]).map(b=>b.selectedIds.join('+')).join(' / ')||'none')+
+                '; deferred: '+((report.deferredIds??[]).join(', ')||'none')+
                 '; data ref written: '+report.branchWritten+'; public Raw verified: '+report.publicRawVerified+
                 '; no main write or Pages deployment. Pending Issue reconciles on next run.').write();
+
 
   accept-published-data:
     needs: update-new-card-pending
