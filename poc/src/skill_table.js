@@ -23,6 +23,7 @@ function matches(r,options,core,data){
  if(o.onlyGoals&&!r.goal)return false;
  if(o.onlyDuplicate&&!((count(r,'main')>1)||(count(r,'inherit')>1)||
    (count(r,'main')>0&&count(r,'inherit')>0)))return false;
+ if(o.hideCommon&&count(r,'main')>0&&count(r,'inherit')>0)return false;
  const tier=o.tier||'all',route=o.route||'all',coverage=o.coverage||'all';
  if(!validTiers.has(tier)||!validRoutes.has(route)||!validCoverage.has(coverage))return false;
  const actualTier=['gold','white'].includes(r.skill.tier)?r.skill.tier:'unknown';

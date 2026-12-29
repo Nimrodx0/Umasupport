@@ -32,6 +32,8 @@
 
 ### 公開アプリ
 
+2026-12-29：獲得候補スキルの比較に「デッキ間共通を非表示」フィルターを追加。版 `20261229-hide-common-1`。同一スキルIDが本育成・継承育成の両デッキに直接提供される行を一覧から隠す（既定は従来通り表示）。利用者の意向により動作確認は未実施で、実機確認待ち。
+
 D-090（2026-12-01）：狭幅編成の履歴固定・PC小アイコン・狭幅編集モーダル下端操作。版 `20261201-ui-history-2`、[#621](https://github.com/Nimrodx0/Umasupport/pull/621) main統合、[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232050)・[公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232041)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232140)成功。物理端末は未確認。
 
 D-089（2026-12-01）：Undo／Redo公開版 `20261201-ui-history-1`。[#619](https://github.com/Nimrodx0/Umasupport/pull/619) の全6CI、[Core回帰・1440/390/320px](https://github.com/Nimrodx0/Umasupport/actions/runs/46541217685)成功。50操作のセッション履歴・自動保存・入力欄標準Undo・分岐と再読込を検証。公開29資産一致と既存機能受入は上表。[#620](https://github.com/Nimrodx0/Umasupport/pull/620) を統合し、[公開直接操作試験](https://github.com/Nimrodx0/Umasupport/actions/runs/46545501256) 成功（D089_PAGES_UNDO_REDO=PASS）。
