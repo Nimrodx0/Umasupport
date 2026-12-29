@@ -8,18 +8,24 @@ const acquisitionPolicy=require('../config/direct-event-intake-policy.v1.json');
 const publicationPolicy=require('../config/d074-publication-policy.v1.json');
 const routinePolicy={schemaVersion:2,scope:'D073-normal-random-skill-path-identifying-titles-only',reviewer:'synthetic fixture',reviewedAt:'2000-01-01',validThrough:null,accessConditionsReviewed:true,publicationApproved:true,evidenceUrls:['https://example.org/synthetic'],publicationBasis:{kind:'original-factual-description',reason:'Synthetic regression only'}};
 const base='a'.repeat(40),head='b'.repeat(40),hash='c'.repeat(64);
-function fixture(){
- const catalog={schemaVersion:1,cards:[]},ids=['39999','39997','39998'];
+function fixture(ids=['39999','39997','39998']){
+ const catalog={schemaVersion:1,cards:[]};
  const ledger={schemaVersion:1,dataKind:'d069-json-attempt-ledger',revision:3,rows:ids.map(cardId=>({cardId,sourcePin:{commit:'d'.repeat(40),cardBlob:'e'.repeat(40),skillBlob:'f'.repeat(40)},status:'awaiting-fact-review',packetSha256:hash}))};
  const queue={dataKind:'d072-offline-review-queue',schemaVersion:1,publicationApproved:false,catalogSha256:digest(catalog),ledgerRevision:3,rows:ids.map(cardId=>{
   const events=[{eventId:'test:'+cardId,sha256:hash}];
   return {cardId,status:'ready-for-publication-decision',sourceCandidateInputReady:true,publicationApproved:false,packetSha256:hash,routine:{input:{dataKind:'d073-source-title-input',schemaVersion:1,cardId,packetSha256:hash,titles:null,chainEvidence:null},receiptSha256:hash,eventDigestsSha256:digest({events}),events,publicationApproved:false}};
  })};
- const calls=[],state={main:base,head,open:[],catalog};
+ const calls=[],state={main:base,head,open:[],catalog,revision:1};
  const github={rest:{git:{getRef:async({ref})=>{calls.push(ref);return {data:{object:{sha:ref===REF?state.head:state.main}}};}},pulls:{list:async()=>({data:state.open})}}};
  const args={config:{schemaVersion:1,mode:'plan',routinePublicationPolicy:structuredClone(routinePolicy)},publicationPolicy,
   queue,auto:{attemptedIds:[],stopReason:null,publicationApproved:false},store:{load:async()=>structuredClone(ledger)},github,owner:'o',repo:'r',baseSha:base,expectedHead:head,
-  reader:async()=>({head:state.head,catalogText:JSON.stringify(state.catalog)}),appender:async x=>{calls.push(x);return {baseSha:base,previousHead:head,newCardIds:x.evidence.map(v=>v.cardId),mainWritten:false,pagesDeployed:false,branchWritten:x.mode==='publish',receiptSha256:hash,revision:2,head:'9'.repeat(40)};},
+  reader:async()=>({head:state.head,catalogText:JSON.stringify(state.catalog)}),
+  appender:async x=>{calls.push(x);const newCardIds=x.evidence.map(v=>v.cardId);
+   if(x.mode!=='publish')return {baseSha:base,previousHead:x.expectedHead,newCardIds,mainWritten:false,pagesDeployed:false,branchWritten:false,receiptSha256:hash,revision:state.revision+1};
+   state.catalog={schemaVersion:1,cards:[...state.catalog.cards,...newCardIds.map(cardId=>({cardId,events:[]}))]};
+   state.revision++;state.head=String(state.revision).repeat(40);
+   return {baseSha:base,previousHead:x.expectedHead,newCardIds,mainWritten:false,pagesDeployed:false,branchWritten:true,receiptSha256:hash,
+    revision:state.revision,head:state.head,manifest:{catalogContentSha256:digest(state.catalog)}};},
   rawVerifier:async({report})=>{calls.push('raw');return {...report,publicRawVerified:true};}};
  return {args,state,queue,ledger,calls};
 }
@@ -31,13 +37,49 @@ test('production publish enabled; independent flag still prevents writes',async(
  a.equal((await runDailyData({...f.args,config:{...f.args.config,mode:'publish'},publicationPolicy:{schemaVersion:1,automaticPublicationAllowed:false}})).status,'publication-disabled-by-policy');
  a.deepEqual(f.calls,[]);
 });
-test('daily plan selects at most two, binds exact candidate receipts; publish requires Raw verification',async()=>{
+test('daily plan previews the first batch of at most two, binds exact candidate receipts; publish requires Raw verification',async()=>{
  const f=fixture(),r=await runDailyData(f.args);
  a.equal(r.status,'planned');a.deepEqual(r.selectedIds,['39997','39998']);a.equal(r.branchWritten,false);
  const x=f.calls.at(-1);a.equal(x.expectedHead,head);a.equal(x.expectedRoutine[0].receiptSha256,hash);a.deepEqual(x.expectedRoutine.map(v=>v.cardId),r.selectedIds);
- const pub=await runDailyData({...f.args,config:{...f.args.config,mode:'publish'},publicationPolicy:{...publicationPolicy,automaticPublicationAllowed:true}});
- a.equal(pub.status,'published-raw-verified');a.equal(pub.publicRawVerified,true);a.equal(pub.mainWritten,false);a.equal(pub.pagesDeployed,false);a.equal(f.calls.at(-1),'raw');
- await a.rejects(runDailyData({...f.args,config:{...f.args.config,mode:'publish'},publicationPolicy:{...publicationPolicy,automaticPublicationAllowed:true},rawVerifier:async()=>{throw Error('Raw mismatch');}}),/Raw mismatch/);
+ const g=fixture();
+ const pub=await runDailyData({...g.args,config:{...g.args.config,mode:'publish'},publicationPolicy:{...publicationPolicy,automaticPublicationAllowed:true}});
+ a.equal(pub.status,'published-raw-verified');a.equal(pub.publicRawVerified,true);a.equal(pub.mainWritten,false);a.equal(pub.pagesDeployed,false);a.equal(g.calls.at(-1),'raw');
+ const h=fixture();
+ await a.rejects(runDailyData({...h.args,config:{...h.args.config,mode:'publish'},publicationPolicy:{...publicationPolicy,automaticPublicationAllowed:true},rawVerifier:async()=>{throw Error('Raw mismatch');}}),/Raw mismatch/);
+});
+
+test('publish continues with sequential two-card batches in the same run',async()=>{
+ const f=fixture(),result=await runDailyData({...f.args,config:{...f.args.config,mode:'publish'},publicationPolicy});
+ a.equal(result.status,'published-raw-verified');
+ a.deepEqual(result.selectedIds,['39997','39998','39999']);
+ a.deepEqual(result.batches.map(b=>b.selectedIds),[['39997','39998'],['39999']]);
+ a.deepEqual(result.batches.map(b=>b.revision),[2,3]);
+ a.equal(result.head,result.batches.at(-1).head);a.equal(result.revision,3);
+ a.equal(result.deferredIds,undefined);
+ const publishes=f.calls.filter(x=>typeof x==='object'&&x.mode==='publish');
+ a.deepEqual(publishes.map(x=>x.evidence.map(v=>v.cardId)),[['39997','39998'],['39999']]);
+ a.equal(publishes[1].expectedHead,result.batches[0].head,'second batch builds on the verified first head');
+ a.equal(f.calls.filter(x=>x==='raw').length,2,'Raw verification after each batch');
+});
+
+test('sequential publication is bounded to three batches per run and defers the rest',async()=>{
+ const ids=['39991','39992','39993','39994','39995','39996','39997'];
+ const f=fixture(ids),result=await runDailyData({...f.args,config:{...f.args.config,mode:'publish'},publicationPolicy});
+ a.deepEqual(result.selectedIds,ids.slice(0,6));
+ a.equal(result.batches.length,3);
+ a.deepEqual(result.deferredIds,['39997']);
+});
+
+test('a later batch failure stops the run without retrying the published batch',async()=>{
+ const f=fixture(),calls=[];
+ const appender=async x=>{
+  const batchIds=x.evidence.map(v=>v.cardId);calls.push([x.mode,batchIds]);
+  if(x.mode==='publish'&&batchIds.includes('39999'))throw Error('append failed after first batch');
+  return f.args.appender(x);
+ };
+ await a.rejects(runDailyData({...f.args,config:{...f.args.config,mode:'publish'},publicationPolicy,appender}),/append failed after first batch/);
+ a.deepEqual(calls,[['plan',['39997','39998']],['publish',['39997','39998']],['plan',['39999']],['publish',['39999']]]);
+ a.deepEqual(f.state.catalog.cards.map(c=>c.cardId),['39997','39998'],'first batch stays published for acceptance resume');
 });
 test('stale branch or queue, old PR, wrong digest, acquisition stop and no pending all hold',async()=>{
  const f=fixture();
@@ -113,9 +155,9 @@ test('bad candidate preflight does not prevent independently valid card publicat
   return f.args.appender(x);
  };
  const result=await runDailyData({...f.args,config:{...f.args.config,mode:'publish'},publicationPolicy,appender});
- a.deepEqual(result.heldIds,['39997']);a.deepEqual(result.selectedIds,['39998']);
+ a.deepEqual(result.heldIds,['39997']);a.deepEqual(result.selectedIds,['39998','39999']);
  a.equal(result.status,'published-raw-verified');
- a.deepEqual(calls,[['plan',['39997','39998']],['plan',['39997']],['plan',['39998']],['publish',['39998']]]);
+ a.deepEqual(calls,[['plan',['39997','39998']],['plan',['39997']],['plan',['39998']],['publish',['39998']],['plan',['39999']],['publish',['39999']]]);
 });
 
 test('two consecutive held candidates do not starve a later valid candidate',async()=>{

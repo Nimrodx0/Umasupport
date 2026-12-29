@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-29",
   "description": "Editorial status classification for historic owner decisions. Only primary records are authoritative; not a substitute for requirements or formal approval.",
   "source": "docs/decisions/log.md",
   "allowedStatuses": [
@@ -10,6 +10,18 @@
     "review-required"
   ],
   "entries": [
+    {
+      "id": "D-092",
+      "date": "2026-12-29",
+      "heading": "2026-12-29：通常候補の公開を同一実行内の順次バッチにする",
+      "status": "current",
+      "relation": [],
+      "note": "最大2枚ずつのバッチを同一日次実行内で最大3バッチ（6枚）まで順次公開。各バッチは個別revision＋公開Raw検証、ブラウザ受入は最終headに1回。公開後失敗では後続へ進まず受入再開へ。取得条件・公開範囲・共通公開方針は不変。",
+      "sourcePath": "docs/decisions/log.md",
+      "sourceAnchor": "decision-d-092",
+      "assessmentBasis": "docs/decisions/log.md#decision-d-092",
+      "reviewedAt": "2026-12-29"
+    },
     {
       "id": "D-091",
       "date": "2026-12-03",
