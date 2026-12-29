@@ -32,7 +32,7 @@
 
 ### 公開アプリ
 
-2026-12-29：獲得候補スキルの比較に「デッキ間共通を非表示」フィルターを追加。版 `20261229-hide-common-1`。同一スキルIDが本育成・継承育成の両デッキに直接提供される行を一覧から隠す（既定は従来通り表示）。利用者の意向により動作確認は未実施で、実機確認待ち。
+2026-12-29：獲得候補スキルの比較に「デッキ間共通を非表示」フィルターを追加。版 `20261229-hide-common-1`、[e78cc69](https://github.com/Nimrodx0/Umasupport/commit/e78cc692083d9dbd96e7c90ac39c814d376a8f9d) main直接反映。同一スキルIDが本育成・継承育成の両デッキに直接提供される行を一覧から隠す（既定は従来通り表示）。利用者の意向により実装時の動作確認は未実施だったが、同日に利用者が公開先で確認し「いい感じ」と評価。当初の意図は継承育成側の列のみ非表示だったが、一覧全体から共通行を隠す現行仕様で問題ないとの確認済み。
 
 D-090（2026-12-01）：狭幅編成の履歴固定・PC小アイコン・狭幅編集モーダル下端操作。版 `20261201-ui-history-2`、[#621](https://github.com/Nimrodx0/Umasupport/pull/621) main統合、[Core CI](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232050)・[公開受入](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232041)・[公開適性回帰](https://github.com/Nimrodx0/Umasupport/actions/runs/46546232140)成功。物理端末は未確認。
 
